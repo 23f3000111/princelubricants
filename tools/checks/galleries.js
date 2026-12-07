@@ -29,18 +29,30 @@ async (page, base = 'http://127.0.0.1:8765') => {
       focus: document.activeElement ? document.activeElement.className : null,
     };
   });
-  const settle = (ms = 500) => page.waitForTimeout(ms);
+  // A moment for the transitions, then, while a gallery is open, until its photograph is in:
+  // over a slow connection (the published site) that can take a while.
+  const settle = async (ms = 500) => {
+    await page.waitForTimeout(ms);
+    await page.waitForFunction(() => {
+      const lb = document.querySelector('.lb');
+      if (!lb || lb.hidden || !lb.classList.contains('is-open')) return true;
+      const img = lb.querySelector('.lb-img');
+      return !!img.getAttribute('src') && img.complete && !lb.querySelector('.lb-stage.is-loading');
+    }, null, { timeout: 30000 }).catch(() => {});
+  };
 
   await page.goto(`${base}/motorsport/`, { waitUntil: 'networkidle' });
   const data = await page.evaluate(() => JSON.parse(document.getElementById('galleries').textContent));
   const ids = Object.keys(data.galleries);
-  const src = (id, n) => `/assets/img/racing/${id}/${String(n).padStart(2, '0')}.webp`;
+  // Paths from the site's root, which on GitHub Pages is the project's folder.
+  const root = new URL(base).pathname.replace(/\/$/, '');
+  const src = (id, n) => `${root}/assets/img/racing/${id}/${String(n).padStart(2, '0')}.webp`;
 
   // The cards: one per gallery, in view with their covers, counting their photographs.
   await page.locator('.ev-grid').scrollIntoViewIfNeeded();
   for (const card of await page.locator('.ev-card').all()) { await card.scrollIntoViewIfNeeded(); await settle(120); }
   await settle(1200);
-  await page.waitForFunction(() => [...document.querySelectorAll('.ev-img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(() => [...document.querySelectorAll('.ev-img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 45000 }).catch(() => {});
   const cards = await page.evaluate(() => [...document.querySelectorAll('.ev-card')].map((li) => ({
     id: li.querySelector('a').dataset.gallery,
     title: li.querySelector('.ev-title').textContent,
@@ -51,7 +63,7 @@ async (page, base = 'http://127.0.0.1:8765') => {
   })));
   out.cards = {
     n: cards.length,
-    wrong: cards.filter((c) => !data.galleries[c.id] || data.galleries[c.id].title !== c.title || data.galleries[c.id].photos.length !== c.count || !c.cover || !c.visible || !c.alt).map((c) => c.id),
+    wrong: cards.filter((c) => !data.galleries[c.id] || data.galleries[c.id].title !== c.title || data.galleries[c.id].photos.length !== c.count || !c.cover || !c.visible || !c.alt),
   };
   out.cards.pass = cards.length === ids.length && out.cards.wrong.length === 0 && cards.every((c, k) => c.id === ids[k]);
 
@@ -143,7 +155,9 @@ async (page, base = 'http://127.0.0.1:8765') => {
   // Without JavaScript a card is a link to its first photograph.
   const ctx = await page.context().browser().newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
   const nj = await ctx.newPage();
-  await nj.goto(`${base}/motorsport/`, { waitUntil: 'load' });
+  // Without JavaScript nothing loads lazily, so the page's load waits for every photograph:
+  // only its HTML is needed here.
+  await nj.goto(`${base}/motorsport/`, { waitUntil: 'domcontentloaded' });
   const href = await nj.locator('.ev-card a').first().getAttribute('href');
   const res = await nj.goto(new URL(href, `${base}/motorsport/`).href);
   out.noJs = { href, status: res.status(), type: res.headers()['content-type'] };

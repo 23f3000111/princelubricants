@@ -386,12 +386,12 @@ ${others.map((o, k) => card(o, range, root, `../${o.id}/`, k)).join('\n')}
 ` : '';
 
   return `${head({ title, description, canonical: url, type: 'product', image, ld })}
-<body data-section="products">
+<body data-section="products" data-nav="solid">
 <!-- @header -->
 <!-- /@header -->
 <main id="main" tabindex="-1">
 
-  <section class="section bg-d2 tech pd-hero" data-intro data-dot="${esc(p.name)}">
+  <section class="section bg-cream tech pd-hero" data-intro data-light data-dot="${esc(p.name)}">
     <div class="container">
       <nav class="breadcrumb breadcrumb--left rv" aria-label="Breadcrumb"><ol><li><a href="${root}">Home</a></li><li><a href="../../">Products</a></li><li><a href="../">${esc(cat.name)}</a></li><li><span aria-current="page">${esc(p.name)}</span></li></ol></nav>
       <div class="tech-grid pd-grid">
@@ -694,12 +694,12 @@ function docProductPage(cat, type, range, p) {
     : '';
 
   return `${head({ title, description, canonical: url, type: 'product', image, ld })}
-<body data-section="products">
+<body data-section="products" data-nav="solid">
 <!-- @header -->
 <!-- /@header -->
 <main id="main" tabindex="-1">
 
-  <section class="section bg-d2 tech pd-hero pd-hero--doc" data-intro data-dot="${esc(p.name)}">
+  <section class="section bg-cream tech pd-hero pd-hero--doc" data-intro data-light data-dot="${esc(p.name)}">
     <div class="container">
       <nav class="breadcrumb breadcrumb--left rv" aria-label="Breadcrumb"><ol><li><a href="${root}">Home</a></li><li><a href="../../">Products</a></li><li><a href="../">${esc(cat.name)}</a></li><li><a href="../${type.id}/">${esc(type.title)}</a></li><li><span aria-current="page">${esc(p.name)}</span></li></ol></nav>
       <div class="tech-grid pd-grid">

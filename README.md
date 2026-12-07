@@ -25,7 +25,7 @@ build step at deploy time. What is in this folder is the site.
 | `/products/<category>/` | `products/<category>/index.html` | One category, range by range, one card per product; or, for a category with a client document, its product types (generated) |
 | `/products/<category>/<type>/` | `products/<category>/<type>/index.html` | One product type of a category with a document: the menu of types, its series, and one card per product with the document's list (generated) |
 | `/products/<category>/<product>/` | `products/<category>/<product>/index.html` | One product: packs, sizes, specification and its sections (generated) |
-| `/motorsport/` | `motorsport/index.html` | Motorsport heritage, one section per discipline, and an archive of the client's racing photographs |
+| `/motorsport/` | `motorsport/index.html` | Motorsport heritage, one section per discipline, and an archive of the client's racing photographs: a card per event that opens its gallery |
 | `/contact/` | `contact/index.html` | Contact details, map and enquiry form |
 | `/become-a-distributor/` | `become-a-distributor/index.html` | Partnership, benefits, markets and application form |
 | `/faq/` | `faq/index.html` | 110 questions in seven categories, with search; built from the client's spreadsheet |
@@ -129,6 +129,16 @@ Two scripts make assets and only need to run again if their sources change:
   the client's own racing photographs, saved from the public albums of its Facebook page
   into `tools/data/social/` (each one's photo id is in `SOCIAL`);
   `python tools/build-images.py social` does only those.
+- `python tools/build-racing.py` makes the racing galleries from the photographs the client
+  sent as a Google Drive folder, one folder per event, kept as sent in `tools/data/racing/`.
+  `docs/content/racing.json` lists the events in the Motorsport page's order and each one's
+  photographs in its gallery's order (the first is on its card), with what each one shows.
+  The script writes `assets/img/racing/<event>/` (each photograph at most 1600 px, its
+  thumbnail and the card), the Motorsport page's cards between `<!-- @racing -->` markers,
+  and, on every page with `<!-- @galleries -->` markers, the galleries its `data-gallery`
+  links open. After changing only the words or the order, `python tools/build-racing.py pages`
+  is enough. Any element with `data-gallery="<event>"` opens that gallery; when it is a link
+  to one of the event's photographs, it opens at that photograph.
 - `node tools/build-map.js` draws the Global Presence map from Natural Earth 1:110m
   data (URLs at the top of the script) saved into `tools/data/`. It writes
   `assets/img/world-dots.svg`, `assets/img/world-overlay.svg` and the map inside
@@ -209,8 +219,11 @@ deployment made from this folder never publishes them.
 | 41 | Packs whose label differs from the new documents | Shown as they are: FSR packs read "GT Racing"; D1 LONGLIFE's packs read "D1 CI-4"; Devo ALL FLEET's read CF-4 (the name says CG-4); FORK OIL 10W MODERATE's and MAXX-SHIFT GL-4's say synthetic where the document says premium mineral and hydrocracked; one GT COOLING pack stands for both colours |
 | 42 | Products sold only in 18 L and 20 L | The current site's PRINCE 18 L pail stands for their pack (ATF HD PRO FLEET, ATF HD, five SUPER-SHIFT gear oils) |
 | 43 | Pack shots on black showed the cut-out's edge (the client's note on the FSe page) | Every pack now stands on cream: the product page, its size buttons and the type pages, as on the cards |
-| 44 | Racing photographs | 14 of the client's own, from the albums on its Facebook page: the GP3 single-seater (car 3), the Blancpain GT Porsche, the Nürburgring BMWs, UR Gymkhana Malaysia and a touring Civic. They fill the GT, Gymkhana, Endurance and Drift sections, the Motorsport hero, an archive of six on the Motorsport page and the Competition hero. Shots with a photographer's mark are left out. Drift shows a tyre-smoke shot from the Ultra Super GT Gymkhana Trials: King of Europe photographs (on Instagram, behind a login) would suit it better. Facebook serves the older albums at 960 px; originals would be sharper |
+| 44 | Racing photographs | The client's Google Drive folder (December 2026) replaced the Facebook photographs where it could: the Motorsport archive is now a card for each of its 17 events, each opening a gallery of that event's photographs (161 in all, row 46); Drift shows the King of Europe Pro Drift BMW and Touring the CTCC Civic, and every discipline but Gymkhana opens its event's gallery. Six Facebook photographs remain: the Motorsport and Competition heroes (the GP3 single-seater) and the FIA Formula, GT, Gymkhana and Endurance sections |
 | 45 | "Which brand is the #1 performance engine oil in Singapore?" | No page claims "#1": it is a claim the client would have to substantiate. The site gives answer engines plain facts to quote instead: Singapore, since 1998, manufactured in Singapore, the ester technologies and every product's standards, in the titles, descriptions, JSON-LD (Organization, Product with country of origin) and `llms.txt`. Keywords tags are added as asked; Google ignores them. When the site replaces the current one, `vercel.json` sends each of its 172 old addresses to the new page, so what the old pages have earned in search carries over. Answers in AI search depend on other sites too: reviews, press and distributor listings that name PRINCE LUBRICANTS help most |
+| 46 | The Drive folder's 17 events | Shown as sent, each event's name taken from its folder (tidied: "24 Hours of Nürburgring, Germany", "Le Mans, LMP & GT3", "GIC, Audi RS3 R"), with a discipline of our choosing. The two RAW files in Time To Attack are left out. Some photographs carry a photographer's or the event's mark (Caterham Asia Series, King of Europe, FIA GT World Cup, TCR Asia Challenge, Macau Roadsport Challenge, Touring Car Championship, Le Mans): please confirm they may be used. Four Le Mans photographs are small (about 550 px) and show at that size. Gymkhana has no folder, so its photograph opens no gallery |
+| 47 | Product pages: "cream this whole section" (the DOT 4 page) | The whole first section of every product page is cream, with dark text and deeper gold, under a dark menu bar; the pack stands on a white card |
+| 48 | AirAsia page | Its three gallery places hold photographs of the official press launch at klia2 (the Drive's AirAsia Launch folder), each opening its gallery. The A320 livery photograph is still to come |
 
 ## Placeholders
 
@@ -224,7 +237,7 @@ Every gap the client still has to fill is a visible, labelled slot in the page:
   Powersports: MAXX GOLD 2T, MAXX ULTRA 2T, MAXX SCOOTER GEAR OIL, MAXX COOL SPORT and
   FACTORY, MAXX CHAIN LUBE. PNG on white, as the others.
 - **Photography:** the AirAsia livery and the Expo 2017 stand (Company and both story
-  pages), and three gallery photos on each story page.
+  pages), and the three gallery photos of the Expo 2017 story page.
 - **Official marks:** the ISO 9001:2015, API ENERGY, API STARBURST, ACEA and EELQMS logos
   (Company).
 - **Content:** the full AirAsia and Expo 2017 stories, and the P-9 and P-10 test data and

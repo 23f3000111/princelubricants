@@ -128,11 +128,23 @@ async (page, base = 'http://127.0.0.1:8765') => {
           enquiry: !!enquiry && decodeURIComponent(enquiry.getAttribute('href').split('product=')[1]) === prod.name,
           // Its pack, or the labelled outline while the client still has to send one.
           image: prod.images.length ? !!img && img.complete && img.naturalWidth > 0 : !!document.querySelector('.pd-pack .pack-outline') && /Pack shot to come/.test(main),
+          // The whole first section is cream with dark words, under a solid menu bar (the
+          // client's note on the DOT 4 page), and the gold of the grade still reads on it.
+          cream: (() => {
+            const hero = document.querySelector('.pd-hero');
+            const look = getComputedStyle(hero);
+            const nav = getComputedStyle(document.querySelector('#nav')).backgroundColor;
+            const grade = document.querySelector('.pd-title span:not(.glue)');
+            return hero.matches('[data-light]') && /rgb\(255, 251, 234\)/.test(look.backgroundImage)
+              && getComputedStyle(document.querySelector('.pd-title')).color === 'rgb(17, 17, 17)'
+              && !/rgba\(0, 0, 0, 0\)|transparent/.test(nav)
+              && (!grade || getComputedStyle(grade).color === 'rgb(184, 134, 11)');
+          })(),
         };
       }, p);
       r.status = res.status();
       r.errors = [...errors];
-      r.pass = r.status === 200 && r.h1.length === 1 && r.h1[0] === p.name && r.intro && r.sizes && r.sections && r.ld && r.enquiry && r.image && !r.errors.length;
+      r.pass = r.status === 200 && r.h1.length === 1 && r.h1[0] === p.name && r.intro && r.sizes && r.sections && r.ld && r.enquiry && r.image && r.cream && !r.errors.length;
       out.products[`${cat.id}/${p.id}`] = r.pass ? 'ok' : r;
       out.pass = out.pass && r.pass;
     }

@@ -108,11 +108,13 @@ async (page) => {
     r.placeholders = await page.evaluate(() => document.querySelectorAll('main .discipline .ph').length);
     r.copyWords = await page.evaluate(() => [...document.querySelectorAll('main .discipline')].map((d) => (d.querySelector('.disc-copy')?.textContent.trim().split(/\s+/).length || 0)));
     r.links = await page.evaluate(() => !!document.querySelector('main a[href="../technology/p-9-ester/"]') && !!document.querySelector('main a[href="../products/competition/"]'));
-    // Every discipline has its photograph, and the archive its six, all loaded once in view.
-    await page.locator('.ms-gallery').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('main .ms-gallery img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
+    // Every discipline has its photograph, and the archive a card for each event (galleries.js
+    // checks the galleries themselves), all loaded once in view.
+    for (const card of await page.locator('.ev-card').all()) await card.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll('main .ev-img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
     r.photos = await page.evaluate(() => ({ slots: document.querySelectorAll('main .photo-slot').length,
-      archive: [...document.querySelectorAll('main .ms-gallery img')].filter((i) => i.complete && i.naturalWidth > 0).length }));
+      cards: document.querySelectorAll('main .ev-card').length,
+      archive: [...document.querySelectorAll('main .ev-img')].filter((i) => i.complete && i.naturalWidth > 0).length }));
     r.consoleErrors = [...errors];
     r.landing = await landing('/motorsport/', 'drift');
     r.noJsHidden = await noJs('/motorsport/');
@@ -121,7 +123,7 @@ async (page) => {
       JSON.stringify(r.order) === JSON.stringify(wantOrder) &&
       JSON.stringify(r.names) === JSON.stringify(['FIA FORMULA', 'GT', 'GYMKHANA', 'ENDURANCE', 'DRIFT', 'TOURING']) &&
       r.placeholders === 0 && r.copyWords.every((n) => n >= 40) && r.links && r.landing.headingTop >= r.landing.coveredTo &&
-      r.photos.slots === 0 && r.photos.archive === 6 &&
+      r.photos.slots === 0 && r.photos.cards >= 17 && r.photos.archive === r.photos.cards &&
       r.consoleErrors.length === 0 && r.noJsHidden.length === 0;
     out.motorsport = r;
     out.pass = out.pass && r.pass;

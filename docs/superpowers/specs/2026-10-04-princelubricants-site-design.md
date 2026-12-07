@@ -543,3 +543,27 @@ photographs, as many as wanted, from the web or the client's own social media.
    `build-products.py`: a product page to the same product here, else to its plain successor
    (by name and grade, never a guess between two), else to the type that replaced its range.
 
+## 15. Racing galleries and cream product pages, 2026-12-07
+
+The client sent a Google Drive folder of racing photographs, one folder per event, and a note
+on the DOT 4 product page asking for the whole first section in cream.
+
+1. **The Motorsport archive is a card per event** (17), the first one large. A card shows
+   the event's best photograph, its discipline, its name and how many photographs it has.
+2. **A card opens its gallery** in a card over the page: one photograph at a time, an arrow
+   on either side, the arrow keys, a swipe, and a strip of the event's photographs below. It
+   is a modal dialog: the page behind is out of reach and Escape, the close button or the
+   dark around it closes it, giving focus back. It sits under the ring cursor, which stays in
+   sight over it. Without JavaScript a card is a link to its first photograph.
+3. **The photographs are the client's, as sent**, in its folders' events and names. Each one
+   is described (its alt text) in `docs/content/racing.json`, which also sets the order.
+   `tools/build-racing.py` sizes them (1600 px at most, never enlarged) and writes the cards
+   and, on each page that opens a gallery, the galleries as JSON. Marks some photographs carry
+   are the client's to clear (README row 46).
+4. **Any photograph can open a gallery**: the Drift, Touring, FIA Formula, GT and Endurance
+   photographs open their events' galleries at themselves, and the AirAsia page's three
+   launch photographs open the AirAsia Launch gallery. Drift and Touring now show the
+   client's King of Europe and CTCC photographs.
+5. **A product page opens on cream**: the whole first section, its words dark and its gold
+   deeper (the light sections' golds), the pack on a white card, under a menu bar that is
+   dark from the start.

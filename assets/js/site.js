@@ -603,6 +603,169 @@
     }
   }
 
+  /* Galleries. An event's card, or a photograph from the event, opens its photographs in a card
+     over the page, one at a time: the arrows, the arrow keys and a swipe move through them, the
+     strip below jumps to one, and Escape, the close button or the dark around the card closes
+     it, giving focus back to what opened it. The list of photographs and what each one shows
+     are in the page, as JSON written by tools/build-racing.py; without this script the same
+     link simply opens the photograph. */
+  function galleries() {
+    const data = $('#galleries');
+    if (!data || !$('[data-gallery]')) return;
+    const { base, galleries: sets } = JSON.parse(data.textContent);
+    const pad = (n) => String(n).padStart(2, '0');
+    const srcOf = (id, num) => `${base}${id}/${pad(num)}.webp`;
+    const abs = (url) => new URL(url, location.href).href;
+    const PATHS = { prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', close: 'M6 6l12 12M18 6 6 18' };
+    const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PATHS[name]}"/></svg>`;
+
+    const lb = d.createElement('div');
+    lb.className = 'lb';
+    lb.hidden = true;
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-labelledby', 'lb-title');
+    lb.innerHTML = `<div class="lb-backdrop"></div><div class="lb-card">`
+      + `<div class="lb-head"><div class="lb-heading"><p class="lb-kind"></p><h2 class="lb-title" id="lb-title"></h2></div>`
+      + `<p class="lb-count" aria-hidden="true"></p><button type="button" class="lb-close" aria-label="Close the gallery">${icon('close')}</button></div>`
+      + `<div class="lb-stage"><img class="lb-img" alt=""><button type="button" class="lb-nav lb-prev" aria-label="Previous photograph">${icon('prev')}</button>`
+      + `<button type="button" class="lb-nav lb-next" aria-label="Next photograph">${icon('next')}</button></div>`
+      + `<ol class="lb-strip" aria-label="Photographs"></ol><p class="sr-only" aria-live="polite"></p></div>`;
+    d.body.append(lb);
+    const [kind, title, count, stage, img, strip, live] = ['.lb-kind', '.lb-title', '.lb-count', '.lb-stage', '.lb-img', '.lb-strip', '[aria-live]'].map((s) => $(s, lb));
+
+    let id = '';
+    let set = null;
+    let index = 0;
+    let opener = null;
+    let shut = [];
+    let token = 0;
+
+    const show = (i, dir) => {
+      const n = set.photos.length;
+      index = (i + n) % n;
+      const [num, w, h, alt] = set.photos[index];
+      const at = d.createElement('b');
+      at.textContent = pad(index + 1);
+      count.replaceChildren(at, ` / ${pad(n)}`);
+      live.textContent = `Photograph ${index + 1} of ${n}: ${alt}`;
+      $$('.lb-thumb', strip).forEach((b, k) => {
+        b.setAttribute('aria-current', String(k === index));
+        if (k === index) strip.scrollTo({ left: b.parentNode.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+      });
+      // The photograph changes once the next one is ready, sliding in from the side it comes from.
+      const mine = ++token;
+      const next = new Image();
+      next.src = srcOf(id, num);
+      const slow = setTimeout(() => { if (mine === token) stage.classList.add('is-loading'); }, 180);
+      const swap = () => {
+        if (mine !== token) return;
+        clearTimeout(slow);
+        stage.classList.remove('is-loading');
+        img.style.transition = 'none';
+        img.style.opacity = '0';
+        img.style.transform = dir && !reduced ? `translateX(${dir * 28}px)` : '';
+        img.width = w;
+        img.height = h;
+        img.alt = alt;
+        img.src = next.src;
+        void img.offsetWidth;
+        img.style.transition = '';
+        img.style.opacity = '';
+        img.style.transform = '';
+      };
+      (next.decode ? next.decode() : Promise.resolve()).then(swap, swap);
+      for (const k of [index + 1, index - 1]) new Image().src = srcOf(id, set.photos[(k + n) % n][0]);
+    };
+
+    const open = (gallery, start, from) => {
+      id = gallery;
+      set = sets[gallery];
+      opener = from;
+      kind.textContent = set.kind;
+      title.textContent = set.title;
+      if (set.sub) {
+        const sub = d.createElement('span');
+        sub.className = 'lb-sub';
+        sub.textContent = set.sub;
+        title.append(sub);
+      }
+      strip.replaceChildren(...set.photos.map(([num], k) => {
+        const li = d.createElement('li');
+        const b = d.createElement('button');
+        b.type = 'button';
+        b.className = 'lb-thumb';
+        b.setAttribute('aria-label', `Photograph ${k + 1}`);
+        const thumb = new Image(180, 120);
+        thumb.alt = '';
+        thumb.decoding = 'async';
+        thumb.src = `${base}${gallery}/${pad(num)}-t.webp`;
+        b.append(thumb);
+        b.addEventListener('click', () => { if (k !== index) show(k, k > index ? 1 : -1); });
+        li.append(b);
+        return li;
+      }));
+      // Everything behind the card is out of reach until it closes.
+      shut = Array.from(d.body.children).filter((el) => el !== lb && !el.inert && el.tagName !== 'SCRIPT');
+      for (const el of shut) el.inert = true;
+      html.classList.add('lb-open');
+      img.removeAttribute('src');
+      lb.hidden = false;
+      show(start, 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => lb.classList.add('is-open')));
+      $('.lb-next', lb).focus({ preventScroll: true });
+    };
+
+    const close = () => {
+      if (lb.hidden || !set) return;
+      token += 1;
+      set = null;
+      lb.classList.remove('is-open');
+      for (const el of shut) el.inert = false;
+      shut = [];
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+      setTimeout(() => {
+        if (set) return;
+        lb.hidden = true;
+        html.classList.remove('lb-open');
+      }, reduced ? 0 : 360);
+    };
+
+    $('.lb-prev', lb).addEventListener('click', () => show(index - 1, -1));
+    $('.lb-next', lb).addEventListener('click', () => show(index + 1, 1));
+    $('.lb-close', lb).addEventListener('click', close);
+    $('.lb-backdrop', lb).addEventListener('click', close);
+    d.addEventListener('keydown', (e) => {
+      if (!set) return;
+      const moves = { ArrowRight: [index + 1, 1], ArrowLeft: [index - 1, -1], Home: [0, -1], End: [set.photos.length - 1, 1] };
+      if (e.key === 'Escape') close();
+      else if (moves[e.key]) show(...moves[e.key]);
+      else return;
+      e.preventDefault();
+    });
+    let sx = 0;
+    let sy = 0;
+    let swiping = false;
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { swiping = true; sx = e.clientX; sy = e.clientY; } });
+    stage.addEventListener('pointercancel', () => { swiping = false; });
+    stage.addEventListener('pointerup', (e) => {
+      if (!swiping) return;
+      swiping = false;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - sy) * 1.4) show(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
+
+    d.addEventListener('click', (e) => {
+      const from = e.target.closest('[data-gallery]');
+      if (!from || !sets[from.dataset.gallery] || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const gallery = from.dataset.gallery;
+      const href = from.getAttribute('href');
+      const at = href ? sets[gallery].photos.findIndex(([num]) => abs(srcOf(gallery, num)) === abs(href)) : 0;
+      open(gallery, Math.max(0, at), from);
+    });
+  }
+
   // An enquiry sent from a product page names the product in the form.
   function enquiryFromProduct() {
     const product = new URLSearchParams(location.search).get('product');
@@ -696,7 +859,7 @@
   }
 
   function init() {
-    [fileLinks, noOrphans, loaderOnce, navbar, progress, cursor, sideDots, backToTop, reveals, splitTitles, counters, parallax, tilt, forms, enquiryFromProduct, packSizes, faq, scenes]
+    [fileLinks, noOrphans, loaderOnce, navbar, progress, cursor, sideDots, backToTop, reveals, splitTitles, counters, parallax, tilt, forms, enquiryFromProduct, packSizes, galleries, faq, scenes]
       .forEach(safely);
     html.classList.add('motion-ready');
     if (G) window.addEventListener('load', () => window.ScrollTrigger.refresh(), { once: true });

@@ -32,7 +32,6 @@ INK = (6, 6, 17)
 CROPS = {
     "refinery": ("home_1.png", (940, 0, 1651, 680)),      # right of "YOUR ULTIMATE..." headline
     "formula": ("home_2.png", (0, 222, 1651, 680)),       # below the "VISION SINCE 1998" banner
-    "touring": ("home_3.png", (20, 300, 705, 680)),       # the Civic, left of the packs
     "fleet": ("home_6.png", (830, 205, 1651, 680)),       # right of and below the headline
     "marine": ("home_7.png", (0, 0, 742, 680)),           # left of "Your Dependable..."
     "rig": ("w1.png", (955, 0, 1920, 872)),               # right of "We offer sustainable..."
@@ -57,7 +56,9 @@ STOCK = {
 # The client's own racing photographs, from the public albums of its Facebook page
 # (facebook.com/PrinceLubricants), saved at the size Facebook serves them in tools/data/social/,
 # which is not committed. Each one's page: facebook.com/photo/?fbid=<id>. None carries a
-# photographer's mark; the album shots that did are left out.
+# photographer's mark; the album shots that did are left out. The albums' lists still name the
+# photographs the Motorsport archive showed before the client's own files replaced it (see
+# tools/build-racing.py).
 #   formula-*   album "Photos": the PRINCE LUBRICANTS liveried Carlin single-seater, car 3
 #               (fbid 1069755675589537, 1069756805589424, 1069758272255944, 1069758342255937,
 #               1069757498922688)
@@ -65,24 +66,15 @@ STOCK = {
 #   endurance-* album "NÜRBURGRING ENDURANCE RACING CHAMPIONSHIP" (344137394818039,
 #               344137744818004, 344137854817993)
 #   gymkhana-*  album "UR GYMKHANA MALAYSIA" (392881547484309, 392881487484315)
-#   smoke       album "ULTRA SUPER GT GYMKHANA TRIALS" (381384758633988)
-#   touring-87  album "Mobile uploads" (1062612969637141)
 # name: (file, crop box or None, widest edge in px)
 SOCIAL = {
     "formula-alps": ("photos-46.jpg", None, 2048),
     "formula-pass": ("photos-39.jpg", None, 2048),
     "formula-cockpit": ("photos-24.jpg", None, 1400),
     "formula-grid": ("photos-23.jpg", None, 1200),
-    "formula-kerb": ("photos-32.jpg", None, 1200),
     "gt-911": ("blancpain-00.jpg", None, 960),
-    "gt-paddock": ("blancpain-12.jpg", None, 960),
     "endurance-315": ("nurburgring-03.jpg", None, 960),
-    "endurance-pit": ("nurburgring-08.jpg", None, 960),
-    "endurance-dusk": ("nurburgring-10.jpg", None, 720),
     "gymkhana-s2000": ("gymkhana-11.jpg", None, 1400),
-    "gymkhana-crowd": ("gymkhana-07.jpg", None, 1200),
-    "smoke": ("gt-gymkhana-00.jpg", None, 800),
-    "touring-87": ("mobile-18.jpg", None, 1024),
 }
 
 

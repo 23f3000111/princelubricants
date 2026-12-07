@@ -93,9 +93,21 @@ async (page, base = 'http://127.0.0.1:8765') => {
           // The whole card is its link.
           clickable: cards.every((a) => { const l = a.querySelector('a.stretched').getBoundingClientRect(); const s = getComputedStyle(a.querySelector('a.stretched'), '::before'); return l.width > 0 && s.position === 'absolute'; }),
           uneven,
+          // Its opening is cream with dark words under a solid menu bar, and the menu of types
+          // below it light too, as on a product's page.
+          cream: (() => {
+            const hero = document.querySelector('.ty-hero');
+            const nav = getComputedStyle(document.querySelector('#nav')).backgroundColor;
+            const accent = document.querySelector('.ty-hero h1 span:not(.glue)');
+            return hero.matches('[data-light]') && /rgb\(255, 251, 234\)/.test(getComputedStyle(hero).backgroundImage)
+              && getComputedStyle(hero.querySelector('h1')).color === 'rgb(17, 17, 17)'
+              && (!accent || getComputedStyle(accent).color === 'rgb(184, 134, 11)')
+              && !/rgba\(0, 0, 0, 0\)|transparent/.test(nav)
+              && getComputedStyle(document.querySelector('.type-nav')).backgroundColor === 'rgb(255, 255, 255)';
+          })(),
         };
       }, { c: cat, ty: type }));
-      t.pass = t.status === 200 && t.h1 === 1 && t.menu && t.current && t.gold && t.names && t.facts && t.clickable && t.uneven === 0 && t.images && t.cropped === 0 && !t.overflow && !t.errors.length;
+      t.pass = t.status === 200 && t.h1 === 1 && t.menu && t.current && t.gold && t.names && t.facts && t.clickable && t.uneven === 0 && t.cream && t.images && t.cropped === 0 && !t.overflow && !t.errors.length;
       out.types[`${cat.id}/${type.id}`] = t.pass ? 'ok' : t;
       out.pass = out.pass && t.pass;
     }

@@ -566,4 +566,5 @@ on the DOT 4 product page asking for the whole first section in cream.
    client's King of Europe and CTCC photographs.
 5. **A product page opens on cream**: the whole first section, its words dark and its gold
    deeper (the light sections' golds), the pack on a white card, under a menu bar that is
-   dark from the start.
+   dark from the start. A product type's page opens the same way, and its menu of types sits
+   on white below, so the top of the page is light throughout.

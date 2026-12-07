@@ -591,12 +591,12 @@ ${r.products.map((p, k) => docCard(p, root, hrefOf(p), k)).join('\n')}
   const step = (t, dir, cls) => `<a class="ts-link ${cls}" href="../${t.id}/#types"><span class="ts-dir">${dir}</span><span class="ts-name">${esc(t.title)}</span></a>`;
   const n = cat.types.length;
   return `${head({ title: info.title, description: info.description, canonical: url, ld, keywords: info.keywords })}
-<body data-section="products">
+<body data-section="products" data-nav="solid">
 <!-- @header -->
 <!-- /@header -->
 <main id="main" tabindex="-1">
 
-  <section class="section bg-d2 tech ty-hero" data-intro data-dot="${esc(type.title)}">
+  <section class="section bg-cream tech ty-hero" data-intro data-light data-dot="${esc(type.title)}">
     <div class="container">
       <nav class="breadcrumb breadcrumb--left rv" aria-label="Breadcrumb"><ol><li><a href="${root}">Home</a></li><li><a href="../../">Products</a></li><li><a href="../">${esc(cat.name)}</a></li><li><span aria-current="page">${esc(type.title)}</span></li></ol></nav>
       <div class="tech-grid ty-grid">

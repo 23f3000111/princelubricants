@@ -587,3 +587,17 @@ on the DOT 4 product page asking for the whole first section in cream.
    model typed is read as its make; every result shows what named it.
 6. **AirAsia and Expo 2017 photographs**: the model A320 from the Drive; for the Expo, which no
    usable photograph shows, Beijing (CC BY-SA, credited) until the client sends the stand.
+
+## 17. Speed, 2026-12-08
+
+The client's machine hung on the site. The pages now do nothing when nothing happens:
+1. **No loop runs for its own sake.** The ring cursor draws only while the pointer moves; the
+   hero's gold dust is one pre-drawn sprite at 30 frames a second, only on screen and with the
+   tab in front; ScrollTrigger (whose keep-alive frame loop never stopped) is gone: titles rise
+   by IntersectionObserver and backgrounds drift on scroll only.
+2. **Looping decoration pauses off screen** (a section marked `is-off`) and after 20 seconds
+   with nobody at the page (`is-idle`, until the next move); the stats sheen slides on the
+   compositor.
+3. **No backdrop blur**: bars and cards that were see-through and blurred are near opaque.
+4. **A still page for a slow machine**: four cores or fewer, 4 GB or less, or frames slower than
+   about 40 a second mark the page `low-power`: one-off reveals stay, loops do not.

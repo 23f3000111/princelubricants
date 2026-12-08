@@ -17,9 +17,12 @@
   const mq = (q) => window.matchMedia(q).matches;
   const reduced = html.classList.contains('reduced') || mq('(prefers-reduced-motion: reduce)');
   const finePointer = mq('(hover: hover) and (pointer: fine)');
-  const G = window.gsap && window.ScrollTrigger ? window.gsap : null;
+  // A machine with few cores or little memory (the head script marks it low-power) keeps the
+  // one-off reveals but none of the motion that runs on and on.
+  const lowPower = html.classList.contains('low-power');
+  const G = window.gsap || null;
   const Split = G && window.SplitText ? window.SplitText : null;
-  if (G) G.registerPlugin(window.ScrollTrigger, ...(Split ? [Split] : []));
+  if (Split) G.registerPlugin(Split);
 
   // Resolves once the first-visit loader has gone (at once on later pages), so an intro
   // never plays underneath it. A timer guarantees it resolves whatever else happens.
@@ -218,16 +221,21 @@
     if (!ring || !dot || !finePointer || reduced) return;
     html.classList.add('cursor-on');
     let mx = -100, my = -100, rx = -100, ry = -100;
+    // The ring eases after the pointer only while it has somewhere to go: once it has caught
+    // up, no frame is drawn until the pointer moves again, so an idle page costs nothing.
+    let following = false;
+    const follow = () => {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      if (Math.abs(mx - rx) < 0.3 && Math.abs(my - ry) < 0.3) { rx = mx; ry = my; following = false; }
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      if (following) requestAnimationFrame(follow);
+    };
     window.addEventListener('pointermove', (e) => {
       mx = e.clientX; my = e.clientY;
       dot.style.transform = `translate(${mx}px, ${my}px)`;
+      if (!following) { following = true; requestAnimationFrame(follow); }
     }, { passive: true });
-    (function follow() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(follow);
-    })();
     window.addEventListener('pointerdown', () => ring.classList.add('click'));
     window.addEventListener('pointerup', () => ring.classList.remove('click'));
     d.addEventListener('pointerover', (e) => {
@@ -328,10 +336,16 @@
             });
             return undefined;
           }
-          return G.from(self.lines, {
-            yPercent: 110, duration: 1.05, ease: 'expo.out', stagger: 0.09,
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true, onEnter: () => { played = true; } },
-          });
+          // Below the fold, the lines wait under their masks until the title comes into view.
+          G.set(self.lines, { yPercent: 110 });
+          const io = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            io.disconnect();
+            played = true;
+            G.to(self.lines, { yPercent: 0, duration: 1.05, ease: 'expo.out', stagger: 0.09 });
+          }, { rootMargin: '0px 0px -12% 0px' });
+          io.observe(el);
+          return undefined;
         },
       });
     });
@@ -372,22 +386,97 @@
     els.forEach((el) => io.observe(el));
   }
 
+  /* Backgrounds that drift slower than the page. Only those in view move, only while the page
+     scrolls, one frame per scroll at most; nothing runs between scrolls. Left still on a
+     low-power machine. */
   function parallax() {
-    if (!G || reduced) return;
-    for (const el of $$('[data-parallax]')) {
-      const amount = (parseFloat(el.dataset.parallax) || 0.12) * 100;
-      const atTop = !!el.closest('.hero, .page-hero');
-      G.fromTo(el, { yPercent: atTop ? 0 : -amount / 2 }, {
-        yPercent: atTop ? amount : amount / 2,
-        ease: 'none',
-        scrollTrigger: { trigger: el.parentElement, start: atTop ? 'top top' : 'top bottom', end: 'bottom top', scrub: true },
-      });
+    if (reduced || lowPower) return;
+    const items = $$('[data-parallax]').map((el) => ({
+      el,
+      amount: (parseFloat(el.dataset.parallax) || 0.12) * 100,
+      atTop: !!el.closest('.hero, .page-hero'),
+      box: el.parentElement,
+      on: false,
+    }));
+    if (!items.length) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const it = items.find((x) => x.box === e.target);
+        if (it) it.on = e.isIntersecting;
+      }
+      schedule();
+    });
+    items.forEach((it) => io.observe(it.box));
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      for (const it of items) {
+        if (!it.on) continue;
+        const r = it.box.getBoundingClientRect();
+        // 0 where the effect starts, 1 where it ends: from the top of the page for a hero,
+        // from entering the viewport for a band further down.
+        const p = it.atTop ? Math.min(1, Math.max(0, -r.top / r.height)) : Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        const y = it.atTop ? p * it.amount : -it.amount / 2 + p * it.amount;
+        // `translate` adds to the background's own transform (its scale) instead of replacing it.
+        it.el.style.translate = `0 ${y.toFixed(2)}%`;
+      }
+    };
+    const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+  }
+
+  /* A machine that cannot keep up is treated as low-power from then on, whatever its cores
+     said: if, a moment after the page is ready, frames come slower than about forty a second,
+     the looping decoration stops (CSS .low-power, and the dust checks the class). */
+  function frameWatch() {
+    if (reduced || lowPower) return;
+    const gaps = [];
+    let last = 0;
+    const tick = (now) => {
+      if (d.hidden) return;
+      if (last) gaps.push(now - last);
+      last = now;
+      if (gaps.length < 90) { requestAnimationFrame(tick); return; }
+      const sorted = [...gaps].sort((a, b) => a - b);
+      const slow = gaps.filter((g) => g > 40).length / gaps.length;
+      if (sorted[gaps.length >> 1] > 24 || slow > 0.25) html.classList.add('low-power');
+    };
+    pageReady.then(() => setTimeout(() => requestAnimationFrame(tick), 1200));
+  }
+
+  /* Decoration that moves on and on (rings, orbits, the molecule, the ticker, the map's pings)
+     stops while its section is off screen, and when the tab is hidden: the browser then has
+     nothing to draw for it. */
+  function pauseOffscreen() {
+    const boxes = $$('main > section, main > .ticker, .ticker, .band');
+    if (!boxes.length || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle('is-off', !e.isIntersecting);
+    }, { rootMargin: '120px 0px' });
+    boxes.forEach((b) => io.observe(b));
+    // A page left open with nobody at it goes still after a while (html.is-idle pauses every
+    // loop, the dust included) and wakes at the first move, scroll or key.
+    let timer = 0;
+    const wake = () => {
+      clearTimeout(timer);
+      if (html.classList.contains('is-idle')) {
+        html.classList.remove('is-idle');
+        d.dispatchEvent(new Event('prince:wake'));
+      }
+      timer = setTimeout(() => html.classList.add('is-idle'), 20000);
+    };
+    for (const type of ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart', 'wheel']) {
+      window.addEventListener(type, wake, { passive: true });
     }
+    wake();
   }
 
   // index.html's 3D card tilt, with a glare that follows the pointer.
   function tilt() {
-    if (!finePointer || reduced) return;
+    if (!finePointer || reduced || lowPower) return;
     for (const card of $$('.tilt')) {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
@@ -556,16 +645,27 @@
   };
 
   // Gold dust rising through the hero, as in index.html, on one canvas.
+  /* The dust is drawn from one glowing dot painted once, not a canvas shadow per dot per frame
+     (the shadow blur was what kept slower machines busy). It moves at 30 frames a second, only
+     while the hero is on screen and the tab is in front, at the screen's plain resolution, and
+     not at all on a low-power machine. */
   SCENES.particles = (canvas) => {
-    if (reduced) return;
+    if (reduced || lowPower) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    const sprite = d.createElement('canvas');
+    sprite.width = sprite.height = 32;
+    const s = sprite.getContext('2d');
+    const glow = s.createRadialGradient(16, 16, 0, 16, 16, 16);
+    glow.addColorStop(0, 'rgba(255, 236, 140, 1)');
+    glow.addColorStop(0.25, 'rgba(255, 215, 0, .9)');
+    glow.addColorStop(1, 'rgba(255, 200, 0, 0)');
+    s.fillStyle = glow;
+    s.fillRect(0, 0, 32, 32);
     let w = 0, h = 0;
     const resize = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
       w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = w; canvas.height = h;
     };
     resize();
     window.addEventListener('resize', resize);
@@ -573,31 +673,34 @@
       x: Math.random() * w,
       y: anywhere ? Math.random() * h : h + 10,
       r: Math.random() * 2.2 + 0.6,
-      vy: -(Math.random() * 0.45 + 0.12),
-      vx: (Math.random() - 0.5) * 0.18,
+      vy: -(Math.random() * 0.9 + 0.24),
+      vx: (Math.random() - 0.5) * 0.36,
       a: Math.random() * 0.5 + 0.2,
       t: Math.random() * Math.PI * 2,
     });
-    const dots = Array.from({ length: Math.round(Math.min(70, w / 20)) }, () => spawn(true));
-    let visible = true;
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
-    (function frame() {
-      if (visible) {
-        ctx.clearRect(0, 0, w, h);
-        for (const p of dots) {
-          p.x += p.vx; p.y += p.vy; p.t += 0.02;
-          if (p.y < -12) Object.assign(p, spawn(false));
-          const alpha = p.a * (0.55 + 0.45 * Math.sin(p.t)) * Math.min(1, p.y / (h * 0.25));
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 215, 0, ${alpha.toFixed(3)})`;
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = 'rgba(255, 200, 0, .85)';
-          ctx.fill();
-        }
-      }
+    const dots = Array.from({ length: Math.round(Math.min(40, w / 32)) }, () => spawn(true));
+    let inView = false;
+    let running = false;
+    let last = 0;
+    const frame = (now) => {
+      if (!inView || d.hidden || html.classList.contains('low-power') || html.classList.contains('is-idle')) { running = false; return; }
       requestAnimationFrame(frame);
-    })();
+      if (now - last < 33) return;
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of dots) {
+        p.x += p.vx; p.y += p.vy; p.t += 0.04;
+        if (p.y < -12) Object.assign(p, spawn(false));
+        ctx.globalAlpha = Math.max(0, p.a * (0.55 + 0.45 * Math.sin(p.t)) * Math.min(1, p.y / (h * 0.25)));
+        const size = p.r * 7;
+        ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
+    };
+    const start = () => { if (!running && inView && !d.hidden && !html.classList.contains('is-idle')) { running = true; requestAnimationFrame(frame); } };
+    d.addEventListener('prince:wake', start);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; start(); }).observe(canvas);
+    d.addEventListener('visibilitychange', start);
   };
 
   /* Enquiry and application forms. The browser's own validation runs first: the submit
@@ -872,7 +975,6 @@
       for (const cat of cats) cat.hidden = !cat.querySelector('details.faq-item:not([hidden])');
       if (empty) empty.hidden = shown > 0;
       if (status) status.textContent = words.length ? `${shown} ${shown === 1 ? 'question matches' : 'questions match'}` : '';
-      if (G) window.ScrollTrigger.refresh();
     };
     let timer = 0;
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(apply, 120); });
@@ -880,10 +982,9 @@
   }
 
   /* A link to a section of another page (/products/#marine) lands on that section. Left alone,
-     the browser glides there (scroll-behavior: smooth) and ScrollTrigger's refresh, which saves
-     and restores the scroll position as the page loads, ends the glide half way. So the jump is
-     made here, then made again when the page has loaded and when the fonts are in, as both can
-     move the section. It stops for good once the visitor scrolls, and it leaves a page they come
+     the browser glides there (scroll-behavior: smooth) while the page is still loading, and the
+     glide can end half way. So the jump is made here, then made again when the page has loaded
+     and when the fonts are in, as both can move the section. It stops for good once the visitor scrolls, and it leaves a page they come
      back to alone: the browser returns them to the place they had reached. */
   function landOnSection() {
     const target = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -911,10 +1012,9 @@
   }
 
   function init() {
-    [fileLinks, noOrphans, loaderOnce, navbar, progress, cursor, sideDots, backToTop, reveals, splitTitles, counters, parallax, tilt, forms, enquiryFromProduct, packSizes, galleries, faq, scenes]
+    [fileLinks, noOrphans, loaderOnce, navbar, progress, cursor, sideDots, backToTop, reveals, splitTitles, counters, parallax, pauseOffscreen, frameWatch, tilt, forms, enquiryFromProduct, packSizes, galleries, faq, scenes]
       .forEach(safely);
     html.classList.add('motion-ready');
-    if (G) window.addEventListener('load', () => window.ScrollTrigger.refresh(), { once: true });
     safely(landOnSection);
   }
 

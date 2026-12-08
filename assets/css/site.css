@@ -1217,7 +1217,8 @@ body[data-nav="solid"] #nav { top: 0; background: rgba(6, 6, 17, .94); -webkit-b
 .ty-hero[data-light] .page-title span:not(.glue) { color: var(--gold-text); }
 .ty-hero[data-light] .ty-series a { border-color: rgba(184, 134, 11, .32); background: #fff; color: var(--td); box-shadow: 0 4px 14px rgba(143, 108, 0, .06); }
 .ty-hero[data-light] .ty-series a:hover { border-color: var(--gold-text); background: var(--cream3); }
-.ty-hero[data-light] .ty-visual { background: radial-gradient(circle at 50% 54%, #fff 0%, #fff 46%, var(--cream2) 100%); box-shadow: 0 26px 60px rgba(143, 108, 0, .14), inset 0 0 0 1px rgba(184, 134, 11, .28); }
+/* No card round a type's packs either: they stand on the cream, on their shadow. */
+.ty-hero[data-light] .ty-visual { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
 .pd-hero[data-light] .pd-info .sec-label:hover { color: #000; }
 .pd-hero[data-light] .pd-title { color: var(--td); }
 .pd-hero[data-light] .pd-title span:not(.glue) { color: var(--gold-text); }

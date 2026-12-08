@@ -573,9 +573,9 @@ on the DOT 4 product page asking for the whole first section in cream.
 
 1. **No product counts** anywhere: category openings, type pages (the sentence, the series
    buttons, the menu of types), the Products page lists, the type tiles.
-2. **Packs stand still** and larger: no floating anywhere; on a product page the pack stands
-   on the cream without its white box; the FS1 pair on Home, Technology and P-9 ESTER is
-   cropped close.
+2. **Packs stand still** and larger: no floating anywhere; on a product page and a type page
+   the packs stand on the cream without a white box; the FS1 pair on Home, Technology and
+   P-9 ESTER is cropped close.
 3. **Motorsport is its gallery**: the GP3 car in the hero (from the Drive), the heritage text
    across the page, the Drive's events in the ticker, and the event cards; the six discipline
    sections are gone ("too big a section"), and Gymkhana, which has no photographs, with them.

@@ -43,10 +43,15 @@ CATEGORIES = {
 FIXES = {
     "Why are esters used in high-performance engine oils": "Why are esters used in high-performance engine oils?",
 }
+# Words taken out of an answer: Gymkhana has no photographs in the client's Drive, so the site
+# no longer names it anywhere (the client's note, December 2026).
+CUTS = [("rally, drifting and gymkhana have", "rally and drifting have")]
 
 
 def tidy(text):
     text = re.sub(r"\s+", " ", str(text)).strip()
+    for old, new in CUTS:
+        text = text.replace(old, new)
     return FIXES.get(text, text)
 
 

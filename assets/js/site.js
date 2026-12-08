@@ -58,8 +58,10 @@
      <br> ends, stay on one line, so a line never ends on a word by itself. A pair inside
      one text node goes into a no-wrap span, which also holds a hyphenated word together;
      a pair across an element boundary gets a no-break space. Runs before the titles are
-     split and typed. Once the fonts are in, anything glued that no longer fits its box is
-     put back the way it was, so a narrow screen wraps as before. */
+     split and typed. Once the fonts are in, a pair wider than the room its text has without
+     it is let go again, so a narrow screen wraps as before. Comparing with the box alone is
+     not enough: a grid or flex item grows to hold its longest unbroken run, and on a phone
+     a glued pair took its whole column past the edge of the screen. */
   const GLUED = 'main h1, main h2, main h3, main h4, main p, .site-footer p';
   function noOrphans() {
     const wide = mq('(min-width: 900px)');
@@ -68,18 +70,30 @@
       const typed = el.matches('[data-scene="typewriter"]');
       if (typed && !wide) continue;
       if (getComputedStyle(el).display === 'flex') continue;   // a glued pair would become a flex item of its own
-      const before = el.cloneNode(true);
-      if (glueLines(el) && !typed) glued.push([el, before]);
+      const pairs = glueLines(el);
+      if (pairs.length && !typed) glued.push({ el, pairs });
     }
+    if (!glued.length) return;
+    // Measured all together, so the page lays out three times, not three times a paragraph.
     fontsReady.then(() => {
-      for (const [el, before] of glued) {
-        const box = el.getBoundingClientRect();
-        const room = el.parentElement.getBoundingClientRect();
-        if (el.scrollWidth > el.clientWidth + 1 || box.right > room.right + 1) el.replaceChildren(...before.childNodes);
-      }
+      const over = glued.map(({ el }) => el.scrollWidth > el.clientWidth + 1);
+      const inline = glued.map(({ el }) => el.getAttribute('style'));
+      for (const { el } of glued) Object.assign(el.style, { width: 'min-content', minWidth: '0', maxWidth: 'none' });
+      const need = glued.map(({ el }) => el.offsetWidth);   // the longest run that cannot break, glued
+      glued.forEach(({ el, pairs }, i) => {
+        if (inline[i] === null) el.removeAttribute('style');
+        else el.setAttribute('style', inline[i]);
+        pairs.forEach((pair) => pair.undo());
+      });
+      const room = glued.map(({ el }) => el.offsetWidth);   // its width with nothing glued anywhere
+      glued.forEach(({ pairs }, i) => {
+        if (!over[i] && need[i] <= room[i] + 1) pairs.forEach((pair) => pair.redo());
+      });
     });
   }
 
+  // Glues the last two words of each line; returns, for each pair glued, how to part and
+  // rejoin it in place (the nodes stay the same, so nothing bound to them is lost).
   function glueLines(el) {
     const lines = [[]];
     (function walk(node) {
@@ -89,7 +103,7 @@
         else if (child.nodeType === Node.ELEMENT_NODE && !child.matches('.glue, svg, script')) walk(child);
       }
     })(el);
-    return lines.map(glueLastTwo).some(Boolean);
+    return lines.map(glueLastTwo).filter(Boolean);
   }
 
   function glueLastTwo(nodes) {
@@ -102,7 +116,7 @@
     while (j >= 0 && !space(j)) j -= 1;
     const gapEnd = j;
     while (j >= 0 && space(j)) j -= 1;
-    if (end < 0 || gapEnd < 0 || j < 0) return false;
+    if (end < 0 || gapEnd < 0 || j < 0) return null;
     const gapStart = j + 1;
     while (j >= 0 && !space(j)) j -= 1;
     const [first, from] = at[j + 1];
@@ -114,11 +128,12 @@
       span.className = 'glue';
       pair.replaceWith(span);
       span.append(pair);
-      return true;
+      return { undo: () => span.replaceWith(pair), redo: () => { pair.replaceWith(span); span.append(pair); } };
     }
     for (let g = gapEnd; g >= gapStart; g -= 1) at[g][0].deleteData(at[g][1], 1);
-    at[gapStart][0].insertData(at[gapStart][1], ' ');
-    return true;
+    const [node, offset] = at[gapStart];
+    node.insertData(offset, '\u00a0');
+    return { undo: () => node.replaceData(offset, 1, ' '), redo: () => node.replaceData(offset, 1, '\u00a0') };
   }
 
   function loaderOnce() {

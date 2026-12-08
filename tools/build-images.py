@@ -34,7 +34,6 @@ INK = (6, 6, 17)
 # name: (source, crop box (left, top, right, bottom) or None for the whole frame)
 CROPS = {
     "refinery": ("home_1.png", (940, 0, 1651, 680)),      # right of "YOUR ULTIMATE..." headline
-    "formula": ("home_2.png", (0, 222, 1651, 680)),       # below the "VISION SINCE 1998" banner
     "fleet": ("home_6.png", (830, 205, 1651, 680)),       # right of and below the headline
     "marine": ("home_7.png", (0, 0, 742, 680)),           # left of "Your Dependable..."
     "rig": ("w1.png", (955, 0, 1920, 872)),               # right of "We offer sustainable..."
@@ -75,10 +74,13 @@ SOCIAL = {
 
 
 # From the client's Drive folder of racing photographs (tools/data/racing/, see build-racing.py):
-# the Motorsport hero, the GP3 single-seater at Silverstone, large enough to fill a wide screen.
+# the Motorsport hero, the GP3 single-seater at Silverstone, large enough to fill a wide screen;
+# and Home's motorsport panel, the same car whole and side on in testing at Barcelona. The panel
+# held the old site's F1 banner, a 1651x458 strip, until the client saw the car cut and soft.
 # name: (event folder, file, widest edge in px)
 DRIVE = {
     "gp3-hero": ("FIA GP3", "Mitch Gilbert, Carlin, GP2 Silverstone 2015-0483.jpg", 2400),
+    "gp3-panel": ("FIA GP3", "Mitch Gilbert, Carlin, GP3 Test Barcelona-7317.jpg", 2000),
 }
 
 
@@ -129,24 +131,6 @@ def racing_range():
     img = Image.open(SRC / "home_3.png").convert("RGB")
     flat_fill(img, (700, 190, 772, 252), (690, 300))   # the tail of "The Champion's Choice."
     return img.crop((705, 222, 1545, 645))
-
-
-def fs1_jug():
-    """The FS1 5W-30 jug. Its foot overhangs the banner onto white, so the white is
-    blended into the yellow by how white each pixel is, which keeps the jug's edge."""
-    img = Image.open(SRC / "home_4.png").convert("RGB")
-    flat_fill(img, (1036, 88, 1090, 180), (1050, 200))   # the "d" of "Ester-Based"
-    img = img.crop((1040, 60, 1610, 680))
-    yellow = img.getpixel((20, 20))
-    px = img.load()
-    w, h = img.size
-    for y in range(500, h):
-        for x in range(w):
-            r, g, b = px[x, y]
-            t = max(0.0, min(1.0, (min(r, g, b) - 200) / 55))
-            if t > 0:
-                px[x, y] = tuple(round(c + (yc - c) * t) for c, yc in zip((r, g, b), yellow))
-    return img
 
 
 def fs1_duo():
@@ -296,7 +280,6 @@ def main(only=None):
         img = Image.open(SRC / file).convert("RGB")
         made.append(save_webp(img.crop(box) if box else img, name))
     made.append(save_webp(racing_range(), "racing-range"))
-    made.append(save_webp(fs1_jug(), "fs1"))
     made.append(save_webp(fs1_duo_close(), "fs1-duo-close", quality=86))
     made += stock()
     made += social()

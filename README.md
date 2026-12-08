@@ -98,8 +98,10 @@ disk.
   5. run the three build commands above, then the tests below.
 - **Line breaks.** A heading or paragraph never ends on a word by itself: `site.js`
   keeps the last two words of each one, and of each line a `<br>` ends, together, and
-  lets go again wherever the pair would not fit. `tools/checks/orphans.js` checks every
-  page at five desktop widths.
+  lets go again wherever the pair would not fit the room the text has without it (on a
+  phone, a long pair such as "PERFORMANCE FORWARD." used to push its column past the
+  screen's edge). `tools/checks/orphans.js` checks every page at five desktop widths, and
+  `tools/checks/edges.js` that no text runs off a phone's screen.
 - **Forms.** Contact and Become a Distributor open a mail draft to
   info@princelubricants.com. To post to a form service instead, set `formEndpoint` in
   the `SITE` constant near the top of `assets/js/site.js`.
@@ -128,8 +130,9 @@ Two scripts make assets and only need to run again if their sources change:
   Ducati Panigale (Bobby Thapa, Unsplash photo tnAYx91-Qn4, Unsplash licence). And it sizes
   the client's own racing photographs, saved from the public albums of its Facebook page
   into `tools/data/social/` (each one's photo id is in `SOCIAL`);
-  `python tools/build-images.py social` does only those. `drive` makes the Motorsport hero from
-  the client's Drive photographs (`DRIVE`), `stock` the stock photographs, among them the
+  `python tools/build-images.py social` does only those. `drive` makes the Motorsport hero and
+  Home's motorsport panel from the client's Drive photographs (`DRIVE`), `stock` the stock
+  photographs, among them the
   Beijing skyline on the Expo 2017 story (CC BY-SA 4.0, credited on the page), and `close` the
   FS1 pair cropped close, which Home, Technology and P-9 ESTER show large.
 - `python tools/build-racing.py` makes the racing galleries from the photographs the client
@@ -156,7 +159,9 @@ Browser checks used during development are in `tools/checks/`. Each one exports 
 `async (page) => result` function for Playwright to run against the preview server.
 `orphans.js`, `published.js` and `final.js` take a list of paths, so a change can be checked
 on the pages it touches (`final.js` is best run a few pages at a time). `landing.js` checks
-that links to a section of another page land on it.
+that links to a section of another page land on it. `edges.js` checks that nothing is cut off
+at an edge: no text past a phone's screen, every pack whole in the pack photographs, and the
+cars whole in Home's motorsport photograph and the Competition banner.
 
 ## Deploy
 
@@ -235,6 +240,7 @@ deployment made from this folder never publishes them.
 | 51 | "Stop the bounce" | No pack floats any more, anywhere. The FS1 pair on Home, Technology and P-9 ESTER is cropped close and shown large |
 | 52 | Gymkhana is not in the Drive | Taken off Motorsport and Home (heritage text, ticker, archive), the Motorsport description, `llms.txt` and the FAQ answer on motorsport (`CUTS` in `build-faq.py`: "rally and drifting"). The East African Safari Rally, also without photographs, is still named: keep or remove? |
 | 53 | "The website is slow; the system hangs" | Measured: with nothing touched, the pages kept the processor busy (on a CPU four times slower, Home 79% and Technology 93%), from three never-ending frame loops (the hero's gold dust, drawn with a canvas shadow per dot per frame; the ring cursor; ScrollTrigger's keep-alive) and looping CSS decoration, with blurred see-through bars redrawn on every scroll. Now: the dust is drawn from one sprite at 30 frames a second, only while its hero is on screen; the cursor draws only while the pointer moves; ScrollTrigger is gone (titles rise and backgrounds drift by IntersectionObserver and a scroll handler); looping decoration pauses off screen, and everything goes still after 20 seconds with nobody at the page; no backdrop blur anywhere. A machine with four cores or fewer, 4 GB of memory or less, or frames slower than about 40 a second gets a still page (`low-power`: no dust, rings, orbits, ticker or page-change wipe). Same CPU, idle: Home 40%, Technology 38%, a product page under 1%; on a low-power machine about 0% |
+| 54 | "Images are not fitted: cropped, cut by edges" | Measured on every page at six screen sizes, phone to wide screen: how much of each photograph is cut off, and how far it is enlarged past its own pixels. Most of it comes from the old site's photographs, small (700–965px wide) or thin strips, in bigger or squarer boxes; the client has been sent the sizes to replace them. Fixed without new photographs: Home's motorsport panel shows the GP3 car whole from the Drive (`gp3-panel`) instead of a slice of the old F1 strip, and runs the full width above the copy on a tablet or phone; the Competition banner keeps its car whole; the racing line-up on Home and Products shows every pack on its own yellow (`img-whole`); P-9 ESTER's FS1 and FSR cards show the packs whole, like FS1 EUROGEN's; and no heading runs off a phone's screen (the Company title, "LET'S MOVE PERFORMANCE FORWARD." on a 360px phone). `tools/checks/edges.js` keeps it so |
 
 ## Placeholders
 

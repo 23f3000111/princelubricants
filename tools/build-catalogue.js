@@ -41,7 +41,8 @@ const META = {
     keywords: 'engine oil Singapore, car engine oil, fully synthetic engine oil, ester engine oil, FS1, ATF, gear oil, brake fluid, coolant',
   },
   competition: {
-    h1: 'COMPETITION', photo: 'formula-pass.webp', pos: '38% 58%', dark: true,
+    // The car sits low in its frame (53-80% down): the crop keeps it whole, wheels and all.
+    h1: 'COMPETITION', photo: 'formula-pass.webp', pos: '50% 80%', dark: true,
     lines: 'Racing Engine Oils · Gear Oils · Brake Fluids · Coolants',
     title: 'Racing Engine Oils & Competition Fluids | PRINCE LUBRICANTS',
     description: 'FSR racing engine oils with P-9/P-12 double ester, PRO-SHIFT GT RACING gear oils, BRAKE FLUID GT RACING and GT COOLING race coolants from Singapore.',

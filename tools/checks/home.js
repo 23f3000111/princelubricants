@@ -27,7 +27,7 @@ async (page) => {
     'Hydraulic · Compressor · Turbine · Gear Oils', 'Outboard Engine Oils · Heavy-Duty Oils · System Lubricants',
     'EXPLORE ALL PRINCE LUBRICANTS PRODUCTS',
     'PERFORMANCE FORGED THROUGH MOTORSPORT.', 'FROM FORMULA RACING TO GT. FROM ENDURANCE TO DRIFT.',
-    'International motorsport has played a defining role in the performance journey of PRINCE LUBRICANTS. From FIA Formula and GT Challenges to Nürburgring endurance racing, the King of Europe Pro Drift Series, East African Safari Rally and countless Gymkhana, this extensive motorsport heritage reflects a performance philosophy shaped by competition, extreme operating conditions and the relentless pursuit of engine protection and reliability.',
+    'International motorsport has played a defining role in the performance journey of PRINCE LUBRICANTS. From FIA Formula and GT Challenges to Nürburgring endurance racing, the King of Europe Pro Drift Series and East African Safari Rally, this extensive motorsport heritage reflects a performance philosophy shaped by competition, extreme operating conditions and the relentless pursuit of engine protection and reliability.',
     'EXPLORE OUR MOTORSPORT HERITAGE',
     'DISCOVER PRINCE LUBRICANTS',
     'Discover the journey of PRINCE LUBRICANTS — from our beginnings in 1998 to our manufacturing capabilities, international presence and continued evolution as a mass-market high-performance lubricant specialist.',
@@ -113,7 +113,8 @@ async (page) => {
 
   const want = {
     tiles: ['PASSENGER CAR', 'COMPETITION', 'COMMERCIAL VEHICLE', 'POWERSPORTS', 'INDUSTRIAL', 'MARINE'],
-    archive: ['FIA FORMULA', 'GT', 'GYMKHANA', 'ENDURANCE', 'DRIFT', 'TOURING'],
+    // Six of the Drive's events, by their folder names (Gymkhana has no photographs, so it went).
+    archive: ['FIA GP3', 'FIA GT WORLD CUP', '24 HOURS OF NURBURGRING GERMANY', 'KING OF EUROPE PRO DRIFT', 'CTCC CHINA TOURING CAR CHAMPIONSHIP', 'MSS SUPERBIKE SERIES'],
     counters: ['>100,000', '>15,000', '30+', '70+', '200+'],
     tileHrefs: 'products/passenger-car/ products/competition/ products/commercial-vehicle/ products/powersports/ products/industrial/ products/marine/',
   };

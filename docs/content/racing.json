@@ -4,28 +4,28 @@
       "id": "fia-gp3",
       "folder": "FIA GP3",
       "title": "FIA GP3",
-      "sub": "",
-      "kind": "FIA Formula",
+      "car": "GP3 race car",
+      "country": "Europe",
       "focus": "50% 55%",
       "photos": [
-        { "n": 6, "file": "Mitch Gilbert, Carlin, GP3 Test Barcelona-7317.jpg", "alt": "The PRINCE LUBRICANTS single-seater, car 3, riding a red and white kerb in testing at Barcelona" },
-        { "n": 5, "file": "Mitch Gilbert, Carlin, GP3 Test Barcelona-4371.jpg", "alt": "A close view of the single-seater and its driver in testing at Barcelona, PRINCE LUBRICANTS on the sidepod" },
-        { "n": 3, "file": "Mitch Gilbert, Carlin, GP2 Silverstone 2015-0483.jpg", "alt": "The single-seater at speed past a packed grandstand at Silverstone" },
-        { "n": 4, "file": "Mitch Gilbert, Carlin, GP2 Silverstone 2015-1168.jpg", "alt": "The single-seater seen from above at Silverstone, Allianz lettering on the track beside it" },
-        { "n": 7, "file": "Mitchell Gilbert Carlin, RedBullRing2015-3011.jpg", "alt": "The single-seater passing a Rolex hoarding at the Red Bull Ring" },
-        { "n": 8, "file": "Mitchell Gilbert Carlin, RedBullRing2015-8582.jpg", "alt": "The single-seater on the Red Bull Ring, its grandstands and wooded hills behind" },
-        { "n": 9, "file": "Mitchell Gilbert, Carlin, Spa 2015-3473.jpg", "alt": "The single-seater racing in a group at Spa-Francorchamps, the crowd on the hillside behind" },
-        { "n": 10, "file": "Mitchell Gilbert, Carlin, Spa 2015-70021.jpg", "alt": "The single-seater turning over a red and yellow kerb at Spa-Francorchamps" },
-        { "n": 2, "file": "Mitch Gilbert, Carlin, Abu Dhabi 2015-8608.JPG", "alt": "The single-seater, car 3, in the Abu Dhabi pit lane with its crew, PRINCE LUBRICANTS on its sidepod" },
-        { "n": 1, "file": "Mitch Gilbert, Carlin, Abu Dhabi 2015-6705.JPG", "alt": "The blue and white PRINCE LUBRICANTS single-seater on track in Abu Dhabi, the circuit's tower and yachts behind" }
+        { "n": 6, "file": "Mitch Gilbert, Carlin, GP3 Test Barcelona-7317.jpg", "alt": "The PRINCE LUBRICANTS single-seater, car 3, riding a red and white kerb in testing at Barcelona", "country": "Spain" },
+        { "n": 5, "file": "Mitch Gilbert, Carlin, GP3 Test Barcelona-4371.jpg", "alt": "A close view of the single-seater and its driver in testing at Barcelona, PRINCE LUBRICANTS on the sidepod", "country": "Spain" },
+        { "n": 3, "file": "Mitch Gilbert, Carlin, GP2 Silverstone 2015-0483.jpg", "alt": "The single-seater at speed past a packed grandstand at Silverstone", "country": "United Kingdom" },
+        { "n": 4, "file": "Mitch Gilbert, Carlin, GP2 Silverstone 2015-1168.jpg", "alt": "The single-seater seen from above at Silverstone, Allianz lettering on the track beside it", "country": "United Kingdom" },
+        { "n": 7, "file": "Mitchell Gilbert Carlin, RedBullRing2015-3011.jpg", "alt": "The single-seater passing a Rolex hoarding at the Red Bull Ring", "country": "Austria" },
+        { "n": 8, "file": "Mitchell Gilbert Carlin, RedBullRing2015-8582.jpg", "alt": "The single-seater on the Red Bull Ring, its grandstands and wooded hills behind", "country": "Austria" },
+        { "n": 9, "file": "Mitchell Gilbert, Carlin, Spa 2015-3473.jpg", "alt": "The single-seater racing in a group at Spa-Francorchamps, the crowd on the hillside behind", "country": "Belgium" },
+        { "n": 10, "file": "Mitchell Gilbert, Carlin, Spa 2015-70021.jpg", "alt": "The single-seater turning over a red and yellow kerb at Spa-Francorchamps", "country": "Belgium" },
+        { "n": 2, "file": "Mitch Gilbert, Carlin, Abu Dhabi 2015-8608.JPG", "alt": "The single-seater, car 3, in the Abu Dhabi pit lane with its crew, PRINCE LUBRICANTS on its sidepod", "country": "United Arab Emirates" },
+        { "n": 1, "file": "Mitch Gilbert, Carlin, Abu Dhabi 2015-6705.JPG", "alt": "The blue and white PRINCE LUBRICANTS single-seater on track in Abu Dhabi, the circuit's tower and yachts behind", "country": "United Arab Emirates" }
       ]
     },
     {
       "id": "fia-gt-world-cup",
       "folder": "FIA GT World Cup",
       "title": "FIA GT World Cup",
-      "sub": "",
-      "kind": "GT",
+      "car": "GT race car",
+      "country": "Macau",
       "focus": "50% 50%",
       "photos": [
         { "n": 9, "file": "393729501_343509944880784_5389560854752530969_n.jpg", "alt": "The Porsche 911 GT3 R, car 911, with PRINCE LUBRICANTS decals, leading a line of GT cars" },
@@ -42,9 +42,9 @@
     {
       "id": "nurburgring-24-hours",
       "folder": "24 Hours of Nurburgring Germany",
-      "title": "24 Hours of Nürburgring",
-      "sub": "Germany",
-      "kind": "Endurance",
+      "title": "24 Hours of Nurburgring Germany",
+      "car": "BMW race car",
+      "country": "Germany",
       "focus": "50% 55%",
       "photos": [
         { "n": 2, "file": "10404251_574119656027163_2806166268242582577_n.jpg", "alt": "The yellow and grey BMW with PRINCE LUBRICANTS across its bonnet at the Nürburgring" },
@@ -62,9 +62,9 @@
     {
       "id": "le-mans",
       "folder": "Le Mans LMP GT3",
-      "title": "Le Mans",
-      "sub": "LMP & GT3",
-      "kind": "Endurance",
+      "title": "Le Mans LMP GT3",
+      "car": "LMP race car",
+      "country": "Thailand",
       "focus": "50% 62%",
       "photos": [
         { "n": 2, "file": "IG4A9229.jpg", "alt": "The black and blue prototype, car 69, on show in front of its team's backdrop" },
@@ -79,9 +79,9 @@
     {
       "id": "king-of-europe-pro-drift",
       "folder": "King Of Europe Pro Drift",
-      "title": "King of Europe Pro Drift",
-      "sub": "",
-      "kind": "Drift",
+      "title": "King Of Europe Pro Drift",
+      "car": "BMW drift car",
+      "country": "Europe",
       "focus": "50% 60%",
       "photos": [
         { "n": 6, "file": "11953085_510697349083231_8649635122142868554_n.jpg", "alt": "The black PRINCE LUBRICANTS BMW sideways in thick tyre smoke" },
@@ -99,9 +99,9 @@
     {
       "id": "hong-kong-drift-master",
       "folder": "Hong Kong Drift Master HKGSA",
-      "title": "Hong Kong Drift Master",
-      "sub": "HKGSA",
-      "kind": "Drift",
+      "title": "Hong Kong Drift Master HKGSA",
+      "car": "drift car",
+      "country": "Hong Kong",
       "focus": "45% 55%",
       "photos": [
         { "n": 4, "file": "g7.jpg", "alt": "A red drift car with PRINCE LUBRICANTS decals in a cloud of tyre smoke" },
@@ -115,8 +115,8 @@
       "id": "race-pod-national-drift-series",
       "folder": "Race Pod National Drift Series",
       "title": "Race Pod National Drift Series",
-      "sub": "",
-      "kind": "Drift",
+      "car": "drift car",
+      "country": "Malaysia",
       "focus": "50% 50%",
       "photos": [
         { "n": 4, "file": "ESG_3631.jpg", "alt": "An orange Nissan Silvia drifting, smoke trailing from its rear tyres" },
@@ -135,8 +135,8 @@
       "id": "tcr-asia-challenge",
       "folder": "TCR Asia Challenge",
       "title": "TCR Asia Challenge",
-      "sub": "",
-      "kind": "Touring",
+      "car": "Mitsubishi Lancer Evolution",
+      "country": "Macau",
       "focus": "50% 60%",
       "photos": [
         { "n": 8, "file": "315585577_5264101327028949_476022233217454418_n.jpg", "alt": "The yellow and green Lancer Evolution in the Macau pit lane, PRINCE LUBRICANTS on its door and bonnet" },
@@ -154,9 +154,9 @@
     {
       "id": "ctcc",
       "folder": "CTCC China Touring Car Championship",
-      "title": "China Touring Car Championship",
-      "sub": "CTCC",
-      "kind": "Touring",
+      "title": "CTCC China Touring Car Championship",
+      "car": "Honda Civic touring car",
+      "country": "China",
       "focus": "45% 55%",
       "photos": [
         { "n": 1, "file": "436223587_461283166436794_1242189448583659130_n.jpg", "alt": "The purple Honda Civic with PRINCE LUBRICANTS decals throwing up spray in the rain, a rival alongside" },
@@ -174,9 +174,9 @@
     {
       "id": "slm-racing",
       "folder": "Touring Car Championship - SLM Racing Team Pro Spec",
-      "title": "Touring Car Championship",
-      "sub": "SLM Racing Team Pro Spec",
-      "kind": "Touring",
+      "title": "Touring Car Championship - SLM Racing Team Pro Spec",
+      "car": "touring car",
+      "country": "Macau",
       "focus": "55% 55%",
       "photos": [
         { "n": 5, "file": "60934171_1959299180842530_5480275886265597952_n.jpg", "alt": "A purple and white touring car, car 56, turning through a corner" },
@@ -200,9 +200,9 @@
     {
       "id": "gic-audi-rs3-r",
       "folder": "GIC - Audi RS3 R",
-      "title": "GIC",
-      "sub": "Audi RS3 R",
-      "kind": "Touring",
+      "title": "GIC - Audi RS3 R",
+      "car": "Audi RS3 R",
+      "country": "China",
       "focus": "60% 55%",
       "photos": [
         { "n": 9, "file": "376797666_321224220442690_3622557468034000076_n.jpg", "alt": "The light blue and orange Audi RS 3, car 30, in profile with PRINCE LUBRICANTS across its door" },
@@ -220,9 +220,9 @@
     {
       "id": "mtcs-gr86",
       "folder": "MTCS - GR86",
-      "title": "MTCS",
-      "sub": "GR86",
-      "kind": "Touring",
+      "title": "MTCS - GR86",
+      "car": "Toyota GR86",
+      "country": "China",
       "focus": "50% 55%",
       "photos": [
         { "n": 9, "file": "450814168_497775516120892_4392911524791098615_n.jpg", "alt": "A close view of the yellow and red GR86 at speed, PRINCE LUBRICANTS on its door" },
@@ -240,9 +240,9 @@
     {
       "id": "macau-roadsport-gr86",
       "folder": "Macau Roadsport Challenge - GR86",
-      "title": "Macau Roadsport Challenge",
-      "sub": "GR86",
-      "kind": "Touring",
+      "title": "Macau Roadsport Challenge - GR86",
+      "car": "Toyota GR86",
+      "country": "Macau",
       "focus": "50% 55%",
       "photos": [
         { "n": 1, "file": "399580673_356959046869207_7376019731644200664_n.jpg", "alt": "The blue Toyota GR86, car 68, leading another GR86 between Macau's barriers" },
@@ -257,8 +257,8 @@
       "id": "caterham-asia-series",
       "folder": "Caterham Asia Series",
       "title": "Caterham Asia Series",
-      "sub": "",
-      "kind": "Sports Car",
+      "car": "Caterham Seven",
+      "country": "Malaysia",
       "focus": "50% 55%",
       "photos": [
         { "n": 6, "file": "37160853_1522526194519833_9113402126544928768_n.jpg", "alt": "The yellow PRINCE LUBRICANTS Caterham cornering hard" },
@@ -276,9 +276,9 @@
     {
       "id": "time-to-attack",
       "folder": "Time To Attack Zero To Hundred",
-      "title": "Time To Attack",
-      "sub": "Zero To Hundred",
-      "kind": "Time Attack",
+      "title": "Time To Attack Zero To Hundred",
+      "car": "time attack car",
+      "country": "Malaysia",
       "focus": "50% 55%",
       "photos": [
         { "n": 5, "file": "photo 2(14).JPG", "alt": "A yellow Porsche Cayman, car 98, in PRINCE LUBRICANTS livery on track" },
@@ -295,8 +295,8 @@
       "id": "mss-superbike",
       "folder": "MSS Superbike Series",
       "title": "MSS Superbike Series",
-      "sub": "",
-      "kind": "Superbike",
+      "car": "superbike",
+      "country": "Malaysia",
       "focus": "50% 55%",
       "photos": [
         { "n": 5, "file": "IG4A8896.jpg", "alt": "The yellow and black superbike, number 44, PRINCE LUBRICANTS on its fairing" },
@@ -315,8 +315,8 @@
       "id": "airasia-launch",
       "folder": "AirAsia Launch",
       "title": "AirAsia Launch",
-      "sub": "Official Press Launch",
-      "kind": "Partnership",
+      "car": null,
+      "country": "Malaysia",
       "focus": "45% 50%",
       "photos": [
         { "n": 10, "file": "YSR_2796.JPG", "alt": "A model AirAsia aircraft in PRINCE LUBRICANTS livery" },

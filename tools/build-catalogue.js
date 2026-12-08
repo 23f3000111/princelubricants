@@ -96,7 +96,6 @@ const json = (o) => JSON.stringify(o, null, 2).replace(/</g, '\\u003c');
 // A category holds ranges; one with a client document holds types, and they hold the ranges.
 const rangesOf = (cat) => (cat.types ? cat.types.flatMap((t) => t.ranges) : cat.ranges);
 const countOf = (ranges) => ranges.reduce((n, r) => n + r.products.length, 0);
-const products = (n) => `${n} ${n === 1 ? 'product' : 'products'}`;
 // A product that an earlier category's document also has keeps its one page there: `page` is
 // that page's "category/product", and the card links to it. From a type or product page, the
 // products folder is two levels up.
@@ -244,7 +243,8 @@ const breadcrumb = (cat, ...rest) => ({ '@type': 'BreadcrumbList', itemListEleme
   ['Home', `${ORIGIN}/`], ['Products', `${ORIGIN}/products/`], [cat.name, `${ORIGIN}/products/${cat.id}/`], ...rest,
 ].map(([name, url], i) => listItem(i + 1, name, url)) });
 
-function categoryHero(cat, count) {
+// A category's opening. It counts nothing: the client asked for the product counts to go.
+function categoryHero(cat) {
   const m = META[cat.id];
   return `  <section class="page-hero page-hero--short" data-intro data-dot="${esc(cat.name)}">
     <div class="hero-bg" data-parallax="0.2" style="background-image: url('../../assets/img/photo/${m.photo}'); --hero-pos: ${m.pos}"></div>
@@ -257,7 +257,6 @@ function categoryHero(cat, count) {
       <h1 class="page-title" data-split>${m.h1}</h1>
       <div class="gold-bar rv" style="margin: -6px auto 26px"></div>
       <p class="page-lede rv" style="--d:2">${esc(m.intro)}</p>
-      <p class="hero-count rv" style="--d:3">${count}</p>
     </div>
   </section>`;
 }
@@ -280,7 +279,7 @@ function categoryPage(cat) {
   const sections = cat.ranges.map((r, i) => `  <section class="section range-sec ${i % 2 ? 'bg-off' : 'bg-light'}" id="${r.id}" data-light data-dot="${esc(r.title)}">
     <div class="container">
       <div class="range-head">
-        <span class="sec-label rv">${esc(cat.name)} · ${products(r.products.length)}</span>
+        <span class="sec-label rv">${esc(cat.name)}</span>
         <h2 class="sec-title sec-title--md" data-split>${esc(r.title)}</h2>
         <div class="gold-bar rv"></div>
         ${r.desc ? `<p class="sec-text rv">${esc(r.desc)}</p>` : ''}
@@ -297,7 +296,7 @@ ${shown(r).map(([p, href], k) => card(p, r, '../../', href, k)).join('\n')}
 <!-- /@header -->
 <main id="main" tabindex="-1">
 
-${categoryHero(cat, `<b>${count}</b> products in <b>${cat.ranges.length}</b> ${cat.ranges.length === 1 ? 'range' : 'ranges'}`)}
+${categoryHero(cat)}
 
   <nav class="cat-nav cat-nav--ranges" aria-label="${esc(cat.name)} ranges" data-scene="catNav">
     <div class="container">
@@ -494,7 +493,7 @@ const lineUp = (info, root, lazy) => {
 
 // The document's menu of types, with the page's own type in gold.
 function typeNav(cat, current) {
-  const cells = cat.types.map((t) => `        <li><a class="type-cell" href="../${t.id}/#types"${t === current ? ' aria-current="page"' : ''}><span class="type-ico">${icon(typeInfo(cat, t))}</span><span class="type-name">${esc(t.title)}</span><span class="type-count">${countOf(t.ranges)}<span class="sr-only"> ${countOf(t.ranges) === 1 ? 'product' : 'products'}</span></span></a></li>`).join('\n');
+  const cells = cat.types.map((t) => `        <li><a class="type-cell" href="../${t.id}/#types"${t === current ? ' aria-current="page"' : ''}><span class="type-ico">${icon(typeInfo(cat, t))}</span><span class="type-name">${esc(t.title)}</span></a></li>`).join('\n');
   return `  <nav class="type-nav" id="types" aria-label="${esc(cat.name)} product types">
     <div class="container">
       <ul class="type-grid">
@@ -504,11 +503,123 @@ ${cells}
   </nav>`;
 }
 
+/* ---------- Passenger Car: what does your car need? ----------
+   The client asked for a search: a car in, the recommended products and their category out.
+   The product document names no car models; it names makes, in the specifications each product
+   meets (MB 229.5, BMW LL-04, Toyota/Lexus ATF WS...) and in the regions its applications name
+   ("Japanese downsized gasoline and hybrid powertrains"). So the finder works by make: a model
+   typed is read as its make, and each product found shows the specification that names it. */
+const MAKES = [
+  // [make, how its specifications are written, region]
+  ['Toyota', /\bToyota\b/, 'Japanese'], ['Lexus', /\bLexus\b/, 'Japanese'], ['Honda', /\bHonda\b/, 'Japanese'],
+  ['Acura', /\bAcura\b/, 'Japanese'], ['Nissan', /\bNissan\b/, 'Japanese'], ['Infiniti', /\bInfiniti\b/, 'Japanese'],
+  ['Mazda', /\bMazda\b/, 'Japanese'], ['Mitsubishi', /\bMitsubishi\b/, 'Japanese'], ['Subaru', /\bSubaru\b/, 'Japanese'],
+  ['Suzuki', /\bSuzuki\b/, 'Japanese'], ['Daihatsu', /\bDaihatsu\b/, 'Japanese'], ['Isuzu', /\bIsuzu\b/, 'Japanese'],
+  ['Hyundai', /\bHyundai\b/, 'Korean'], ['Kia', /\bKia\b/, 'Korean'], ['Perodua', /\bPerodua\b/, 'Asian'], ['Proton', /\bProton\b/, 'Asian'],
+  ['Mercedes-Benz', /\bMB[- ]?\d|\bMercedes\b/, 'European'], ['BMW', /\bBMW\b/, 'European'], ['MINI', /\bMINI\b/, 'European'],
+  ['Volkswagen', /\bVW\b|\bVolkswagen\b/, 'European'], ['Audi', /\bAudi\b/, 'European'], ['Porsche', /\bPorsche\b/, 'European'],
+  ['Škoda', /Škoda|\bSkoda\b/, 'European'], ['Volvo', /\bVolvo\b/, 'European'], ['Renault', /\bRenault\b|\bRN\d/, 'European'],
+  ['Peugeot', /\bPeugeot\b|\bPSA\b/, 'European'], ['Citroën', /\bCitro[eë]n|\bPSA\b/, 'European'], ['Fiat', /\bFiat\b/, 'European'],
+  ['Alfa Romeo', /\bAlfa\b/, 'European'], ['Opel', /\bOpel\b|\bGM-?LL\b/, 'European'], ['Jaguar', /\bJaguar\b/, 'European'],
+  ['Land Rover', /\bLand Rover\b/, 'European'], ['Bentley', /\bBentley\b/, 'European'], ['Lamborghini', /\bLamborghini\b/, 'European'],
+  ['Maserati', /\bMaserati\b/, 'European'], ['Ferrari', /\bFerrari\b/, 'European'],
+  ['Ford', /\bFord\b/, 'American'], ['Lincoln', /\bLincoln\b/, 'American'], ['Chevrolet', /\bGM\b|\bdexos|\bDEXRON\b/, 'American'],
+  ['Chrysler', /\bChrysler\b/, 'American'], ['Jeep', /\bJeep\b/, 'American'], ['Dodge', /\bDodge\b|\bChrysler\b/, 'American'],
+];
+// Where a region's makes are named only by the region in an application.
+const REGIONS = { Japanese: /\bJapanese\b|\bAsian\b/, Korean: /\bKorean\b|\bAsian\b/, Asian: /\bAsian\b/, European: /\bEuropean\b/, American: /\bAmerican\b/ };
+// Other names people type for a make.
+const ALIASES = { 'Mercedes-Benz': ['Mercedes', 'Benz', 'Merc'], Volkswagen: ['VW'], Chevrolet: ['Chevy', 'GM'], 'Alfa Romeo': ['Alfa'], 'Land Rover': ['Landrover'] };
+// Popular models, so "Camry" finds Toyota: which make a model is, not what it needs.
+const MODELS = {
+  Toyota: ['Camry', 'Corolla', 'Altis', 'Vios', 'Yaris', 'Prius', 'C-HR', 'RAV4', 'Harrier', 'Hilux', 'Fortuner', 'Innova', 'Alphard', 'Vellfire', 'Land Cruiser', 'Sienta', 'Wish', 'Hiace', 'GR86', 'Supra'],
+  Lexus: ['IS', 'ES', 'NX', 'RX', 'UX', 'LS'],
+  Honda: ['Civic', 'City', 'Jazz', 'Fit', 'Accord', 'CR-V', 'HR-V', 'Vezel', 'BR-V', 'Odyssey', 'Shuttle', 'Freed', 'Stepwgn'],
+  Nissan: ['Almera', 'Sylphy', 'Teana', 'X-Trail', 'Qashqai', 'Navara', 'Serena', 'Note', 'Leaf', 'Kicks', 'Murano', 'GT-R'],
+  Mazda: ['Mazda2', 'Mazda3', 'Mazda6', 'CX-3', 'CX-30', 'CX-5', 'CX-8', 'CX-9', 'MX-5', 'BT-50'],
+  Mitsubishi: ['Lancer', 'Attrage', 'Mirage', 'ASX', 'Outlander', 'Pajero', 'Triton', 'Xpander'],
+  Subaru: ['Impreza', 'XV', 'Forester', 'Outback', 'Levorg', 'WRX', 'BRZ'],
+  Suzuki: ['Swift', 'Ertiga', 'Vitara', 'Jimny', 'Ciaz', 'Celerio'],
+  Daihatsu: ['Terios', 'Sirion', 'Copen'],
+  Isuzu: ['D-Max', 'MU-X'],
+  Hyundai: ['Elantra', 'Accent', 'i10', 'i20', 'i30', 'Kona', 'Tucson', 'Santa Fe', 'Ioniq', 'Starex', 'Avante', 'Sonata'],
+  Kia: ['Picanto', 'Rio', 'Cerato', 'Forte', 'Seltos', 'Sportage', 'Sorento', 'Carnival', 'Niro', 'Stinger', 'EV6'],
+  Perodua: ['Myvi', 'Axia', 'Bezza', 'Aruz', 'Ativa', 'Alza'],
+  Proton: ['Saga', 'Persona', 'Iriz', 'Exora', 'X50', 'X70', 'X90'],
+  'Mercedes-Benz': ['A-Class', 'B-Class', 'C-Class', 'E-Class', 'S-Class', 'CLA', 'GLA', 'GLB', 'GLC', 'GLE', 'GLS', 'G-Class', 'Sprinter', 'Vito'],
+  BMW: ['1 Series', '2 Series', '3 Series', '4 Series', '5 Series', '7 Series', 'X1', 'X3', 'X5', 'X7', 'Z4', 'M3', 'M4'],
+  Volkswagen: ['Golf', 'Polo', 'Jetta', 'Passat', 'Tiguan', 'Touran', 'Touareg', 'Beetle', 'Scirocco', 'Arteon', 'Transporter'],
+  Audi: ['A1', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'Q2', 'Q3', 'Q5', 'Q7', 'Q8', 'TT', 'R8'],
+  Porsche: ['911', 'Cayenne', 'Macan', 'Panamera', 'Boxster', 'Cayman', 'Taycan'],
+  Volvo: ['XC40', 'XC60', 'XC90', 'S60', 'S90', 'V40', 'V60'],
+  Ford: ['Ranger', 'Everest', 'Focus', 'Fiesta', 'Mustang', 'Kuga', 'EcoSport', 'F-150'],
+  'Land Rover': ['Range Rover', 'Discovery', 'Defender', 'Evoque', 'Velar'],
+  Jeep: ['Wrangler', 'Cherokee', 'Grand Cherokee', 'Compass', 'Renegade'],
+  MINI: ['Cooper', 'Countryman', 'Clubman'],
+  Peugeot: ['208', '308', '2008', '3008', '5008', '508'],
+  Renault: ['Clio', 'Megane', 'Captur', 'Koleos', 'Kangoo'],
+};
+
+function finderData(cat) {
+  const text = (blocks) => blocks.map((b) => b.p || '').join(' ');
+  const products = [];
+  const hits = new Map(MAKES.map(([make]) => [make, []]));
+  cat.types.forEach((t, ti) => t.ranges.forEach((r) => r.products.filter((p) => !p.page).forEach((p) => {
+    const at = products.push([p.name, `${p.id}/`, ti]) - 1;
+    const specs = p.sections.filter((s) => /Standards|Specifications/.test(s.label)).flatMap((s) => s.blocks.flatMap((b) => b.chips || b.items || []));
+    const apps = p.sections.filter((s) => /Application/.test(s.label)).map((s) => text(s.blocks)).join(' ');
+    for (const [make, re, region] of MAKES) {
+      const named = specs.filter((x) => re.test(x));
+      if (named.length) hits.get(make).push([at, named.join(' · ')]);
+      else if (re.test(apps)) hits.get(make).push([at, `Named in its applications`]);
+      else if (REGIONS[region] && REGIONS[region].test(apps)) {
+        hits.get(make).push([at, `Its applications name ${apps.match(REGIONS[region])[0]} cars`]);
+      }
+    }
+  })));
+  const makes = {};
+  for (const [make, list] of hits) if (list.length) makes[make] = { aliases: ALIASES[make] || [], models: MODELS[make] || [], hits: list };
+  return { types: cat.types.map((t) => [t.title, `${t.id}/`]), products, makes };
+}
+
+function finderSection(cat) {
+  const data = finderData(cat);
+  const names = Object.keys(data.makes);
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return `
+  <section class="section finder-sec bg-light" id="find" data-light data-dot="Find your oil">
+    <div class="container">
+      <div class="sec-head sec-head--center">
+        <span class="sec-label rv">Find the right product</span>
+        <h2 class="sec-title sec-title--md" data-split>WHAT DOES YOUR <span>CAR NEED?</span></h2>
+        <div class="gold-bar rv"></div>
+        <p class="sec-text rv">Type your car's make or model to see the PRINCE products recommended for it in our product documents, and their category.</p>
+      </div>
+      <form class="finder rv" role="search" data-scene="carFinder" onsubmit="return false">
+        <label class="sr-only" for="car">Your car's make or model</label>
+        <span class="finder-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+        <input id="car" type="search" list="car-makes" placeholder="Your car, e.g. Toyota Camry" autocomplete="off" spellcheck="false">
+        <datalist id="car-makes">${names.map((m) => `<option value="${esc(m)}">`).join('')}</datalist>
+      </form>
+      <p class="finder-makes rv"><span>Makes in our product documents:</span> ${names.map((m) => `<button type="button" class="finder-make" data-make="${esc(m)}">${esc(m)}</button>`).join(' ')}</p>
+      <div class="finder-out" aria-live="polite">
+        <p class="finder-status" hidden></p>
+        <table class="finder-table" hidden>
+          <thead><tr><th scope="col">Car</th><th scope="col">Recommended product</th><th scope="col">Category</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="finder-note rv">Recommendations follow the specifications in our product documents. Always check the grade and specification in your owner’s manual, or <a href="../../contact/">ask our team</a>.</p>
+    </div>
+    <script type="application/json" id="car-finder">${json}</script>
+  </section>
+`;
+}
+
 // A document category opens on its types.
 function typesPage(cat) {
   const m = META[cat.id];
   const url = `${ORIGIN}/products/${cat.id}/`;
-  const count = countOf(rangesOf(cat));
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -526,7 +637,7 @@ function typesPage(cat) {
             <div class="tt-body">
               <div class="tt-head"><span class="type-ico">${icon(info)}</span><h3 class="tt-name">${esc(t.title)}</h3></div>
               <span class="tt-holds">${esc(info.holds)}</span>
-              <span class="tt-foot"><span class="tt-count">${products(countOf(t.ranges))}</span><span class="link-more">View</span></span>
+              <span class="tt-foot"><span class="link-more">View</span></span>
             </div>
           </a>
         </li>`;
@@ -537,9 +648,9 @@ function typesPage(cat) {
 <!-- /@header -->
 <main id="main" tabindex="-1">
 
-${categoryHero(cat, `<b>${count}</b> products in <b>${cat.types.length}</b> product types`)}
-
-  <section class="section types-sec bg-light" id="types" data-light data-dot="Product types">
+${categoryHero(cat)}
+${cat.id === 'passenger-car' ? finderSection(cat) : ''}
+  <section class="section types-sec ${cat.id === 'passenger-car' ? 'bg-off' : 'bg-light'}" id="types" data-light data-dot="Product types">
     <div class="container">
       <div class="sec-head sec-head--center">
         <span class="sec-label rv">${esc(cat.name)}</span>
@@ -570,18 +681,17 @@ function typePage(cat, type) {
         .map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: urlOf(cat, p) })) },
     ],
   };
-  const count = `<p class="hero-count rv"><b>${all.length}</b> ${all.length === 1 ? 'product' : 'products'}${series.length > 1 ? ` in <b>${series.length}</b> series` : ''}</p>`;
   const jumps = series.length > 1
-    ? `\n          <ul class="ty-series rv">${series.map((r) => `<li><a${keepCase(r.title) ? ' class="keep-case"' : ''} href="#${r.id}"><span>${esc(r.title)}</span><span class="rl-count">${r.products.length}</span></a></li>`).join('')}</ul>`
+    ? `\n          <ul class="ty-series rv">${series.map((r) => `<li><a${keepCase(r.title) ? ' class="keep-case"' : ''} href="#${r.id}"><span>${esc(r.title)}</span></a></li>`).join('')}</ul>`
     : '';
   const sections = type.ranges.map((r, i) => `  <section class="section range-sec ${i % 2 ? 'bg-off' : 'bg-light'}" id="${r.id}" data-light data-dot="${esc(r.title || type.title)}">
     <div class="container">
 ${r.title ? `      <div class="range-head">
-        <span class="sec-label rv">${products(r.products.length)}</span>
+        <span class="sec-label rv">Series</span>
         <h2 class="sec-title sec-title--md${keepCase(r.title)}" data-split>${esc(r.title)}</h2>
         <div class="gold-bar rv"></div>
         ${r.desc ? `<p class="sec-text rv">${esc(r.desc)}</p>` : ''}
-      </div>` : `      <h2 class="sr-only">${esc(type.title)}: ${products(r.products.length)}</h2>`}
+      </div>` : `      <h2 class="sr-only">${esc(type.title)}</h2>`}
       <ul class="pc-grid pc-grid--doc pc-grid--c${columns(r.products.length)}" style="--rows:${Math.max(...r.products.map((p) => p.facts.length)) + 3}">
 ${r.products.map((p, k) => docCard(p, root, hrefOf(p), k)).join('\n')}
       </ul>
@@ -605,7 +715,7 @@ ${r.products.map((p, k) => docCard(p, root, hrefOf(p), k)).join('\n')}
           <h1 class="page-title page-title--left" data-split>${info.h1}</h1>
           <div class="gold-bar rv"></div>
           <p class="sec-text rv">${prose(info.lede)}</p>
-          ${count}${jumps}
+          ${jumps.trimStart()}
         </div>
         <div class="ty-visual rv-r">
           <div class="g-ring" aria-hidden="true"></div><div class="g-ring" aria-hidden="true"></div><div class="g-orbit" aria-hidden="true"></div>
@@ -756,9 +866,9 @@ ${FOOT}`;
 function overviewBlock(cat) {
   const m = META[cat.id];
   const links = cat.types
-    ? cat.types.map((t) => [`${cat.id}/${t.id}/`, t.title, countOf(t.ranges)])
-    : cat.ranges.map((r) => [`${cat.id}/#${r.id}`, r.title, r.products.length]);
-  const ranges = links.map(([href, title, n], i) => `            <li class="rv" style="--d:${i % 4}"><a class="range-link" href="${href}"><span class="rl-name">${esc(title)}</span><span class="rl-count">${n}</span></a></li>`).join('\n');
+    ? cat.types.map((t) => [`${cat.id}/${t.id}/`, t.title])
+    : cat.ranges.map((r) => [`${cat.id}/#${r.id}`, r.title]);
+  const ranges = links.map(([href, title], i) => `            <li class="rv" style="--d:${i % 4}"><a class="range-link" href="${href}"><span class="rl-name">${esc(title)}</span></a></li>`).join('\n');
   const tags = SERIES_TAGS[cat.id]
     ? `\n          <div class="series-tags rv"><span class="series-label">${SERIES_TAGS[cat.id][0]}</span><ul class="tags">${SERIES_TAGS[cat.id][1].map((t) => `<li class="tag">${t}</li>`).join('')}</ul></div>`
     : '';

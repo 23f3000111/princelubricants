@@ -1,11 +1,12 @@
 // The racing galleries (tools/build-racing.py, site.js galleries()). On the Motorsport page:
-// one card per event, each with its cover in view and its count; a card opens its gallery as a
-// dialog over the page at its first photograph; the arrows, the arrow keys, a swipe and the
-// strip move through it, wrapping at either end; the page behind is out of reach while it is
-// open; Escape closes it and gives focus back to the card. A discipline photograph opens its
-// event at that photograph. Every photograph and thumbnail of every gallery is served. On the
-// AirAsia page each photograph opens the launch gallery at itself. Without JavaScript a card is
-// a plain link to its first photograph. No console errors.
+// one card per event, titled with its Drive folder's name, its country and its sponsored car,
+// with its cover in view and no count; a card opens its gallery as a dialog over the page at
+// its first photograph, titled "PRINCE LUBRICANTS sponsored [car], [event], [country]"; the
+// arrows, the arrow keys, a swipe and the strip move through it, wrapping at either end; the
+// page behind is out of reach while it is open; Escape closes it and gives focus back to the
+// card. Every photograph and thumbnail of every gallery is served. On the AirAsia page the
+// livery's photograph and the three below open the launch gallery at themselves. Without
+// JavaScript a card is a plain link to its first photograph. No console errors.
 async (page, base = 'http://127.0.0.1:8765') => {
   const out = { pass: true };
   const errors = [];
@@ -22,6 +23,7 @@ async (page, base = 'http://127.0.0.1:8765') => {
       count: lb ? lb.querySelector('.lb-count').textContent.replace(/\s+/g, ' ').trim() : null,
       src: img && img.getAttribute('src') ? new URL(img.getAttribute('src'), location.href).pathname : null,
       alt: img ? img.alt : null,
+      caption: lb ? lb.querySelector('.lb-cap').textContent : null,
       current: lb ? [...lb.querySelectorAll('.lb-thumb')].findIndex((b) => b.getAttribute('aria-current') === 'true') : -1,
       inert: document.querySelector('main').inert,
       locked: document.documentElement.classList.contains('lb-open'),
@@ -48,7 +50,7 @@ async (page, base = 'http://127.0.0.1:8765') => {
   const root = new URL(base).pathname.replace(/\/$/, '');
   const src = (id, n) => `${root}/assets/img/racing/${id}/${String(n).padStart(2, '0')}.webp`;
 
-  // The cards: one per gallery, in view with their covers, counting their photographs.
+  // The cards: one per gallery, in view with their covers, counting nothing.
   await page.locator('.ev-grid').scrollIntoViewIfNeeded();
   for (const card of await page.locator('.ev-card').all()) { await card.scrollIntoViewIfNeeded(); await settle(120); }
   await settle(1200);
@@ -56,14 +58,17 @@ async (page, base = 'http://127.0.0.1:8765') => {
   const cards = await page.evaluate(() => [...document.querySelectorAll('.ev-card')].map((li) => ({
     id: li.querySelector('a').dataset.gallery,
     title: li.querySelector('.ev-title').textContent,
-    count: parseInt(li.querySelector('.ev-count').textContent, 10),
+    country: li.querySelector('.ev-kind').textContent,
+    sponsor: li.querySelector('.ev-sub').textContent,
+    numbers: /\d+ (?:photographs|photos)/.test(li.textContent),
     cover: li.querySelector('.ev-img').complete && li.querySelector('.ev-img').naturalWidth > 0,
     visible: getComputedStyle(li).opacity === '1',
     alt: !!li.querySelector('.ev-img').alt,
   })));
   out.cards = {
     n: cards.length,
-    wrong: cards.filter((c) => !data.galleries[c.id] || data.galleries[c.id].title !== c.title || data.galleries[c.id].photos.length !== c.count || !c.cover || !c.visible || !c.alt),
+    wrong: cards.filter((c) => !data.galleries[c.id] || data.galleries[c.id].title !== c.title || data.galleries[c.id].country !== c.country
+      || !/^PRINCE LUBRICANTS (?:sponsored|at the) /.test(c.sponsor) || c.numbers || !c.cover || !c.visible || !c.alt),
   };
   out.cards.pass = cards.length === ids.length && out.cards.wrong.length === 0 && cards.every((c, k) => c.id === ids[k]);
 
@@ -106,8 +111,9 @@ async (page, base = 'http://127.0.0.1:8765') => {
   out.open = {
     opened, right, wrapped, button, strip, swiped, end, closed,
     pass: opened.open && opened.title === first.title && opened.count === `01 / ${pad(n)}` && opened.src === src(firstId, first.photos[0][0])
-      && opened.alt === first.photos[0][3] && opened.current === 0 && opened.inert && opened.locked && opened.focusIn
-      && right.count === `02 / ${pad(n)}` && right.src === src(firstId, first.photos[1][0]) && right.current === 1
+      && opened.alt === first.photos[0][3] && opened.caption === first.photos[0][4] && /^PRINCE LUBRICANTS sponsored /.test(opened.caption)
+      && opened.current === 0 && opened.inert && opened.locked && opened.focusIn
+      && right.count === `02 / ${pad(n)}` && right.src === src(firstId, first.photos[1][0]) && right.caption === first.photos[1][4] && right.current === 1
       && wrapped.count === `${pad(n)} / ${pad(n)}` && wrapped.src === src(firstId, first.photos[n - 1][0])
       && button.count === `01 / ${pad(n)}`
       && strip.count === `05 / ${pad(n)}` && strip.src === src(firstId, first.photos[4][0])
@@ -116,26 +122,10 @@ async (page, base = 'http://127.0.0.1:8765') => {
       && closed.hidden && !closed.inert && !closed.locked && closed.focus === 'ev-link',
   };
 
-  // A discipline photograph opens its event at that photograph.
-  await page.locator('#drift .gal-open').scrollIntoViewIfNeeded();
-  await settle(1500);
-  const driftHref = await page.locator('#drift .gal-open').getAttribute('href');
-  const driftId = await page.locator('#drift .gal-open').getAttribute('data-gallery');
-  await page.locator('#drift .gal-open').click();
-  await settle(700);
-  const drift = await state();
-  const driftAt = data.galleries[driftId].photos.findIndex(([k]) => driftHref.endsWith(`/${pad(k)}.webp`));
-  out.discipline = { drift, pass: drift.open && driftAt >= 0 && drift.count === `${pad(driftAt + 1)} / ${pad(data.galleries[driftId].photos.length)}` && drift.title === data.galleries[driftId].title };
-  await page.locator('.lb-close').click();
-  await settle(600);
-  out.discipline.closed = (await state()).hidden;
-  out.discipline.pass = out.discipline.pass && out.discipline.closed;
-  out.discipline.links = await page.evaluate(() => [...document.querySelectorAll('main .gal-open')].map((a) => a.closest('section').id));
-
-  // The AirAsia page: each photograph opens the launch gallery at itself.
+  // The AirAsia page: the livery's photograph and the three below open the launch gallery at themselves.
   await page.goto(`${base}/company/airasia/`, { waitUntil: 'networkidle' });
   const aa = await page.evaluate(() => JSON.parse(document.getElementById('galleries').textContent));
-  const shots = await page.locator('.gallery .gal-open').all();
+  const shots = await page.locator('main .gal-open').all();
   out.airasia = { opens: [] };
   for (const shot of shots) {
     await shot.scrollIntoViewIfNeeded();
@@ -150,7 +140,7 @@ async (page, base = 'http://127.0.0.1:8765') => {
     await page.keyboard.press('Escape');
     await settle(600);
   }
-  out.airasia.pass = shots.length === 3 && out.airasia.opens.every((o) => o.ok);
+  out.airasia.pass = shots.length === 4 && out.airasia.opens.every((o) => o.ok);
 
   // Without JavaScript a card is a link to its first photograph.
   const ctx = await page.context().browser().newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
@@ -165,6 +155,6 @@ async (page, base = 'http://127.0.0.1:8765') => {
   await ctx.close();
 
   out.consoleErrors = [...errors];
-  out.pass = out.cards.pass && out.files.pass && out.open.pass && out.discipline.pass && out.airasia.pass && out.noJs.pass && errors.length === 0;
+  out.pass = out.cards.pass && out.files.pass && out.open.pass && out.airasia.pass && out.noJs.pass && errors.length === 0;
   return out;
 }

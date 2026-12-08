@@ -568,3 +568,22 @@ on the DOT 4 product page asking for the whole first section in cream.
    deeper (the light sections' golds), the pack on a white card, under a menu bar that is
    dark from the start. A product type's page opens the same way, and its menu of types sits
    on white below, so the top of the page is light throughout.
+
+## 16. The client's notes of 2026-12-08
+
+1. **No product counts** anywhere: category openings, type pages (the sentence, the series
+   buttons, the menu of types), the Products page lists, the type tiles.
+2. **Packs stand still** and larger: no floating anywhere; on a product page the pack stands
+   on the cream without its white box; the FS1 pair on Home, Technology and P-9 ESTER is
+   cropped close.
+3. **Motorsport is its gallery**: the GP3 car in the hero (from the Drive), the heritage text
+   across the page, the Drive's events in the ticker, and the event cards; the six discipline
+   sections are gone ("too big a section"), and Gymkhana, which has no photographs, with them.
+   Home's archive links six events to their cards on Motorsport.
+4. **Folder names are the titles**, and each photograph is titled "PRINCE LUBRICANTS
+   sponsored [car], [event], [country]", from each event's car and country in racing.json.
+5. **The car finder** on Passenger Car finds by make, the only thing the product document
+   names: the specifications each product meets and the regions its applications name. A
+   model typed is read as its make; every result shows what named it.
+6. **AirAsia and Expo 2017 photographs**: the model A320 from the Drive; for the Expo, which no
+   usable photograph shows, Beijing (CC BY-SA, credited) until the client sends the stand.

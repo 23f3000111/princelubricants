@@ -4,6 +4,9 @@ and the share image.
 
     python tools/build-images.py            everything
     python tools/build-images.py social     only the racing photographs (SOCIAL)
+    python tools/build-images.py close      only the close FS1 pair (fs1-duo-close)
+    python tools/build-images.py drive      only the photographs from the client's Drive (DRIVE)
+    python tools/build-images.py stock      only the stock photographs (STOCK)
 
 Sources are in ../Prince Lubricants Images/, the old princelubricants.com banners. Most
 of them carry headline type baked into the picture, so every crop box below was chosen
@@ -17,7 +20,7 @@ committed. Fetch them from github.com/google/fonts (ofl/oswald, ofl/inter).
 """
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / "Prince Lubricants Images"
@@ -46,36 +49,46 @@ CROPS = {
 #          V12 Vantage; no free photograph of a yellow DBS Superleggera could be found
 #   bike   Bobby Thapa on Unsplash, photo tnAYx91-Qn4 (Unsplash licence): a yellow and black
 #          Ducati Panigale
+#   beijing  N509FZ on Wikimedia Commons, "Skyline of Beijing CBD with B-5906 approaching
+#          (20211016171955).jpg" (CC BY-SA 4.0): Beijing, where the 2017 exhibition was held,
+#          standing in for the client's own photographs of its stand. Every page that shows it
+#          credits it, as the licence asks.
 # name: (file, crop box or None, widest edge in px)
 STOCK = {
     "aston": ("am-front.jpg", (0, 900, 2000, 2250), 1400),
     "bike": ("bike-tnAYx91-Qn4.jpg", None, 1600),
+    "beijing": ("beijing-cbd.jpg", None, 1200),
 }
 
 
-# The client's own racing photographs, from the public albums of its Facebook page
-# (facebook.com/PrinceLubricants), saved at the size Facebook serves them in tools/data/social/,
-# which is not committed. Each one's page: facebook.com/photo/?fbid=<id>. None carries a
-# photographer's mark; the album shots that did are left out. The albums' lists still name the
-# photographs the Motorsport archive showed before the client's own files replaced it (see
-# tools/build-racing.py).
-#   formula-*   album "Photos": the PRINCE LUBRICANTS liveried Carlin single-seater, car 3
-#               (fbid 1069755675589537, 1069756805589424, 1069758272255944, 1069758342255937,
-#               1069757498922688)
-#   gt-*        album "BLANCPAIN GT CHALLENGE PORSCHE GT3" (343509231547522, 343510101547435)
-#   endurance-* album "NÜRBURGRING ENDURANCE RACING CHAMPIONSHIP" (344137394818039,
-#               344137744818004, 344137854817993)
-#   gymkhana-*  album "UR GYMKHANA MALAYSIA" (392881547484309, 392881487484315)
+# The client's own racing photograph from the public albums of its Facebook page
+# (facebook.com/PrinceLubricants), saved at the size Facebook serves it in tools/data/social/,
+# which is not committed: the Competition hero, the PRINCE LUBRICANTS liveried Carlin
+# single-seater, car 3, from the album "Photos" (facebook.com/photo/?fbid=<one of 1069755675589537,
+# 1069756805589424, 1069758272255944, 1069758342255937, 1069757498922688>). The others this
+# list held came off the site when the client's Drive photographs took over Motorsport (see
+# tools/build-racing.py and DRIVE below).
 # name: (file, crop box or None, widest edge in px)
 SOCIAL = {
-    "formula-alps": ("photos-46.jpg", None, 2048),
     "formula-pass": ("photos-39.jpg", None, 2048),
-    "formula-cockpit": ("photos-24.jpg", None, 1400),
-    "formula-grid": ("photos-23.jpg", None, 1200),
-    "gt-911": ("blancpain-00.jpg", None, 960),
-    "endurance-315": ("nurburgring-03.jpg", None, 960),
-    "gymkhana-s2000": ("gymkhana-11.jpg", None, 1400),
 }
+
+
+# From the client's Drive folder of racing photographs (tools/data/racing/, see build-racing.py):
+# the Motorsport hero, the GP3 single-seater at Silverstone, large enough to fill a wide screen.
+# name: (event folder, file, widest edge in px)
+DRIVE = {
+    "gp3-hero": ("FIA GP3", "Mitch Gilbert, Carlin, GP2 Silverstone 2015-0483.jpg", 2400),
+}
+
+
+def drive():
+    made = []
+    for name, (folder, file, edge) in DRIVE.items():
+        img = ImageOps.exif_transpose(Image.open(DATA / "racing" / folder / file)).convert("RGB")
+        img.thumbnail((edge, edge), Image.LANCZOS)
+        made.append(save_webp(img, name, quality=80))
+    return made
 
 
 def social():
@@ -156,6 +169,22 @@ def fs1_duo():
             fg = tuple(max(0, min(255, round((c - (1 - a) * 255) / a))) for c in (r, g, b))
             dst[x, y] = (*fg, round(a * 255))
     return out
+
+
+# The FS1 pair closer in: the jugs with only the start of the splash, so they stand large in a
+# half-width column (the client: "make the bottles big") on Home, Technology and P-9 ESTER.
+DUO_CLOSE = (330, 20, 1010, 385)
+
+
+def fs1_duo_close(duo=None, fade=80):
+    """The splash fades out at the sides instead of stopping at the crop's edge."""
+    img = (duo if duo is not None else fs1_duo()).crop(DUO_CLOSE)
+    w, h = img.size
+    ramp = Image.new("L", (w, 1))
+    ramp.putdata([round(255 * min(1.0, x / fade, (w - 1 - x) / fade)) for x in range(w)])
+    alpha = img.getchannel("A")
+    img.putalpha(Image.composite(alpha, Image.new("L", img.size, 0), ramp.resize((w, h))))
+    return img
 
 
 def p_glyph_mask(height):
@@ -254,8 +283,11 @@ def share_image():
 
 
 def main(only=None):
-    if only == "social":
-        for path in social():
+    modes = {"social": social, "drive": drive, "stock": stock,
+             "close": lambda: [save_webp(fs1_duo_close(), "fs1-duo-close", quality=86)]}
+    if only in modes:
+        made = modes[only]()
+        for path in made:
             with Image.open(path) as im:
                 print(f"{path.relative_to(ROOT).as_posix():36s} {im.size[0]}x{im.size[1]}  {path.stat().st_size // 1024} KB")
         return
@@ -265,9 +297,10 @@ def main(only=None):
         made.append(save_webp(img.crop(box) if box else img, name))
     made.append(save_webp(racing_range(), "racing-range"))
     made.append(save_webp(fs1_jug(), "fs1"))
-    made.append(save_webp(fs1_duo(), "fs1-duo", quality=86))
+    made.append(save_webp(fs1_duo_close(), "fs1-duo-close", quality=86))
     made += stock()
     made += social()
+    made += drive()
     favicons()
     share_image()
     for path in made:

@@ -2,7 +2,7 @@
 // header (and the sticky bar, where there is one), for a first visit and for a returning one,
 // and stays there once the page has loaded. Going back keeps the place the visitor had reached.
 async (page, base = 'http://127.0.0.1:8765') => {
-  const LINKS = ['/company/#journey', '/company/#global-presence', '/technology/#p-plus-synthese', '/motorsport/#drift',
+  const LINKS = ['/company/#journey', '/company/#global-presence', '/technology/#p-plus-synthese', '/motorsport/#king-of-europe-pro-drift',
     '/products/#marine', '/products/commercial-vehicle/heavy-duty-engine-oils/#devo', '/products/marine/#stern-tube-oils',
     '/products/passenger-car/#types', '/products/passenger-car/automatic-transmission-fluids/#types',
     '/products/passenger-car/automatic-transmission-fluids/#other-atf-dct-and-cvt',

@@ -498,6 +498,63 @@
     sections.forEach((s) => io.observe(s));
   };
 
+  /* Passenger Car: what does your car need? A car typed in, by make or a model of it, lists the
+     products whose specifications in the product document name that make, with the
+     specification and the product's category. The data is in the page (build-catalogue.js). */
+  SCENES.carFinder = (form) => {
+    const sec = form.closest('section');
+    const data = JSON.parse($('#car-finder', sec).textContent);
+    const input = $('input', form);
+    const table = $('.finder-table', sec);
+    const body = $('tbody', table);
+    const status = $('.finder-status', sec);
+    const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const has = (q, w) => ` ${q} `.includes(` ${fold(w)} `);
+    const makes = Object.keys(data.makes);
+    // The make a query names (by name or another name for it, the longest that fits), and the
+    // model of it; a model alone names its make.
+    const find = (q) => {
+      let make = null;
+      for (const m of makes) {
+        for (const w of [m, ...data.makes[m].aliases]) if (has(q, w) && (!make || w.length > make.len)) make = { name: m, len: w.length };
+      }
+      let model = null;
+      for (const m of make ? [make.name] : makes) {
+        for (const x of data.makes[m].models) if (has(q, x) && (!model || x.length > model.name.length)) model = { make: m, name: x };
+      }
+      if (make) return { make: make.name, model: model ? model.name : '' };
+      return model ? { make: model.make, model: model.name } : null;
+    };
+    const cell = (tag, ...kids) => { const c = d.createElement(tag); c.append(...kids); return c; };
+    const link = (text, href) => { const a = d.createElement('a'); a.href = href; a.textContent = text; return a; };
+    const show = () => {
+      const q = fold(input.value);
+      body.replaceChildren();
+      if (!q) { table.hidden = true; status.hidden = true; return; }
+      const hit = find(q);
+      status.hidden = false;
+      if (!hit) {
+        table.hidden = true;
+        status.textContent = 'That make is not named in our product documents yet. Try the make alone (Toyota, BMW, Honda), or ask our team.';
+        return;
+      }
+      const car = hit.model ? `${hit.make} ${hit.model}` : hit.make;
+      status.textContent = `Recommended for ${car}`;
+      for (const [at, why] of data.makes[hit.make].hits) {
+        const [name, href, ti] = data.products[at];
+        const [type, typeHref] = data.types[ti];
+        const first = cell('td', cell('strong', car), cell('small', why));
+        body.append(cell('tr', first, cell('td', link(name, href)), cell('td', link(type, typeHref))));
+      }
+      table.hidden = false;
+    };
+    let timer = 0;
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 120); });
+    for (const b of $$('.finder-make', sec)) {
+      b.addEventListener('click', () => { input.value = b.dataset.make; show(); input.focus({ preventScroll: true }); });
+    }
+  };
+
   // Gold dust rising through the hero, as in index.html, on one canvas.
   SCENES.particles = (canvas) => {
     if (reduced) return;
@@ -630,9 +687,9 @@
       + `<p class="lb-count" aria-hidden="true"></p><button type="button" class="lb-close" aria-label="Close the gallery">${icon('close')}</button></div>`
       + `<div class="lb-stage"><img class="lb-img" alt=""><button type="button" class="lb-nav lb-prev" aria-label="Previous photograph">${icon('prev')}</button>`
       + `<button type="button" class="lb-nav lb-next" aria-label="Next photograph">${icon('next')}</button></div>`
-      + `<ol class="lb-strip" aria-label="Photographs"></ol><p class="sr-only" aria-live="polite"></p></div>`;
+      + `<p class="lb-cap"></p><ol class="lb-strip" aria-label="Photographs"></ol><p class="sr-only" aria-live="polite"></p></div>`;
     d.body.append(lb);
-    const [kind, title, count, stage, img, strip, live] = ['.lb-kind', '.lb-title', '.lb-count', '.lb-stage', '.lb-img', '.lb-strip', '[aria-live]'].map((s) => $(s, lb));
+    const [kind, title, count, stage, img, cap, strip, live] = ['.lb-kind', '.lb-title', '.lb-count', '.lb-stage', '.lb-img', '.lb-cap', '.lb-strip', '[aria-live]'].map((s) => $(s, lb));
 
     let id = '';
     let set = null;
@@ -644,10 +701,11 @@
     const show = (i, dir) => {
       const n = set.photos.length;
       index = (i + n) % n;
-      const [num, w, h, alt] = set.photos[index];
+      const [num, w, h, alt, words] = set.photos[index];
       const at = d.createElement('b');
       at.textContent = pad(index + 1);
       count.replaceChildren(at, ` / ${pad(n)}`);
+      cap.textContent = words || '';
       live.textContent = `Photograph ${index + 1} of ${n}: ${alt}`;
       $$('.lb-thumb', strip).forEach((b, k) => {
         b.setAttribute('aria-current', String(k === index));
@@ -682,14 +740,8 @@
       id = gallery;
       set = sets[gallery];
       opener = from;
-      kind.textContent = set.kind;
+      kind.textContent = set.country;
       title.textContent = set.title;
-      if (set.sub) {
-        const sub = d.createElement('span');
-        sub.className = 'lb-sub';
-        sub.textContent = set.sub;
-        title.append(sub);
-      }
       strip.replaceChildren(...set.photos.map(([num], k) => {
         const li = d.createElement('li');
         const b = d.createElement('button');

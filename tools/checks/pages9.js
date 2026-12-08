@@ -80,9 +80,9 @@ async (page) => {
 
   // ---------- Stories ----------
   const STORIES = {
-    // The AirAsia page's gallery holds the client's launch photographs (galleries.js); its
-    // story and livery photograph are still to come.
-    '/company/airasia/': { h1: 'PRINCE LUBRICANTS × AIRASIA', crumb: 'AirAsia Partnership', next: '../china-lubricant-expo-2017/', slots: 2, photos: 3, must: ['FEATURED STORY', 'TAKING THE BRAND TO THE SKIES',
+    // The AirAsia page's livery photograph and gallery hold the client's launch photographs
+    // (galleries.js); only its full story is still to come.
+    '/company/airasia/': { h1: 'PRINCE LUBRICANTS × AIRASIA', crumb: 'AirAsia Partnership', next: '../china-lubricant-expo-2017/', slots: 1, photos: 3, must: ['FEATURED STORY', 'TAKING THE BRAND TO THE SKIES',
       "Through a strategic partnership with AirAsia, PRINCE LUBRICANTS took its brand presence to an entirely new level with a specially liveried Airbus A320 operating across the airline's regional network. The collaboration transformed a commercial aircraft into a highly visible representation of PRINCE LUBRICANTS across international skies and remains one of the most distinctive milestones in our brand history. PRINCE LUBRICANTS became the first — and remains the only — oil company to have undertaken a commercial aircraft livery initiative of this kind."] },
     '/company/china-lubricant-expo-2017/': { h1: 'CHINA INTERNATIONAL LUBRICANT EXPO 2017', crumb: 'China Lubricant Expo 2017', next: '../airasia/', slots: 3, photos: 0, must: ['FEATURED STORY', 'AT THE CENTRE OF THE MOST ENORMOUS LUBRICANT MARKET',
       "In 2017, PRINCE LUBRICANTS strengthened its presence in the Chinese lubricant industry as a Strategic Sponsor of the China International Lubricants and Application Technology Exhibition, one of China's most established professional platforms for the lubricant industries. The sponsorship reflected the brand's growing international presence and its commitment to engaging directly with distributors, industry professionals and lubricant markets beyond Singapore."] },

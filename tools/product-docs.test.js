@@ -50,15 +50,13 @@ for (const doc of documents) {
     assert.deepEqual(dirs, want);
   });
 
-  test(`${doc.category}: the category page opens every type, with its number of products`, () => {
+  // The client asked for the product counts to go: no page counts its products.
+  test(`${doc.category}: the category page opens every type, and counts no products`, () => {
     const html = mainOf(read(`${base}/index.html`));
     const tiles = [...html.matchAll(/<a class="type-tile[^"]*"[^>]*href="([^"]+)"[\s\S]*?<\/a>/g)];
     assert.deepEqual(tiles.map((m) => m[1]), builtTypes.map((t) => `${t.id}/`));
-    doc.types.forEach((t, i) => {
-      const n = productsOf(t).length;
-      assert.match(textOf(tiles[i][0]), new RegExp(`\\b${n} products?\\b`));
-      assert.ok(textOf(tiles[i][0]).includes(t.title), t.title);
-    });
+    doc.types.forEach((t, i) => assert.ok(textOf(tiles[i][0]).includes(t.title), t.title));
+    assert.doesNotMatch(textOf(html), /\b\d+ products?\b/);
   });
 
   test(`${doc.category}: every type page carries the whole menu and marks itself in it`, () => {
@@ -97,9 +95,9 @@ for (const doc of documents) {
         const range = built.ranges[i];
         const section = html.match(new RegExp(`<section[^>]*id="${range.id}"[\\s\\S]*?</section>`));
         assert.ok(section, `${built.id} has no section for ${s.title}`);
-        assert.match(textOf(section[0]), new RegExp(`\\b${s.products.length} products?\\b`));
         assert.equal((section[0].match(/<article class="pc-card/g) || []).length, s.products.length, s.title);
       });
+      assert.doesNotMatch(textOf(html), /\b\d+ products?\b/, `${built.id} counts its products`);
     }
   });
 
@@ -143,11 +141,11 @@ for (const doc of documents) {
     }
   });
 
-  test(`${doc.category}: the Products page lists every type, with its number of products`, () => {
+  test(`${doc.category}: the Products page lists every type, without a number`, () => {
     const html = read('products/index.html').match(new RegExp(`<!-- @cat:${doc.category} -->[\\s\\S]*?<!-- /@cat:${doc.category} -->`))[0];
     const links = [...html.matchAll(/<a class="range-link" href="([^"]+)"[\s\S]*?<\/a>/g)];
     assert.deepEqual(links.map((m) => m[1]), builtTypes.map((t) => `${doc.category}/${t.id}/`));
-    doc.types.forEach((t, i) => assert.match(textOf(links[i][0]), new RegExp(`\\b${productsOf(t).length}\\b`)));
+    builtTypes.forEach((t, i) => assert.equal(textOf(links[i][0]).trim(), t.title));
   });
 
   test(`${doc.category}: titles and search descriptions are unique and fit`, () => {

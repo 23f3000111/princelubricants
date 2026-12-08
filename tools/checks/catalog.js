@@ -3,7 +3,7 @@
 // the fixed header (and the sticky category bar), no console errors, nothing hidden without
 // JavaScript. Amendment 1: each category has a write-up, lists its own ranges (linking to
 // them in its catalogue), or its product types, and a gold Browse Products button; the catalogue placeholder is
-// gone; every motorsport discipline has written copy instead of a placeholder.
+// gone. Motorsport: the Drive's events as its gallery, no disciplines and no Gymkhana.
 async (page) => {
   const BASE = 'http://127.0.0.1:8765';
   const norm = (s) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
@@ -94,35 +94,42 @@ async (page) => {
 
   // ---------- Motorsport ----------
   {
+    // Motorsport after the client's December notes: the GP3 car in the hero, the heritage text
+    // across the page without Gymkhana, the Drive's events in the ticker and as the gallery
+    // (no discipline sections any more), and a deep link to an event landing on its card.
     errors.length = 0;
     const src = await read('/motorsport/');
     const text = norm(src.main);
     const MUST = ['MOTORSPORT HERITAGE', 'PERFORMANCE FORGED THROUGH MOTORSPORT.', 'FROM FORMULA RACING TO GT. FROM ENDURANCE TO DRIFT.',
-      'International motorsport has played a defining role in the performance journey of PRINCE LUBRICANTS. From FIA Formula and GT Challenges to Nürburgring endurance racing, the King of Europe Pro Drift Series, East African Safari Rally and countless Gymkhana, this extensive motorsport heritage reflects a performance philosophy shaped by competition, extreme operating conditions and the relentless pursuit of engine protection and reliability.',
+      'International motorsport has played a defining role in the performance journey of PRINCE LUBRICANTS. From FIA Formula and GT Challenges to Nürburgring endurance racing, the King of Europe Pro Drift Series and East African Safari Rally, this extensive motorsport heritage reflects a performance philosophy shaped by competition, extreme operating conditions and the relentless pursuit of engine protection and reliability.',
       '200+', 'RACING PARTNERSHIPS', 'Performance Proven in Competition',
-      'FIA FORMULA', 'GT', 'GYMKHANA', 'ENDURANCE', 'DRIFT', 'TOURING',
-      'FIA Formula Series', 'GP3', 'GT World Challenge', 'GT Asia Challenge', 'Nürburgring', 'Le Mans Endurance', 'King of Europe Pro Drift Series', 'East African Safari Rally', '100+ TCR Events'];
+      'FIA GP3', 'FIA GT World Cup', '24 Hours of Nurburgring Germany', 'King Of Europe Pro Drift', 'CTCC China Touring Car Championship', 'AirAsia Launch',
+      'PRINCE LUBRICANTS sponsored GP3 race car'];
     const r = { missing: MUST.map(norm).filter((s) => !text.includes(s)), h1: src.h1.map(norm) };
-    r.order = await page.evaluate(() => [...document.querySelectorAll('main .discipline')].map((s) => s.id));
-    r.names = await page.evaluate(() => [...document.querySelectorAll('main .discipline h2')].map((h) => h.textContent.trim()));
-    r.placeholders = await page.evaluate(() => document.querySelectorAll('main .discipline .ph').length);
-    r.copyWords = await page.evaluate(() => [...document.querySelectorAll('main .discipline')].map((d) => (d.querySelector('.disc-copy')?.textContent.trim().split(/\s+/).length || 0)));
+    r.gymkhana = /gymkhana/i.test(text);
+    r.disciplines = await page.evaluate(() => document.querySelectorAll('main .discipline').length);
+    r.hero = await page.evaluate(() => getComputedStyle(document.querySelector('.page-hero .hero-bg')).backgroundImage.includes('gp3-hero'));
+    r.ticker = await page.evaluate(() => [...document.querySelectorAll('.ticker-list:first-child li')].map((li) => li.textContent));
     r.links = await page.evaluate(() => !!document.querySelector('main a[href="../technology/p-9-ester/"]') && !!document.querySelector('main a[href="../products/competition/"]'));
-    // Every discipline has its photograph, and the archive a card for each event (galleries.js
-    // checks the galleries themselves), all loaded once in view.
+    // The archive: a card for each event (galleries.js checks the galleries themselves), all
+    // loaded once in view.
     for (const card of await page.locator('.ev-card').all()) await card.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll('main .ev-img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
     r.photos = await page.evaluate(() => ({ slots: document.querySelectorAll('main .photo-slot').length,
       cards: document.querySelectorAll('main .ev-card').length,
       archive: [...document.querySelectorAll('main .ev-img')].filter((i) => i.complete && i.naturalWidth > 0).length }));
     r.consoleErrors = [...errors];
-    r.landing = await landing('/motorsport/', 'drift');
+    await page.goto(`${BASE}/motorsport/#king-of-europe-pro-drift`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1400);
+    r.landing = await page.evaluate(() => {
+      const card = document.getElementById('king-of-europe-pro-drift');
+      const nav = document.getElementById('nav').getBoundingClientRect().bottom;
+      return { top: Math.round(card.getBoundingClientRect().top), coveredTo: Math.round(nav) };
+    });
     r.noJsHidden = await noJs('/motorsport/');
-    const wantOrder = ['fia-formula', 'gt', 'gymkhana', 'endurance', 'drift', 'touring'];
     r.pass = r.missing.length === 0 && r.h1.length === 1 && r.h1[0] === 'PERFORMANCE FORGED THROUGH MOTORSPORT.' &&
-      JSON.stringify(r.order) === JSON.stringify(wantOrder) &&
-      JSON.stringify(r.names) === JSON.stringify(['FIA FORMULA', 'GT', 'GYMKHANA', 'ENDURANCE', 'DRIFT', 'TOURING']) &&
-      r.placeholders === 0 && r.copyWords.every((n) => n >= 40) && r.links && r.landing.headingTop >= r.landing.coveredTo &&
+      !r.gymkhana && r.disciplines === 0 && r.hero && r.ticker.length >= 17 && !r.ticker.some((t) => /gymkhana/i.test(t)) &&
+      r.links && r.landing.top >= r.landing.coveredTo &&
       r.photos.slots === 0 && r.photos.cards >= 17 && r.photos.archive === r.photos.cards &&
       r.consoleErrors.length === 0 && r.noJsHidden.length === 0;
     out.motorsport = r;

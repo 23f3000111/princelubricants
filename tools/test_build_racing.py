@@ -29,7 +29,10 @@ class Content(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for e in EVENTS:
             self.assertRegex(e["id"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-            self.assertTrue(e["title"].strip() and e["kind"].strip() and e["folder"].strip(), e["id"])
+            # Its title is its Drive folder's name, as the client asked.
+            self.assertEqual(e["title"], e["folder"].strip(), e["id"])
+            self.assertTrue(e["country"].strip(), e["id"])
+            self.assertIn("car", e)
             self.assertRegex(e["focus"], r"^\d{1,3}% \d{1,3}%$")
             self.assertTrue(e["photos"], e["id"])
 
@@ -46,6 +49,27 @@ class Content(unittest.TestCase):
     def test_the_check_refuses_an_event_twice(self):
         with self.assertRaises(SystemExit):
             build.check(EVENTS + EVENTS[:1])
+
+
+class Titles(unittest.TestCase):
+    """Each photograph's title: "PRINCE LUBRICANTS sponsored [car], [event], [country]"."""
+    EVENT = {"id": "x", "title": "TCR Asia Challenge", "car": "Mitsubishi Lancer Evolution", "country": "Macau"}
+
+    def test_a_title_names_the_car_the_event_and_the_country(self):
+        self.assertEqual(build.caption(self.EVENT, {"n": 1}),
+                         "PRINCE LUBRICANTS sponsored Mitsubishi Lancer Evolution, TCR Asia Challenge, Macau")
+
+    def test_a_photograph_may_name_its_own_country(self):
+        self.assertTrue(build.caption(self.EVENT, {"n": 1, "country": "Spain"}).endswith(", TCR Asia Challenge, Spain"))
+
+    def test_the_country_is_not_said_twice(self):
+        e = dict(self.EVENT, title="24 Hours of Nurburgring Germany", country="Germany", car="BMW race car")
+        self.assertEqual(build.caption(e, {"n": 1}), "PRINCE LUBRICANTS sponsored BMW race car, 24 Hours of Nurburgring Germany")
+
+    def test_an_event_that_is_not_a_race_is_titled_as_one_prince_was_at(self):
+        e = dict(self.EVENT, title="AirAsia Launch", country="Malaysia", car=None)
+        self.assertEqual(build.caption(e, {"n": 1}), "PRINCE LUBRICANTS at the AirAsia Launch, Malaysia")
+        self.assertEqual(build.sponsor(e), "PRINCE LUBRICANTS at the AirAsia Launch")
 
 
 class Blocks(unittest.TestCase):
@@ -84,6 +108,20 @@ class Blocks(unittest.TestCase):
         self.assertEqual(sum("ev-card--feature" in r for r in rows), 1)
         self.assertEqual(sum("<li " in r for r in rows), len(EVENTS))
 
+    def test_each_card_is_its_events_anchor_and_counts_nothing(self):
+        rows = [r for r in build.cards(EVENTS) if "<li " in r]
+        for e, row in zip(EVENTS, rows):
+            self.assertIn(f'id="{e["id"]}"', row)
+            self.assertIn(f'<span class="ev-title">{build.escape(e["title"])}</span>', row)
+        self.assertNotRegex(" ".join(build.cards(EVENTS)), r"\d+ (?:photographs|events)")
+
+    def test_a_ticker_names_every_event_twice(self):
+        lines = build.ticker(EVENTS)
+        self.assertEqual(len(lines), 2)
+        for line in lines:
+            self.assertEqual(line.count("<li>"), len(EVENTS))
+        self.assertIn('aria-hidden="true"', lines[1])
+
 
 class Repository(unittest.TestCase):
     def pages(self):
@@ -92,6 +130,11 @@ class Repository(unittest.TestCase):
     def test_the_pages_are_built_from_the_current_content(self):
         html = build.MOTORSPORT.read_text(encoding="utf-8")
         self.assertEqual(build.fill(html, "racing", build.cards(EVENTS)), html, "run python tools/build-racing.py pages")
+        tickers = list(build.pages_with("ticker"))
+        self.assertEqual({p.relative_to(build.ROOT).as_posix() for p in tickers}, {"index.html", "motorsport/index.html"})
+        for page in tickers:
+            html = page.read_text(encoding="utf-8")
+            self.assertEqual(build.fill(html, "ticker", build.ticker(EVENTS)), html, f"{page}: run python tools/build-racing.py pages")
         for page in self.pages():
             html = page.read_text(encoding="utf-8")
             ids = list(dict.fromkeys(re.findall(r'data-gallery="([^"]+)"', html)))

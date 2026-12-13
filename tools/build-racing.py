@@ -54,13 +54,20 @@ BRAND = "PRINCE LUBRICANTS"
 
 
 def sponsor(e):
-    """The card's line: the sponsored car, or what the event was for one that is not a race."""
+    """The card's line: the sponsored car, or what the event was for one that is not a race.
+    An event the client worded itself (its `line`) says that instead."""
+    if e.get("line"):
+        return e["line"]
     return f"{BRAND} sponsored {e['car']}" if e["car"] else f"{BRAND} at the {e['title']}"
 
 
 def caption(e, p):
     """A photograph's title: "PRINCE LUBRICANTS sponsored [car], [event], [country]", the
-    country left out where the event's name already ends with it."""
+    country left out where the event's name already ends with it. Where the client wrote an
+    event's line itself ("PRINCE LUBRICANTS sponsored GP3 race car in F3 Europe"), every one of
+    its photographs carries those words."""
+    if e.get("line"):
+        return e["line"]
     country = p.get("country", e["country"])
     where = e["title"] if e["title"].endswith(country) else f"{e['title']}, {country}"
     return f"{BRAND} sponsored {e['car']}, {where}" if e["car"] else f"{BRAND} at the {where}"

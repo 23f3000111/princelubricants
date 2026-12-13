@@ -2,11 +2,10 @@
 Cuts the site's imagery out of the client's existing banners, and draws the favicon set
 and the share image.
 
-    python tools/build-images.py            everything
-    python tools/build-images.py social     only the racing photographs (SOCIAL)
-    python tools/build-images.py close      only the close FS1 pair (fs1-duo-close)
-    python tools/build-images.py drive      only the photographs from the client's Drive (DRIVE)
-    python tools/build-images.py stock      only the stock photographs (STOCK)
+    python tools/build-images.py              everything
+    python tools/build-images.py categories   only the client's category photographs (CATEGORY)
+    python tools/build-images.py drive        only the photographs from the client's Drive (DRIVE)
+    python tools/build-images.py stock        only the stock photographs (STOCK)
 
 Sources are in ../Prince Lubricants Images/, the old princelubricants.com banners. Most
 of them carry headline type baked into the picture, so every crop box below was chosen
@@ -34,8 +33,6 @@ INK = (6, 6, 17)
 # name: (source, crop box (left, top, right, bottom) or None for the whole frame)
 CROPS = {
     "refinery": ("home_1.png", (940, 0, 1651, 680)),      # right of "YOUR ULTIMATE..." headline
-    "fleet": ("home_6.png", (830, 205, 1651, 680)),       # right of and below the headline
-    "marine": ("home_7.png", (0, 0, 742, 680)),           # left of "Your Dependable..."
     "rig": ("w1.png", (955, 0, 1920, 872)),               # right of "We offer sustainable..."
     "pour": ("p9.png", None),                             # no type in frame
     "lab": ("prince_4.jpg", None),
@@ -46,8 +43,6 @@ CROPS = {
 # (amendment 1, page 3). The downloads live in tools/data/stock/, which is not committed.
 #   aston  Eric Joseph on Pexels, photo 35662012 (Pexels licence): a yellow Aston Martin
 #          V12 Vantage; no free photograph of a yellow DBS Superleggera could be found
-#   bike   Bobby Thapa on Unsplash, photo tnAYx91-Qn4 (Unsplash licence): a yellow and black
-#          Ducati Panigale
 #   beijing  N509FZ on Wikimedia Commons, "Skyline of Beijing CBD with B-5906 approaching
 #          (20211016171955).jpg" (CC BY-SA 4.0): Beijing, where the 2017 exhibition was held,
 #          standing in for the client's own photographs of its stand. Every page that shows it
@@ -55,22 +50,41 @@ CROPS = {
 # name: (file, crop box or None, widest edge in px)
 STOCK = {
     "aston": ("am-front.jpg", (0, 900, 2000, 2250), 1400),
-    "bike": ("bike-tnAYx91-Qn4.jpg", None, 1600),
     "beijing": ("beijing-cbd.jpg", None, 1200),
 }
 
 
-# The client's own racing photograph from the public albums of its Facebook page
-# (facebook.com/PrinceLubricants), saved at the size Facebook serves it in tools/data/social/,
-# which is not committed: the Competition hero, the PRINCE LUBRICANTS liveried Carlin
-# single-seater, car 3, from the album "Photos" (facebook.com/photo/?fbid=<one of 1069755675589537,
-# 1069756805589424, 1069758272255944, 1069758342255937, 1069757498922688>). The others this
-# list held came off the site when the client's Drive photographs took over Motorsport (see
-# tools/build-racing.py and DRIVE below).
-# name: (file, crop box or None, widest edge in px)
-SOCIAL = {
-    "formula-pass": ("photos-39.jpg", None, 2048),
+# The client's own photographs of its six markets (December 2026), named by category and kept
+# as sent in Website Images/ at the top of this folder, which is not committed (2 to 6 MB each).
+# Each makes its category's banner, at most 2400 px wide and never enlarged, and its card for
+# Home and the Products page: a 5:4 cut around the subject, 1200 px wide. Marine came in two:
+# the wide boat makes the banner, the PRINCE liveried one the card. The race car is too long
+# for 5:4, so its card keeps the front of the car and lets the rear wing go.
+# name: (banner file, card file or None for the banner's, card box as fractions of it)
+CLIENT = ROOT / "Website Images"
+CATEGORY = {
+    "passenger-car": ("01-passenger-car-clean.png", None, (0.08, 0, 0.783, 1)),
+    "commercial-vehicle": ("02-COMMERCIAL VEHICLE.png", None, (0, 0.12, 1, 0.92)),
+    "industrial": ("03-Industrial.png", None, (0, 0.04, 1, 0.84)),
+    "powersports": ("04-powersports.jpg", None, (0, 0, 0.703, 1)),
+    "competition": ("05-motorsports.jpg", None, (0.21, 0, 0.913, 1)),
+    "marine": ("06-marine-clean.png", "06-marine-clean 2.png", (0, 0.06, 1, 0.86)),
 }
+
+
+def categories():
+    made = []
+    for name, (banner, card, box) in CATEGORY.items():
+        img = Image.open(CLIENT / banner).convert("RGB")
+        wide = img.copy()
+        wide.thumbnail((2400, 2400), Image.LANCZOS)
+        made.append(save_webp(wide, f"cat-{name}", quality=78))
+        src = Image.open(CLIENT / card).convert("RGB") if card else img
+        w, h = src.size
+        cut = src.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
+        cut.thumbnail((1200, 1200), Image.LANCZOS)
+        made.append(save_webp(cut, f"cat-{name}-card", quality=80))
+    return made
 
 
 # From the client's Drive folder of racing photographs (tools/data/racing/, see build-racing.py):
@@ -93,16 +107,6 @@ def drive():
     return made
 
 
-def social():
-    made = []
-    for name, (file, box, edge) in SOCIAL.items():
-        img = Image.open(DATA / "social" / file).convert("RGB")
-        img = img.crop(box) if box else img
-        img.thumbnail((edge, edge), Image.LANCZOS)
-        made.append(save_webp(img, name, quality=80))
-    return made
-
-
 def stock():
     made = []
     for name, (file, box, edge) in STOCK.items():
@@ -118,57 +122,6 @@ def save_webp(img, name, quality=82):
     out = PHOTO / f"{name}.webp"
     img.save(out, "WEBP", quality=quality, method=6)
     return out
-
-
-def flat_fill(img, box, sample_at):
-    """Paints a box with the colour found at sample_at: lifts type off a flat ground."""
-    colour = img.getpixel(sample_at)
-    ImageDraw.Draw(img).rectangle(box, fill=colour)
-
-
-def racing_range():
-    """The FSR, GT Cooling, GT Racing brake fluid and Pro-Shift packs, on Prince yellow."""
-    img = Image.open(SRC / "home_3.png").convert("RGB")
-    flat_fill(img, (700, 190, 772, 252), (690, 300))   # the tail of "The Champion's Choice."
-    return img.crop((705, 222, 1545, 645))
-
-
-def fs1_duo():
-    """The FS1 pair with the oil splash, lifted off its white ground to an alpha cut-out.
-    Alpha comes from distance to white and is boosted so the jugs stay solid while the
-    thin splash stays translucent, which is how oil reads on a dark ground."""
-    img = Image.open(SRC / "info2.png").convert("RGB")
-    ImageDraw.Draw(img).rectangle((440, 205, 896, 270), fill=(255, 255, 255))  # end of the headline
-    img = img.crop((450, 215, 1545, 600))
-    out = Image.new("RGBA", img.size)
-    src, dst = img.load(), out.load()
-    w, h = img.size
-    for y in range(h):
-        for x in range(w):
-            r, g, b = src[x, y]
-            a = min(1.0, (255 - min(r, g, b)) / 255 * 1.7)
-            if a <= 0.02:
-                dst[x, y] = (0, 0, 0, 0)
-                continue
-            fg = tuple(max(0, min(255, round((c - (1 - a) * 255) / a))) for c in (r, g, b))
-            dst[x, y] = (*fg, round(a * 255))
-    return out
-
-
-# The FS1 pair closer in: the jugs with only the start of the splash, so they stand large in a
-# half-width column (the client: "make the bottles big") on Home, Technology and P-9 ESTER.
-DUO_CLOSE = (330, 20, 1010, 385)
-
-
-def fs1_duo_close(duo=None, fade=80):
-    """The splash fades out at the sides instead of stopping at the crop's edge."""
-    img = (duo if duo is not None else fs1_duo()).crop(DUO_CLOSE)
-    w, h = img.size
-    ramp = Image.new("L", (w, 1))
-    ramp.putdata([round(255 * min(1.0, x / fade, (w - 1 - x) / fade)) for x in range(w)])
-    alpha = img.getchannel("A")
-    img.putalpha(Image.composite(alpha, Image.new("L", img.size, 0), ramp.resize((w, h))))
-    return img
 
 
 def p_glyph_mask(height):
@@ -267,8 +220,7 @@ def share_image():
 
 
 def main(only=None):
-    modes = {"social": social, "drive": drive, "stock": stock,
-             "close": lambda: [save_webp(fs1_duo_close(), "fs1-duo-close", quality=86)]}
+    modes = {"categories": categories, "drive": drive, "stock": stock}
     if only in modes:
         made = modes[only]()
         for path in made:
@@ -279,10 +231,8 @@ def main(only=None):
     for name, (file, box) in CROPS.items():
         img = Image.open(SRC / file).convert("RGB")
         made.append(save_webp(img.crop(box) if box else img, name))
-    made.append(save_webp(racing_range(), "racing-range"))
-    made.append(save_webp(fs1_duo_close(), "fs1-duo-close", quality=86))
     made += stock()
-    made += social()
+    made += categories()
     made += drive()
     favicons()
     share_image()

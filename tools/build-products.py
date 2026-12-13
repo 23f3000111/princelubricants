@@ -54,7 +54,9 @@ DOCUMENT = "document"
 # pages]). Every crawled product lands exactly once: here, in SUPERSEDED or in LEFT_OUT.
 CATEGORIES = [
     ("passenger-car", "Passenger Car", DOCUMENT),
-    ("competition", "Competition", DOCUMENT),
+    # Named "Competition" in the client's document; the client renamed it Motorsports on the site
+    # (December 2026). Its address stays /products/competition/.
+    ("competition", "Motorsports", DOCUMENT),
     ("commercial-vehicle", "Commercial Vehicle", DOCUMENT),
     ("powersports", "Powersports", DOCUMENT),
     ("industrial", "Industrial", [

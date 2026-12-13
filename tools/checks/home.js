@@ -112,7 +112,7 @@ async (page) => {
   await ctx.close();
 
   const want = {
-    tiles: ['PASSENGER CAR', 'COMPETITION', 'COMMERCIAL VEHICLE', 'POWERSPORTS', 'INDUSTRIAL', 'MARINE'],
+    tiles: ['PASSENGER CAR', 'MOTORSPORTS', 'COMMERCIAL VEHICLE', 'POWERSPORTS', 'INDUSTRIAL', 'MARINE'],
     // Six of the Drive's events, by their folder names (Gymkhana has no photographs, so it went).
     archive: ['FIA GP3', 'FIA GT WORLD CUP', '24 HOURS OF NURBURGRING GERMANY', 'KING OF EUROPE PRO DRIFT', 'CTCC CHINA TOURING CAR CHAMPIONSHIP', 'MSS SUPERBIKE SERIES'],
     counters: ['>100,000', '>15,000', '30+', '70+', '200+'],
@@ -124,7 +124,8 @@ async (page) => {
     JSON.stringify(r.counters) === JSON.stringify(want.counters) &&
     Object.entries(r.links).every(([k, v]) => (k === 'tiles' ? v === want.tileHrefs : v)) &&
     r.amend.esterWord.every((pc) => pc >= 95) && r.amend.esterPhotos.length === 2 &&
-    /aston\.webp$/.test(r.amend.esterPhotos[0] || '') && /bike\.webp$/.test(r.amend.esterPhotos[1] || '') && r.amend.molecules === 0 &&
+    // P-9: the yellow Aston Martin; P-10: the client's own yellow and black motorcycle (December 2026)
+    /aston\.webp$/.test(r.amend.esterPhotos[0] || '') && /cat-powersports-card\.webp$/.test(r.amend.esterPhotos[1] || '') && r.amend.molecules === 0 &&
     r.amend.pTags === 0 && r.amend.lineSize >= 15.5 && r.amend.heads.length === 2 && r.amend.heads.every(Boolean) &&
     r.caretWhileTyping === 0 && r.caret === 0 && r.typed &&
     r.consoleErrors.length === 0 && r.noJsHiddenText.length === 0;

@@ -71,6 +71,16 @@ class Titles(unittest.TestCase):
         self.assertEqual(build.caption(e, {"n": 1}), "PRINCE LUBRICANTS at the AirAsia Launch, Malaysia")
         self.assertEqual(build.sponsor(e), "PRINCE LUBRICANTS at the AirAsia Launch")
 
+    def test_an_event_the_client_worded_keeps_its_words_on_the_card_and_every_photograph(self):
+        e = dict(self.EVENT, line="PRINCE LUBRICANTS sponsored GP3 race car in F3 Europe")
+        self.assertEqual(build.caption(e, {"n": 1, "country": "Spain"}), "PRINCE LUBRICANTS sponsored GP3 race car in F3 Europe")
+        self.assertEqual(build.sponsor(e), "PRINCE LUBRICANTS sponsored GP3 race car in F3 Europe")
+
+    def test_the_gp3_photographs_say_what_the_client_wrote(self):
+        gp3 = next(e for e in build.load() if e["id"] == "fia-gp3")
+        for p in gp3["photos"]:
+            self.assertEqual(build.caption(gp3, p), "PRINCE LUBRICANTS sponsored GP3 race car in F3 Europe")
+
 
 class Blocks(unittest.TestCase):
     PAGE = "<main>\n    <!-- @racing -->\n    old\n    <!-- /@racing -->\n</main>\n"

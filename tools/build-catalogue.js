@@ -31,9 +31,11 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/content/products.j
 const ORIGIN_COUNTRY = { '@type': 'Country', name: 'Singapore' };
 
 // The six categories as the site presents them. `lines` is the client doc's line for each.
+// `photo` is the client's own photograph of the market (December 2026, tools/build-images.py
+// CATEGORY), `pos` where its banner centres it, on the vehicle or the plant.
 const META = {
   'passenger-car': {
-    h1: 'PASSENGER <span>CAR</span>', photo: 'pour.webp', pos: '30% 50%', dark: false,
+    h1: 'PASSENGER <span>CAR</span>', photo: 'cat-passenger-car.webp', pos: '40% 81%', dark: false,
     lines: 'Engine Oils · Transmission Fluids · Antifreeze Coolants',
     title: 'Passenger Car Engine Oils & Fluids | PRINCE LUBRICANTS',
     description: 'PRINCE LUBRICANTS for passenger cars: ester based and synthetic engine oils, ATF, manual transmission and gear oils, hydraulic, brake and cooling fluids.',
@@ -41,16 +43,15 @@ const META = {
     keywords: 'engine oil Singapore, car engine oil, fully synthetic engine oil, ester engine oil, FS1, ATF, gear oil, brake fluid, coolant',
   },
   competition: {
-    // The car sits low in its frame (53-80% down): the crop keeps it whole, wheels and all.
-    h1: 'COMPETITION', photo: 'formula-pass.webp', pos: '50% 80%', dark: true,
+    h1: 'MOTORSPORTS', photo: 'cat-competition.webp', pos: '50% 52%', dark: true,
     lines: 'Racing Engine Oils · Gear Oils · Brake Fluids · Coolants',
-    title: 'Racing Engine Oils & Competition Fluids | PRINCE LUBRICANTS',
+    title: 'Racing Engine Oils & Motorsport Fluids | PRINCE LUBRICANTS',
     description: 'FSR racing engine oils with P-9/P-12 double ester, PRO-SHIFT GT RACING gear oils, BRAKE FLUID GT RACING and GT COOLING race coolants from Singapore.',
     intro: 'Built for the track: FSR racing engine oils with Group V double ester (P-9/P-12) base stocks, PRO-SHIFT GT RACING gear, axle and differential oils, BRAKE FLUID GT RACING and the GT COOLING race coolants, each made for the heat, loads and revs of competition.',
     keywords: 'racing engine oil, racing oil Singapore, motorsport oil, FSR, ester racing oil, racing gear oil, racing brake fluid, race coolant',
   },
   'commercial-vehicle': {
-    h1: 'COMMERCIAL <span>VEHICLE</span>', photo: 'fleet.webp', pos: '40% 50%', dark: false,
+    h1: 'COMMERCIAL <span>VEHICLE</span>', photo: 'cat-commercial-vehicle.webp', pos: '40% 50%', dark: false,
     lines: 'Diesel Engine Oils · Transmission & Gear Oils · Coolants',
     title: 'Commercial Vehicle & Heavy-Duty Diesel Oils | PRINCE LUBRICANTS',
     description: 'D1 GOLD and D1 GOLD 4X4 with P-12 ester, D1 and Devo heavy-duty diesel engine oils, ATF, SUPER-SHIFT gear oils and coolants for trucks, buses and fleets.',
@@ -58,7 +59,7 @@ const META = {
     keywords: 'diesel engine oil, heavy-duty engine oil Singapore, HDEO, truck engine oil, CK-4 engine oil, fleet lubricants, D1 GOLD, Devo',
   },
   powersports: {
-    h1: 'POWERSPORTS', photo: 'bike.webp', pos: '50% 50%', dark: true,
+    h1: 'POWERSPORTS', photo: 'cat-powersports.webp', pos: '30% 25%', dark: true,
     lines: '4T & 2T Engine Oils · Gear Oils · Fork Oils & Coolants',
     title: 'Powersports: Motorcycle & Scooter Oils | PRINCE LUBRICANTS',
     description: 'MAXX GOLD 4T with P-10 ester, MAXX ULTRA and MAXX LAUNCH motorcycle oils, scooter and 2T oils, MAXX-SHIFT gear oils, fork oils, coolants and chain lube.',
@@ -66,7 +67,7 @@ const META = {
     keywords: 'motorcycle engine oil, motorcycle oil Singapore, 4T oil, JASO MA2, scooter oil, 2T oil, fork oil, motorcycle coolant, MAXX GOLD',
   },
   industrial: {
-    h1: 'INDUSTRIAL', photo: 'rig.webp', pos: '60% 40%', dark: false,
+    h1: 'INDUSTRIAL', photo: 'cat-industrial.webp', pos: '50% 20%', dark: false,
     lines: 'Hydraulic · Compressor · Turbine · Gear Oils',
     title: 'Industrial Hydraulic, Compressor & Gear Oils | PRINCE LUBRICANTS',
     description: 'PRINCE LUBRICANTS industrial range: hydraulic, air compressor, refrigeration, turbine, spindle bearing, gear, heat transfer and electrical insulating oils.',
@@ -74,7 +75,7 @@ const META = {
     keywords: 'industrial lubricants Singapore, hydraulic oil, compressor oil, turbine oil, industrial gear oil, refrigeration oil, heat transfer oil',
   },
   marine: {
-    h1: 'MARINE', photo: 'marine.webp', pos: '50% 50%', dark: true,
+    h1: 'MARINE', photo: 'cat-marine.webp', pos: '45% 50%', dark: true,
     lines: 'Outboard Engine Oils · Heavy-Duty Oils · System Lubricants',
     title: 'Marine Lubricants & Outboard Oils | PRINCE LUBRICANTS',
     description: 'MARINO outboard oils and marine gear oils for boats, and cylinder, trunk piston, stern tube, gear, turbine, hydraulic and compressor oils for ships.',
@@ -244,12 +245,14 @@ const breadcrumb = (cat, ...rest) => ({ '@type': 'BreadcrumbList', itemListEleme
   ['Home', `${ORIGIN}/`], ['Products', `${ORIGIN}/products/`], [cat.name, `${ORIGIN}/products/${cat.id}/`], ...rest,
 ].map(([name, url], i) => listItem(i + 1, name, url)) });
 
-// A category's opening. It counts nothing: the client asked for the product counts to go.
+// A category's opening. It counts nothing: the client asked for the product counts to go. Its
+// photograph is the client's own and is meant to be seen: shaded behind the words only, as the
+// Motorsport opening is, not dimmed all over.
 function categoryHero(cat) {
   const m = META[cat.id];
-  return `  <section class="page-hero page-hero--short" data-intro data-dot="${esc(cat.name)}">
+  return `  <section class="page-hero page-hero--short page-hero--photo" data-intro data-dot="${esc(cat.name)}">
     <div class="hero-bg" data-parallax="0.2" style="background-image: url('../../assets/img/photo/${m.photo}'); --hero-pos: ${m.pos}"></div>
-    <div class="hero-ov"></div>
+    <div class="hero-ov hero-ov--photo"></div>
     <div class="h-grid" aria-hidden="true"></div>
     <canvas class="particles" data-scene="particles" aria-hidden="true"></canvas>
     <div class="h-content">

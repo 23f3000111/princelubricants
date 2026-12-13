@@ -1,11 +1,12 @@
 // Nothing cut off at an edge (the client, December 2026: pictures "cropped, cut by edges").
 //   - On a phone, 360 and 390px wide, no text runs past the side of the screen, except inside
 //     a strip made to scroll sideways (the category and FAQ chips).
-//   - The pack photographs show every pack whole: the racing line-up on Home and Products,
-//     the FS1 and FSR packs on P-9 ESTER (contained in their box, the box not cut).
+//   - Every pack shows whole, never cropped by its box or cut by an edge: the FS1 pair on Home,
+//     Technology and P-9 ESTER, and the FS1 and FSR packs of P-9 ESTER's series cards.
 //   - Home's motorsport photograph keeps the whole car in view on a laptop, a wide screen and a
-//     phone; the Competition banner keeps its car whole on a laptop and a wide screen (a phone
-//     shows only the middle of every banner).
+//     phone; each category banner keeps its vehicle or plant in view on a laptop and a wide
+//     screen, as does the truck on Become a Distributor (a phone shows only the middle of
+//     every banner).
 async (page, base = 'http://127.0.0.1:8765', paths = null) => {
   const PAGES = paths || ['/', '/company/', '/company/airasia/', '/company/china-lubricant-expo-2017/', '/technology/',
     '/technology/p-9-ester/', '/technology/p-10-ester/', '/motorsport/', '/become-a-distributor/', '/contact/', '/faq/',
@@ -13,11 +14,22 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
     '/products/powersports/', '/products/industrial/', '/products/marine/',
     '/products/passenger-car/passenger-car-engine-oils/', '/products/competition/racing-engine-oils/',
     '/products/passenger-car/fs1-0w-30/', '/products/marine/marino-air-compressor-ac3/'];
-  const PACKS = [['/', 'photo/racing-range.webp'], ['/products/', 'photo/racing-range.webp'],
+  const PACKS = [['/', 'products/fs1-4l-5w-40.webp'], ['/', 'products/fs1-mid-sap-4l-0w-20.webp'],
+    ['/technology/', 'products/fs1-4l-5w-40.webp'], ['/technology/', 'products/fs1-mid-sap-4l-0w-20.webp'],
+    ['/technology/p-9-ester/', 'products/fs1-4l-5w-40.webp'], ['/technology/p-9-ester/', 'products/fs1-mid-sap-4l-0w-20.webp'],
     ['/technology/p-9-ester/', 'products/fs1-4l-5w-30.webp'], ['/technology/p-9-ester/', 'products/fsr-4l-10w-60.webp']];
-  // [page, photograph, the subject as fractions of the photograph (left, top, right, bottom), phone too]
+  // [page, photograph, the subject as fractions of the photograph (left, top, right, bottom), phone too].
+  // A banner shows a band of its photograph: on a wide screen the band of a 16:9 photograph is under
+  // 60% of its height, of a square one a third. So a subject is what must stay in view: the race car
+  // may lose the top of its rear wing, the square truck its wheels and the bike its front tyre's foot.
   const SUBJECTS = [['/', 'photo/gp3-panel.webp', [0.03, 0.31, 0.97, 0.69], true],
-    ['/products/competition/', 'photo/formula-pass.webp', [0.14, 0.53, 0.89, 0.80], false]];
+    ['/products/passenger-car/', 'photo/cat-passenger-car.webp', [0.15, 0.31, 0.72, 0.87], false],
+    ['/products/competition/', 'photo/cat-competition.webp', [0.08, 0.22, 0.88, 0.80], false],
+    ['/products/commercial-vehicle/', 'photo/cat-commercial-vehicle.webp', [0.08, 0.36, 0.95, 0.66], false],
+    ['/products/powersports/', 'photo/cat-powersports.webp', [0.10, 0.14, 0.60, 0.72], false],
+    ['/products/industrial/', 'photo/cat-industrial.webp', [0.05, 0.16, 0.95, 0.48], false],
+    ['/products/marine/', 'photo/cat-marine.webp', [0.10, 0.27, 0.76, 0.68], false],
+    ['/become-a-distributor/', 'photo/cat-commercial-vehicle.webp', [0.06, 0.33, 0.95, 0.72], false]];
   const PHONES = [[360, 800], [390, 844]];
   const SCREENS = [[1366, 768], [1920, 1080], [390, 844]];
   const browser = page.context().browser();
@@ -72,8 +84,11 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
       const r = await p.evaluate((src) => {
         const img = [...document.images].find((i) => (i.currentSrc || i.src).endsWith(src));
         if (!img) return 'missing';
-        if (getComputedStyle(img).objectFit !== 'contain') return `object-fit ${getComputedStyle(img).objectFit}`;
         const a = img.getBoundingClientRect();
+        // contained in its box, or drawn at its own shape (so nothing of it is cropped)
+        const fit = getComputedStyle(img).objectFit;
+        const shape = (a.width / a.height) / (img.naturalWidth / img.naturalHeight);
+        if (!/contain|scale-down/.test(fit) && Math.abs(shape - 1) > 0.02) return `cropped (${fit})`;
         for (let box = img.parentElement; box && box !== document.body; box = box.parentElement) {
           if (getComputedStyle(box).overflow === 'visible') continue;
           const b = box.getBoundingClientRect();

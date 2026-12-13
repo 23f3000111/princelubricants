@@ -54,7 +54,7 @@ async (page) => {
       'Explore PRINCE LUBRICANTS high-performance solutions across automotive, motorsport, motorcycle, marine, heavy-duty and industrial applications — from state-of-the-art motor oils and transmission fluids to specialised lubricants engineered for demanding conditions.',
       'Discover the complete PRINCE LUBRICANTS product portfolio, combining advanced engine oils, transmission fluids, driveline lubricants and specialised fluids for a wide range of vehicles, vessels, equipment and machinery.',
       'PASSENGER CAR', 'Engine Oils', 'Transmission Fluids', 'Antifreeze Coolants',
-      'COMPETITION', 'Racing Engine Oils · Gear Oils · Brake Fluids · Coolants',
+      'MOTORSPORTS', 'Racing Engine Oils · Gear Oils · Brake Fluids · Coolants',
       'COMMERCIAL VEHICLE', 'HEAVY DUTY', 'Diesel Engine Oils · Transmission & Gear Oils · Coolants',
       'POWERSPORTS', '4T & 2T Engine Oils · Gear Oils · Fork Oils & Coolants',
       'INDUSTRIAL', 'Hydraulic · Compressor · Turbine · Gear Oils',

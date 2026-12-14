@@ -12,8 +12,8 @@ async (page) => {
     'Established in 1998, PRINCE LUBRICANTS is a Singapore-based high-performance lubricant specialist serving automotive, racing, two-wheeler, marine and industrial applications.',
     'Licensed by PRINCE OIL INC. U.S.A. and manufactured by PRINCE GLOBAL PTE. LTD., PRINCE LUBRICANTS develops performance-driven and advanced lubricants for demanding engines, machinery and operating environments worldwide.',
     'ENGINEERED FOR PERFORMANCE. EQUIPPED FOR SCALE.',
-    'PRINCE LUBRICANTS transforms performance-focused lubricant engineering into products at scale, backed by more than 100,000 metric tonnes of annual blending capacity and a portfolio of more than 500 lubricant products supplied across international markets.',
-    '>100,000', 'Annual Blending Capacity', '>15,000', 'Base Oil Storage Capacity', '30+', 'COUNTRIES', 'Global Market Presence',
+    'PRINCE LUBRICANTS transforms performance-focused lubricant engineering into products at scale, backed by 80,000 metric tonnes of annual blending capacity and a portfolio of more than 500 lubricant products supplied across international markets.',
+    '80,000', 'Annual Blending Capacity', '>15,000', 'Base Oil Storage Capacity', '30+', 'COUNTRIES', 'Global Market Presence',
     '70+', 'API-LICENSED PRODUCTS', 'API-Certified Portfolio', '200+', 'RACING PARTNERSHIPS', 'Performance Proven in Competition',
     'THE ESTER TECHNOLOGY BEHIND PRINCE LUBRICANTS PERFORMANCE.',
     "At PRINCE LUBRICANTS, cutting-edge ester technology isn't reserved for a single halo product. Proprietary P-9 ESTER Based Technology powers our flagship FS1 automotive engine oils and FSR racing oils, while dedicated P-10 ESTER Based Technology is engineered into MAXX GOLD, our signature 4T oils for high-performance motorcycles. Both ester technologies are designed to deliver greater oil-film strength, lower volatility and enhanced overall engine protection under demanding operating conditions.",
@@ -112,11 +112,11 @@ async (page) => {
   await ctx.close();
 
   const want = {
-    tiles: ['PASSENGER CAR', 'MOTORSPORTS', 'COMMERCIAL VEHICLE', 'POWERSPORTS', 'INDUSTRIAL', 'MARINE'],
+    tiles: ['PASSENGER CAR', 'MOTORSPORTS', 'COMMERCIAL VEHICLE', 'POWERSPORTS', 'MARINE', 'INDUSTRIAL'],
     // Six of the Drive's events, by their folder names (Gymkhana has no photographs, so it went).
     archive: ['FIA GP3', 'FIA GT WORLD CUP', '24 HOURS OF NURBURGRING GERMANY', 'KING OF EUROPE PRO DRIFT', 'CTCC CHINA TOURING CAR CHAMPIONSHIP', 'MSS SUPERBIKE SERIES'],
-    counters: ['>100,000', '>15,000', '30+', '70+', '200+'],
-    tileHrefs: 'products/passenger-car/ products/competition/ products/commercial-vehicle/ products/powersports/ products/industrial/ products/marine/',
+    counters: ['80,000', '>15,000', '30+', '70+', '200+'],
+    tileHrefs: 'products/passenger-car/ products/competition/ products/commercial-vehicle/ products/powersports/ products/marine/ products/industrial/',
   };
   r.pass = r.missingCopy.length === 0 && r.h1.length === 1 && r.h1[0] === "SINGAPORE'S PERFORMANCE LUBRICANT SPECIALIST SINCE 1998." &&
     JSON.stringify(r.tileOrder) === JSON.stringify(want.tiles) && r.tileGrid &&

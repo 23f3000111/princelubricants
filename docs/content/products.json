@@ -10326,1501 +10326,9 @@
    ]
   },
   {
-   "id": "industrial",
-   "name": "Industrial",
-   "ranges": [
-    {
-     "id": "spindle-bearing-oils",
-     "title": "Spindle Bearing Oils",
-     "desc": "",
-     "products": [
-      {
-       "id": "spindle-milling-lv",
-       "name": "SPINDLE MILLING LV",
-       "source": "spindle-milling-lv.html",
-       "intro": [
-        "A high-speed spindle bearing oil that has been formulated with an oiliness and anti-wear additive package and fortified with anti-oxides and corrosion inhibitors to provide excellent lubricity and enhance wear, rust and corrosion protection in high-speed spindle bearings in machine tools."
-       ],
-       "grades": "Available in ISO Grade 6, 10 and 22.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Produced intended for use in high-speed CNC milling machines, precision grinders, and other machine tools. Applicable in horizontal, vertical, bed-type, turret-type and knee-type CNC milling machines."
-          },
-          {
-           "p": "Recommended also for use in variety of low-pressure hydraulic systems that require a low viscosity industrial oil."
-          },
-          {
-           "p": "Selection of the required viscosity grade should be based upon machine assembly’s recommendation."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Long service life and reduce maintenance cost"
-          },
-          {
-           "li": "Clear color for visibility"
-          },
-          {
-           "li": "Non-staining"
-          },
-          {
-           "li": "Excellent water separation behavior"
-          },
-          {
-           "li": "Excellent thermal stability"
-          },
-          {
-           "li": "Optimum oxidation stability"
-          },
-          {
-           "li": "Oiliness characteristics"
-          },
-          {
-           "li": "Protect against wear, rust and corrosion"
-          },
-          {
-           "li": "Quick foam release"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "spindle-spinning-plus",
-       "name": "SPINDLE SPINNING+",
-       "source": "spindle-spinning-plus.html",
-       "intro": [
-        "A specially formulated high-speed spindle bearing oil that has been formulated with an oiliness and anti-wear additive package and fortified with anti-oxides and corrosion inhibitors to provide excellent lubricity and enhance wear, rust and corrosion protection in high-speed spindle bearings in textile machinery."
-       ],
-       "grades": "Available in ISO Grade 15.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Produced particularly for lubrication of high-speed spindle and needle bearings in agricultural and textile machinery that including a spinning machine."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Long service life and reduce maintenance cost"
-          },
-          {
-           "li": "Clear color for visibility"
-          },
-          {
-           "li": "Non-staining"
-          },
-          {
-           "li": "Excellent water separation behavior"
-          },
-          {
-           "li": "Excellent thermal stability"
-          },
-          {
-           "li": "Optimum oxidation stability"
-          },
-          {
-           "li": "Oiliness characteristics"
-          },
-          {
-           "li": "Protect against wear, rust and corrosion"
-          },
-          {
-           "li": "Quick foam release"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "refrigeration-oil",
-     "title": "Refrigeration Oil",
-     "desc": "",
-     "products": [
-      {
-       "id": "refri-compressor-plus-nh3",
-       "name": "REFRI-COMPRESSOR +NH3",
-       "source": "ref-compressor-nh3.html",
-       "intro": [
-        "A high-performance fully synthetic refrigeration compressor oil formulated without anti-wear additive package, developed with alkyl benzenes that feature very good thermally and chemically stable characteristics."
-       ],
-       "grades": "Available in ISO Grade 32, 46 and 68.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Suitable for used in refrigeration systems using NH3, HCFC (e.g. R22), hydrocarbons refrigerants."
-          },
-          {
-           "p": "Suitable for applications with very low evaporation temperatures down to as low as -80 °C. Suitable also for used in extremely stressed refrigerant compressors with its optimum stability characteristic."
-          },
-          {
-           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Excellent lubricity and solvency"
-          },
-          {
-           "li": "Good aging stability"
-          },
-          {
-           "li": "Low carbon forming tendency"
-          },
-          {
-           "li": "Outstanding low temperature behaviour"
-          },
-          {
-           "li": "Very low pour point"
-          },
-          {
-           "li": "Minimize chemical degradation"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "refri-compressor-aw-plus",
-       "name": "REFRI-COMPRESSOR AW+",
-       "source": "ref-compressor-aw.html",
-       "intro": [
-        "A high-performance fully synthetic refrigeration compressor oil that has been developed with alkyl benzenes that feature very good thermally and chemically stable characteristics. Contains highly effective anti-wear additive package to protect against wear formation."
-       ],
-       "grades": "Available in ISO Grade 32, 46 and 100.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Particularly compatible and miscible with HCFC refrigerants such as R22. Highly recommended to use with drop-in refrigerants systems that include R401A/B."
-          },
-          {
-           "p": "Suitable for applications with very low evaporation temperatures down to as low as -80 °C. Suitable also for used in extremely stressed refrigerant compressors with its optimum stability characteristic."
-          },
-          {
-           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
-          },
-          {
-           "p": "Not recommended for NH3 applications with anti-wear additives included."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Excellent lubricity and solvency"
-          },
-          {
-           "li": "Good aging stability"
-          },
-          {
-           "li": "Unsurpassed wear protection"
-          },
-          {
-           "li": "Low carbon forming tendency"
-          },
-          {
-           "li": "Outstanding low temperature behaviour"
-          },
-          {
-           "li": "Very low pour point"
-          },
-          {
-           "li": "Minimize chemical degradation"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "refri-compressor-ammonia",
-       "name": "REFRI-COMPRESSOR AMMONIA",
-       "source": "ref-compressor-ammonia.html",
-       "intro": [
-        "A wax-free refrigeration compressor oil produced with highly refined naphthenic mineral oil developed for use in reciprocating and rotary screw compressors in variety of refrigeration systems."
-       ],
-       "grades": "Available in ISO Grade 32, 46 and 100.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Suitable for used in refrigeration systems using ammonia, HCFC (e.g. R22), hydrocarbons refrigerants. Not applicable in HFC refrigerants, such as the HFC R-134a."
-          },
-          {
-           "p": "Suitable for applications with high evaporation and condensation temperatures, such as air conditioning applications, heat pumps, turbo compressors."
-          },
-          {
-           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Excellent lubricity and solvency"
-          },
-          {
-           "li": "Good aging stability"
-          },
-          {
-           "li": "Low carbon forming tendency"
-          },
-          {
-           "li": "Outstanding low temperature behaviour"
-          },
-          {
-           "li": "Very low pour point"
-          },
-          {
-           "li": "Minimize chemical degradation"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "air-compressor-oil",
-     "title": "Air Compressor Oil",
-     "desc": "",
-     "products": [
-      {
-       "id": "air-compressor-non-detergent",
-       "name": "AIR-COMPRESSOR NON-DETERGENT",
-       "source": "air-comp-non-detergent.html",
-       "intro": [
-        "A high-quality, non-detergent circulating oil developed initially for application in older reciprocating air compressors. Formulated to deliver excellent oxidation resistance, foaming resistance, rust and corrosion protection."
-       ],
-       "grades": "Available in ISO Grade 100, 150.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Suitable for used in old reciprocating air compressors with low discharge temperatures. Recommended to use in vacuum pumps, well water pump gear drives and other industrial applications where the equipment manufacturers specified a non-detergent, ISO VG 100/ SAE 30 mineral base oil for industrial purpose."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Resist rust and corrosion formation"
-          },
-          {
-           "li": "Excellent oxidation stability"
-          },
-          {
-           "li": "Very good thermal stability"
-          },
-          {
-           "li": "Very good foaming resistance"
-          },
-          {
-           "li": "Good water separation properties"
-          },
-          {
-           "li": "Low carbon forming tendency"
-          },
-          {
-           "li": "Prevents varnish build-up"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "air-compressor-ashless",
-       "name": "AIR-COMPRESSOR ASHLESS",
-       "source": "air-comp-non-ashless.html",
-       "intro": [
-        "A highly-refined mineral oil base, ashless circulating oil developed primarily for many rotary and reciprocating compressors. Features additives that reduce carbonization that may occur at extreme pressure and temperature in the discharge system of air compressors. Meets the requirements of DIN 51506 VDL."
-       ],
-       "grades": "Available in ISO Grade 46, 68, 100, 150, 220.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Suitable for used as universal air compressor oil for internal and external lubrication of air compressors with end temperatures that up to 220 °C."
-          },
-          {
-           "p": "Recommended for used for either normal or extreme-load lubrication of reciprocating and rotary drip-feed air compressors, as defined by ISO 6743."
-          },
-          {
-           "p": "Designed for the lubrication of rotors, gears and bearings in rotary compressors, particularly oil flooded screw type with oil drain cycles of up to 2000 hours under normal operating conditions."
-          },
-          {
-           "li": "PRINCE® PI AIR-COM 51506 ISO VG 32 & 46 are recommended for use in oil flooded rotary compressors."
-          },
-          {
-           "li": "PRINCE® PI AIR-COM 51506 ISO VG 68 & 100 are recommended for lubricating the crankcase and cylinders of reciprocating compressors."
-          },
-          {
-           "li": "PRINCE® PI AIR-COM 51506 ISO VG 150 & 220 are recommended for sliding-vane compressors, as well as for lubricating reciprocating units at high ambient temperature."
-          },
-          {
-           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Resist rust and corrosion formation"
-          },
-          {
-           "li": "Excellent oxidation stability"
-          },
-          {
-           "li": "Very good thermal stability"
-          },
-          {
-           "li": "Very good foaming resistance"
-          },
-          {
-           "li": "Outstanding coalescing properties"
-          },
-          {
-           "li": "Good water separation properties"
-          },
-          {
-           "li": "Low carbon forming tendency"
-          },
-          {
-           "li": "Prevents varnish build-up"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "turbine-oil",
-     "title": "Turbine Oil",
-     "desc": "",
-     "products": [
-      {
-       "id": "turb-x-zinc-free",
-       "name": "TURB-X ZINC-FREE",
-       "source": "turb-x-zinc-free.html",
-       "intro": [
-        "A high performance turbine oil produced with highly refined mineral base stocks and fortified with anti-oxidations and zinc-free additive package to ensure longer oil drain interval and prevent rust and corrosion.",
-        "This range of product meets a wide range of steam and gas turbine specifications."
-       ],
-       "grades": "Available in ISO Grade 32, 46, 68. 100.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "Meets or even exceeds the requirements of: · ASTM D4304-06a, BS 489: 1999, DIN 51515-1 (L-TD), GEK 27070; 28143A; 32568F; 46506E, ISO 8068, MAN Turbo SPD 10000494596, Siemens TLV 9013 04",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Developed initially for the universal lubrication of industrial steam turbines with its excellent air release properties, demulsification behaviour and resistance to foaming. Suitable for application in steam turbines operate in high-speed and exposed to high-temperature operating environments."
-          },
-          {
-           "p": "Recommended to also use in light-loaded industrial gas turbines where anti-wear performance is not essential. Ideal for application in turbo machinery where hydrodynamic lubrication prevails."
-          },
-          {
-           "p": "Selection of the viscosity grade should be based upon the compressor manufacturers’ recommendation and prescription."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Ensure fault-free operation"
-          },
-          {
-           "li": "Optimum air release properties"
-          },
-          {
-           "li": "High thermal stability"
-          },
-          {
-           "li": "Low foaming tendency"
-          },
-          {
-           "li": "Protect against rust and corrosion"
-          },
-          {
-           "li": "Outstanding EP properties"
-          },
-          {
-           "li": "Good demulsifying behaviour"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "Meets or even exceeds the requirements of:"
-          },
-          {
-           "p": "ASTM D4304-06a, BS 489: 1999, DIN 51515-1 (L-TD), GEK 27070; 28143A; 32568F; 46506E, ISO 8068, MAN Turbo SPD 10000494596, Siemens TLV 9013 04"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "turb-x-zinc-ep",
-       "name": "TURB-X ZINC EP",
-       "source": "turb-x-zinc-ep.html",
-       "intro": [
-        "A very high performance turbine oil produced with severely hydro treated premium mineral base oils and fortified with advanced additive package to ensure unsurpassed wear protection and prevention, as well as optimum oxidation resistance."
-       ],
-       "grades": "Available in ISO Grade 32, 46, 68.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "Meets or even exceeds the requirements of: · ASTM D4304-06a, BS 489: 1999, DIN 51515 Part 1 (L-TD); Part 2 (L-TG), GEK 28143B; 32568K; 46506E; 101941A; 107395A, ITN 52220.03, Siemens TLV 9013 04; 9013 05, Siemens MAT812108; MAT812109, Solar ES9-224 AA Class 2",
-       "sections": [
-        {
-         "label": "Description",
-         "blocks": [
-          {
-           "p": "Possible to rationalise grades without risk of misapplication as this product has been engineered for broad application range."
-          },
-          {
-           "p": "This range of product meets or even exceeds a wide range of steam and gas turbine specifications."
-          }
-         ]
-        },
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Developed initially for the lubrication of high-loaded industrial gas turbines, aero derivative power turbines, driven machinery and turbo machinery where the lubricant is exposed to high temperature environment in the operation process and the heat soaking period during run down."
-          },
-          {
-           "p": "Suitable for applications of industrial steam turbines with its excellent air release properties, demulsification behaviour and resistance to foaming, compliant and highly suitable for steam and gas turbines in single train that shared a common oil reservoir."
-          },
-          {
-           "p": "Selection of the viscosity grade should be based upon the compressor manufacturers’ recommendation and prescription."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Ensure fault-free operation"
-          },
-          {
-           "li": "Optimum air release properties"
-          },
-          {
-           "li": "High thermal stability"
-          },
-          {
-           "li": "Low foaming tendency"
-          },
-          {
-           "li": "Compatible with many applications"
-          },
-          {
-           "li": "Protect against rust and corrosion"
-          },
-          {
-           "li": "Excellent anti-wear properties"
-          },
-          {
-           "li": "Outstanding EP properties"
-          },
-          {
-           "li": "Good demulsifying behaviour"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "Meets or even exceeds the requirements of:"
-          },
-          {
-           "p": "ASTM D4304-06a, BS 489: 1999, DIN 51515 Part 1 (L-TD); Part 2 (L-TG), GEK 28143B; 32568K; 46506E; 101941A; 107395A, ITN 52220.03, Siemens TLV 9013 04; 9013 05, Siemens MAT812108; MAT812109, Solar ES9-224 AA Class 2"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "heat-transfer-oil",
-     "title": "Heat Transfer Oil",
-     "desc": "",
-     "products": [
-      {
-       "id": "heat-trans-vi-plus",
-       "name": "HEAT-TRANS VI+",
-       "source": "heat-trans-vi.html",
-       "intro": [
-        "A highly effective heat transfer oil produced with very stable paraffinic base oils fortified with high temperature oxidation inhibitors that serve purposes of carry away heat from operating components."
-       ],
-       "grades": "Available in ISO Grade 32, 32/46, 46, 68.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Description",
-         "blocks": [
-          {
-           "p": "This product features high viscosity index (VI) helps to eliminate heat from overheated pump motors, and protects against high fluid temperature in the heat exchanger."
-          }
-         ]
-        },
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Ideal for application in closed, liquid-phase, forced circulation heat transfer system with operating temperatures that up to 315°C/ (600° F). Suitable for used in system equipped with pressure relief valves and expansion tanks. Not recommended for use in vapor-phase heat transfer systems."
-          },
-          {
-           "p": "Some other common applications of heat transfer oils are including direct-fired & indirect-fired hot oil heaters in asphalt plants, organic synthesis hot oil systems, process of dehydrating, molding and extrusion equipment, as well as hot gluing and corrugation."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Ideal for open and closed system"
-          },
-          {
-           "li": "High boiling point"
-          },
-          {
-           "li": "High viscosity index (VI)"
-          },
-          {
-           "li": "Low vapor pressure"
-          },
-          {
-           "li": "Low odor"
-          },
-          {
-           "li": "Prevent sludge formation"
-          },
-          {
-           "li": "Prevent thermal breakdown"
-          },
-          {
-           "li": "Prolong service life"
-          },
-          {
-           "li": "Non-corrosive"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "electrical-insulating-oil",
-     "title": "Electrical Insulating Oil",
-     "desc": "",
-     "products": [
-      {
-       "id": "transformaxx-tf-ii",
-       "name": "TRANSFORMAXX TF-II",
-       "source": "transformaxx-tf.html",
-       "intro": [
-        "A Type II electrical insulating oil (transformer oil) produced with premium quality naphthenic base oils and oxidation inhibitor, provide extended service life compared with non-inhibited Type I transformer oils, offers very good deposits and sludge control and prevention.",
-        "Features high dielectric strength and low power factor to deliver optimum insulating properties."
-       ],
-       "grades": "Available in ISO Grade 10.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "Meets the requirements of: · ANSI/ASTM D3487-09 Type II Inhibited Oil · BS 148 Class 1A",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Designed for use in oil-immersed transformers, capacitors, circuit breakers, switches and tap changers where the assembly specified a Type II inhibited oil that fulfils ANSI/ASTM D3487-09 performance requirements."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Optimum insulating properties"
-          },
-          {
-           "li": "Low power factor"
-          },
-          {
-           "li": "High dielectric strength"
-          },
-          {
-           "li": "Compatible with copper"
-          },
-          {
-           "li": "Compatible with any materials that made up transformers"
-          },
-          {
-           "li": "Excellent oxidation and aging stability"
-          },
-          {
-           "li": "Resist sludge and deposits"
-          },
-          {
-           "li": "Does not contain PCB"
-          },
-          {
-           "li": "Outstanding low-temperature performance"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "Meets the requirements of:"
-          },
-          {
-           "p": "ANSI/ASTM D3487-09 Type II Inhibited Oil"
-          },
-          {
-           "p": "BS 148 Class 1A"
-          },
-          {
-           "p": "IEC 60296"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "hydraulic-oil",
-     "title": "Hydraulic Oil",
-     "desc": "",
-     "products": [
-      {
-       "id": "hydraulic-hlp-aws-zinc-plus",
-       "name": "HYDRAULIC HLP AWS ZINC-PLUS",
-       "source": "hydraulic-hlp-aws.html",
-       "intro": [
-        "A highly refined mineral oil based hydraulic oil fortified with stabilised zinc and other additives to offer excellent anti-wear, thermal and oxidation stability, ensure a minimal tendency for deposits and sludge to build-up within a hydraulic system."
-       ],
-       "grades": "Available in ISO Grade 22, 32, 46, 68, 100, 150.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "DIN 51502 Class HLP · DIN 51524 Part 2 · ISO 6743, 6744 Type HM",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Developed for use in industrial hydraulic systems which require highly effective anti-wear protection such as lightly loaded gears, bearings and variable speed units. Compatible with the most commonly used nitrile, silicone and fluoropolymer seal materials."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Good thermal and oxidation stability"
-          },
-          {
-           "li": "Effective anti-wear performance"
-          },
-          {
-           "li": "Outstanding filterability characteristic"
-          },
-          {
-           "li": "Excellent water separation behaviour"
-          },
-          {
-           "li": "Compatible with most seal materials"
-          },
-          {
-           "li": "Protect against corrosion in ferrous metals"
-          },
-          {
-           "li": "Reduce downtime"
-          },
-          {
-           "li": "Reduce unnecessary repair cost"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "DIN 51502 Class HLP"
-          },
-          {
-           "p": "DIN 51524 Part 2"
-          },
-          {
-           "p": "ISO 6743, 6744 Type HM"
-          },
-          {
-           "p": "ISO 11158 HM"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "hydraulic-hlp-aw-zinc-free",
-       "name": "HYDRAULIC HLP AW ZINC-FREE",
-       "source": "hydraulic-hlp-aws-free.html",
-       "intro": [
-        "A highly refined mineral oil based hydraulic oil that designed without zinc additives that offer good anti-wear, optimum level of thermal and oxidation stability that meets the most exacting performance requirements and standards."
-       ],
-       "grades": "Available In ISO Grade 10, 22, 32, 46, 68, 100.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "DIN 51502 Class HLP · DIN 51524 Part 2 · ISO 6743, 6744 Type HM",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Developed for many hydraulic systems using vane and piston pumps where elevated operating temperatures are encountered. For used in extremely stressed systems in which a high level of wear resistance and fine filtration are required the most. Compatible with the most commonly used nitrile, silicone and fluoropolymer seal materials."
-          },
-          {
-           "p": "They have been proven to be resistant to the effects of ‘dieseling’ in highly stressed systems that include fatigue testing equipment and plastic injection moulding where the applications may lead to rapid breakdown of more conventional products."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "Good thermal and oxidation stability"
-          },
-          {
-           "li": "Effective anti-wear performance"
-          },
-          {
-           "li": "Outstanding filterability characteristic"
-          },
-          {
-           "li": "Excellent water separation behaviour"
-          },
-          {
-           "li": "Compatible with most seal materials"
-          },
-          {
-           "li": "Protect against corrosion in ferrous metals"
-          },
-          {
-           "li": "Reduce downtime"
-          },
-          {
-           "li": "Reduce unnecessary repair cost"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "DIN 51502 Class HLP"
-          },
-          {
-           "p": "DIN 51524 Part 2"
-          },
-          {
-           "p": "ISO 6743, 6744 Type HM"
-          },
-          {
-           "p": "ISO 11158 HM"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "hydraulic-hvlp-high-vi",
-       "name": "HYDRAULIC HVLP HIGH VI",
-       "source": "hydraulic-hvlp.html",
-       "intro": [
-        "A highly refined mineral oil based hydraulic oil with high viscosity index (VI) characteristic designed for many hydraulic systems that required minimal variations in viscosity under large bandwidth of operating temperatures."
-       ],
-       "grades": "Available in ISO Grade 32, 46, 68, 100.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "DIN 51502 Class HVLP · DIN 51524 Part 3 · ISO 6743, 6744 Type HV",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Developed for use in hydraulic systems that are sensitive to variations in the fluid viscosity due to fluctuations in operating temperatures. Common applications are including outdoor plant and machinery, numerically controlled machinery and tools, precision machine tools, copying machines and more."
-          },
-          {
-           "p": "Compatible with the most common seal materials such as nitrile, Viton, Buna-N, silicone rubbers. Compatible with all ferrous metals but excluding silver-plated parts found in a few hydraulic pumps."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "High viscosity index"
-          },
-          {
-           "li": "Optimum viscosity retention"
-          },
-          {
-           "li": "Effective anti-wear performance"
-          },
-          {
-           "li": "Outstanding filterability characteristic"
-          },
-          {
-           "li": "Anti-foaming behaviour"
-          },
-          {
-           "li": "Excellent oxidation stability"
-          },
-          {
-           "li": "Protect against corrosion in ferrous metals"
-          },
-          {
-           "li": "Reduce unnecessary repair cost"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "DIN 51502 Class HVLP"
-          },
-          {
-           "p": "DIN 51524 Part 3"
-          },
-          {
-           "p": "ISO 6743, 6744 Type HV"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    },
-    {
-     "id": "gear-oil",
-     "title": "Gear Oil",
-     "desc": "",
-     "products": [
-      {
-       "id": "canny-shift-ep-lead-free",
-       "name": "CANNY-SHIFT EP LEAD-FREE",
-       "source": "canny-shift-ep.html",
-       "intro": [
-        "A lead-free industrial gear oil with extreme pressure (EP) performance, developed using premium quality base oils with high viscosity index (VI) and low pour point characteristics. Features sulphur/phosphorus EP additive system for excellent load carrying properties and thermal stability. Contains corrosion and foaming inhibitors to allow reliable protection on the gear system."
-       ],
-       "grades": "Available in ISO Grade 100, 150, 220, 320, 460, 680 and 800.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "AGMA 9005-D94 · DIN 51517 Part 3 · DIN Class CLP",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Designed primarily for use in circulatory or oil bath enclosed industrial gearboxes working under extreme shock and heavily-loaded conditions that are up to temperatures of 125°C. Recommended also for lubrication of some lightly-loaded worm typed gears."
-          },
-          {
-           "p": "The viscosity selection must be followed assembly or manufacturer’s recommendations Selections are mainly based on the operating temperature, operating speed, load condition and pressure applied through the industrial gear system."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "EP additive for minimum wear"
-          },
-          {
-           "li": "Extend service life"
-          },
-          {
-           "li": "Prevent downtime"
-          },
-          {
-           "li": "Anti-foam and anti-corrosion"
-          },
-          {
-           "li": "Excellent oxidation stability"
-          },
-          {
-           "li": "Optimum load carrying ability"
-          },
-          {
-           "li": "Outstanding water separation behaviour"
-          },
-          {
-           "li": "Prevent rust formation"
-          },
-          {
-           "li": "Wide range of ISO Grade selection"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "AGMA 9005-D94"
-          },
-          {
-           "p": "DIN 51517 Part 3"
-          },
-          {
-           "p": "DIN Class CLP"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "canny-shift-ep-pao",
-       "name": "CANNY-SHIFT EP PAO",
-       "source": "canny-shift-ep-pao.html",
-       "intro": [
-        "An outstanding industrial gear oil engineered with using high-performance poly-alpha-olefin (PAO) synthetic base oils with an inherently high viscosity index (VI) and very low pour point characteristics. Features sulphur/phosphorus EP additive system for excellent load carrying properties and high thermal stability. Contains corrosion and foaming inhibitors to allow maximum protection on the gear system."
-       ],
-       "grades": "Available in ISO Grade 150, 220, 320, 460 and 680.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "AGMA 9005-F16 · DIN 51517 Part 3 · DIN Class CLP-HC",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Designed for use in all types of enclosed gears that include heavy and shock-loaded gears and bearings, as well as operations under severe environments such as marine, mining, quarrying, where extreme pressure (EP) properties are required."
-          },
-          {
-           "p": "Well-suited for application in gear boxes where micro-pitting resistance is essential."
-          },
-          {
-           "p": "Compatible with the most commonly used nitrile, silicone and fluoropolymer seal materials."
-          },
-          {
-           "p": "The viscosity selection must be followed assembly or manufacturer’s recommendations Selections are mainly based on the operating temperature, operating speed, load condition and pressure applied through the industrial gear system."
-          },
-          {
-           "p": "Not miscible with mineral oils."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "PAO base oils for wide temperature applications"
-          },
-          {
-           "li": "EP additive for minimum wear"
-          },
-          {
-           "li": "Extend service life"
-          },
-          {
-           "li": "Prevent downtime"
-          },
-          {
-           "li": "Very good air release properties"
-          },
-          {
-           "li": "Anti-rust and anti-corrosion"
-          },
-          {
-           "li": "Excellent thermal stability"
-          },
-          {
-           "li": "Optimum load carrying ability"
-          },
-          {
-           "li": "Outstanding water separation behaviour"
-          },
-          {
-           "li": "Compatible with most seal materials"
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "AGMA 9005-F16"
-          },
-          {
-           "p": "DIN 51517 Part 3"
-          },
-          {
-           "p": "DIN Class CLP-HC"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      },
-      {
-       "id": "canny-shift-pag",
-       "name": "CANNY-SHIFT PAG",
-       "source": "canny-shift-pag.html",
-       "intro": [
-        "A specially developed poly-alkylene-glycol (PAG) based industrial gear oil with high viscosity index (VI) and very low pour point characteristics for gear applications that required low coefficient of friction. Features elevated anti-oxidant properties, contains extreme pressure (EP) additive package to ensure high thermal stability and excellent load carrying performance."
-       ],
-       "grades": "Available in ISO Grade 150, 220, 320, and 460.",
-       "sizes": [
-        "20 Liter",
-        "200 Liter"
-       ],
-       "spec": "",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Designed especially for applications in worm reduction gear boxes, where the low coefficient of friction of the PAG base oil improves efficiency and consequently reduces power consumption and lower operating temperatures, which are particularly important in applications where sliding contact is very high."
-          },
-          {
-           "p": "Application of this range of product when the manufacturer prescribed/ allowed a PAG based fluid."
-          },
-          {
-           "p": "The viscosity selection must be followed assembly or manufacturer’s recommendations Selections are mainly based on the operating temperature, operating speed, load condition and pressure applied through the industrial gear system."
-          },
-          {
-           "p": "Not miscible with mineral oils."
-          }
-         ]
-        },
-        {
-         "label": "Benefits",
-         "blocks": [
-          {
-           "li": "PAG base oils for wide temperature applications"
-          },
-          {
-           "li": "EP additive for minimum wear"
-          },
-          {
-           "li": "Extend service life"
-          },
-          {
-           "li": "Reduce overall energy consumption"
-          },
-          {
-           "li": "Low coefficient of friction"
-          },
-          {
-           "li": "Anti-rust and anti-corrosion"
-          },
-          {
-           "li": "Excellent thermal stability"
-          },
-          {
-           "li": "High load carrying ability"
-          },
-          {
-           "li": "Outstanding water separation behaviour"
-          },
-          {
-           "li": "Compatible with most seal materials"
-          }
-         ]
-        },
-        {
-         "label": "Product Technical Data",
-         "blocks": [
-          {
-           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
-          }
-         ]
-        }
-       ],
-       "images": [
-        "18l-drum",
-        "200l-drum"
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "marine",
    "name": "Marine",
    "ranges": [
-    {
-     "id": "marino-racing-4t",
-     "title": "MARINO RACING 4T",
-     "desc": "The finest boat sporting formulation.",
-     "products": [
-      {
-       "id": "marino-racing-4t-25w-50",
-       "name": "MARINO RACING 4T 25W-50",
-       "source": "marino-racing-4t-25w-50.html",
-       "intro": [
-        "Designed especially for sporting applications. Contains comprehensive marine additive package that include our unique ‘race-ready’ additives to deliver unsurpassed protection and maximum performance for heavily-loaded marine engines. Tested on oil performance in large V12 and V10 Mercury VERADO engines and Mercury Racing engines."
-       ],
-       "grades": "",
-       "sizes": [
-        "1 Liter"
-       ],
-       "spec": "This motor oil meets the performance standards of following specifications: · API SM, NMMA FC-W Catalyst Compatible",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Designed especially for sporting applications that including tow-sports and racing. Suitable for new and older powerful heavy-duty gasoline four-stroke engines equipped with and without catalytic converter."
-          },
-          {
-           "p": "Contains comprehensive marine additive package that include our unique ‘race-ready’ additives to deliver unsurpassed protection and maximum performance for heavily-loaded marine engines. Tested on oil performance in large V12 and V10 Mercury Verado outboard engines."
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "This motor oil meets the performance standards of following specifications:"
-          },
-          {
-           "p": "API SM, NMMA FC-W Catalyst Compatible"
-          }
-         ]
-        }
-       ],
-       "images": [
-        "marino-racing-4t-25w-50"
-       ]
-      },
-      {
-       "id": "marino-ultra-performance-80w-90",
-       "name": "MARINO ULTRA-PERFORMANCE 80W-90",
-       "source": "marino-ultraperformance-80w-90.html",
-       "intro": [
-        "Ideally suited for both powerful racing boat and regular boat transmissions. Can be use whenever the boat assemblies called for using a SAE 75W-90 gear oil. Contains anti-foam, corrosion inhibitor and seal conditioner additive package for comprehensive heavy-duty and wet environment protection with excellent long-lasting effect. Designed for lower unit gearbox systems in outboard and sterndrive engines. Ideal for application in V-drive system. Suitable also for use in bearings."
-       ],
-       "grades": "",
-       "sizes": [
-        "1 Liter"
-       ],
-       "spec": "This product fulfils the specification: · API GL-5",
-       "sections": [
-        {
-         "label": "Application",
-         "blocks": [
-          {
-           "p": "Designed for marine applications require a API GL-5 gear oil with SAE 80W-90 or 75W-90 viscosity. Lubricates and protects lower unit gearbox systems in outboard and sterndrive engines subject to normal to very high load."
-          },
-          {
-           "p": "Due to its measure-to-made high viscosity index (VI) and outstanding extreme-pressure absorption capacity, hence it is highly recommended for marine racing applications that require the viscosity grade of this gear oil."
-          },
-          {
-           "p": "Ideal for application in V-drive system. Suitable for use in bearings."
-          }
-         ]
-        },
-        {
-         "label": "Specification",
-         "blocks": [
-          {
-           "p": "This product fulfils the specification:"
-          },
-          {
-           "p": "API GL-5"
-          }
-         ]
-        }
-       ],
-       "images": [
-        "marino-gearoil-80w-90-1l"
-       ]
-      }
-     ]
-    },
     {
      "id": "marino-gold-4t",
      "title": "MARINO GOLD 4T",
@@ -12019,6 +10527,53 @@
        ],
        "images": [
         "marino-silver-4t-1l-25w-40"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "marino-racing-4t",
+     "title": "MARINO RACING 4T",
+     "desc": "The finest boat sporting formulation.",
+     "products": [
+      {
+       "id": "marino-racing-4t-25w-50",
+       "name": "MARINO RACING 4T 25W-50",
+       "source": "marino-racing-4t-25w-50.html",
+       "intro": [
+        "Designed especially for sporting applications. Contains comprehensive marine additive package that include our unique ‘race-ready’ additives to deliver unsurpassed protection and maximum performance for heavily-loaded marine engines. Tested on oil performance in large V12 and V10 Mercury VERADO engines and Mercury Racing engines."
+       ],
+       "grades": "",
+       "sizes": [
+        "1 Liter"
+       ],
+       "spec": "This motor oil meets the performance standards of following specifications: · API SM, NMMA FC-W Catalyst Compatible",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Designed especially for sporting applications that including tow-sports and racing. Suitable for new and older powerful heavy-duty gasoline four-stroke engines equipped with and without catalytic converter."
+          },
+          {
+           "p": "Contains comprehensive marine additive package that include our unique ‘race-ready’ additives to deliver unsurpassed protection and maximum performance for heavily-loaded marine engines. Tested on oil performance in large V12 and V10 Mercury Verado outboard engines."
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "This motor oil meets the performance standards of following specifications:"
+          },
+          {
+           "p": "API SM, NMMA FC-W Catalyst Compatible"
+          }
+         ]
+        }
+       ],
+       "images": [
+        "marino-racing-4t-25w-50"
        ]
       }
      ]
@@ -14816,6 +13371,1408 @@
         }
        ],
        "images": [
+        "200l-drum"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "industrial",
+   "name": "Industrial",
+   "ranges": [
+    {
+     "id": "spindle-bearing-oils",
+     "title": "Spindle Bearing Oils",
+     "desc": "",
+     "products": [
+      {
+       "id": "spindle-milling-lv",
+       "name": "SPINDLE MILLING LV",
+       "source": "spindle-milling-lv.html",
+       "intro": [
+        "A high-speed spindle bearing oil that has been formulated with an oiliness and anti-wear additive package and fortified with anti-oxides and corrosion inhibitors to provide excellent lubricity and enhance wear, rust and corrosion protection in high-speed spindle bearings in machine tools."
+       ],
+       "grades": "Available in ISO Grade 6, 10 and 22.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Produced intended for use in high-speed CNC milling machines, precision grinders, and other machine tools. Applicable in horizontal, vertical, bed-type, turret-type and knee-type CNC milling machines."
+          },
+          {
+           "p": "Recommended also for use in variety of low-pressure hydraulic systems that require a low viscosity industrial oil."
+          },
+          {
+           "p": "Selection of the required viscosity grade should be based upon machine assembly’s recommendation."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Long service life and reduce maintenance cost"
+          },
+          {
+           "li": "Clear color for visibility"
+          },
+          {
+           "li": "Non-staining"
+          },
+          {
+           "li": "Excellent water separation behavior"
+          },
+          {
+           "li": "Excellent thermal stability"
+          },
+          {
+           "li": "Optimum oxidation stability"
+          },
+          {
+           "li": "Oiliness characteristics"
+          },
+          {
+           "li": "Protect against wear, rust and corrosion"
+          },
+          {
+           "li": "Quick foam release"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "spindle-spinning-plus",
+       "name": "SPINDLE SPINNING+",
+       "source": "spindle-spinning-plus.html",
+       "intro": [
+        "A specially formulated high-speed spindle bearing oil that has been formulated with an oiliness and anti-wear additive package and fortified with anti-oxides and corrosion inhibitors to provide excellent lubricity and enhance wear, rust and corrosion protection in high-speed spindle bearings in textile machinery."
+       ],
+       "grades": "Available in ISO Grade 15.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Produced particularly for lubrication of high-speed spindle and needle bearings in agricultural and textile machinery that including a spinning machine."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Long service life and reduce maintenance cost"
+          },
+          {
+           "li": "Clear color for visibility"
+          },
+          {
+           "li": "Non-staining"
+          },
+          {
+           "li": "Excellent water separation behavior"
+          },
+          {
+           "li": "Excellent thermal stability"
+          },
+          {
+           "li": "Optimum oxidation stability"
+          },
+          {
+           "li": "Oiliness characteristics"
+          },
+          {
+           "li": "Protect against wear, rust and corrosion"
+          },
+          {
+           "li": "Quick foam release"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "refrigeration-oil",
+     "title": "Refrigeration Oil",
+     "desc": "",
+     "products": [
+      {
+       "id": "refri-compressor-plus-nh3",
+       "name": "REFRI-COMPRESSOR +NH3",
+       "source": "ref-compressor-nh3.html",
+       "intro": [
+        "A high-performance fully synthetic refrigeration compressor oil formulated without anti-wear additive package, developed with alkyl benzenes that feature very good thermally and chemically stable characteristics."
+       ],
+       "grades": "Available in ISO Grade 32, 46 and 68.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Suitable for used in refrigeration systems using NH3, HCFC (e.g. R22), hydrocarbons refrigerants."
+          },
+          {
+           "p": "Suitable for applications with very low evaporation temperatures down to as low as -80 °C. Suitable also for used in extremely stressed refrigerant compressors with its optimum stability characteristic."
+          },
+          {
+           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Excellent lubricity and solvency"
+          },
+          {
+           "li": "Good aging stability"
+          },
+          {
+           "li": "Low carbon forming tendency"
+          },
+          {
+           "li": "Outstanding low temperature behaviour"
+          },
+          {
+           "li": "Very low pour point"
+          },
+          {
+           "li": "Minimize chemical degradation"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "refri-compressor-aw-plus",
+       "name": "REFRI-COMPRESSOR AW+",
+       "source": "ref-compressor-aw.html",
+       "intro": [
+        "A high-performance fully synthetic refrigeration compressor oil that has been developed with alkyl benzenes that feature very good thermally and chemically stable characteristics. Contains highly effective anti-wear additive package to protect against wear formation."
+       ],
+       "grades": "Available in ISO Grade 32, 46 and 100.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Particularly compatible and miscible with HCFC refrigerants such as R22. Highly recommended to use with drop-in refrigerants systems that include R401A/B."
+          },
+          {
+           "p": "Suitable for applications with very low evaporation temperatures down to as low as -80 °C. Suitable also for used in extremely stressed refrigerant compressors with its optimum stability characteristic."
+          },
+          {
+           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
+          },
+          {
+           "p": "Not recommended for NH3 applications with anti-wear additives included."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Excellent lubricity and solvency"
+          },
+          {
+           "li": "Good aging stability"
+          },
+          {
+           "li": "Unsurpassed wear protection"
+          },
+          {
+           "li": "Low carbon forming tendency"
+          },
+          {
+           "li": "Outstanding low temperature behaviour"
+          },
+          {
+           "li": "Very low pour point"
+          },
+          {
+           "li": "Minimize chemical degradation"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "refri-compressor-ammonia",
+       "name": "REFRI-COMPRESSOR AMMONIA",
+       "source": "ref-compressor-ammonia.html",
+       "intro": [
+        "A wax-free refrigeration compressor oil produced with highly refined naphthenic mineral oil developed for use in reciprocating and rotary screw compressors in variety of refrigeration systems."
+       ],
+       "grades": "Available in ISO Grade 32, 46 and 100.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Suitable for used in refrigeration systems using ammonia, HCFC (e.g. R22), hydrocarbons refrigerants. Not applicable in HFC refrigerants, such as the HFC R-134a."
+          },
+          {
+           "p": "Suitable for applications with high evaporation and condensation temperatures, such as air conditioning applications, heat pumps, turbo compressors."
+          },
+          {
+           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Excellent lubricity and solvency"
+          },
+          {
+           "li": "Good aging stability"
+          },
+          {
+           "li": "Low carbon forming tendency"
+          },
+          {
+           "li": "Outstanding low temperature behaviour"
+          },
+          {
+           "li": "Very low pour point"
+          },
+          {
+           "li": "Minimize chemical degradation"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "air-compressor-oil",
+     "title": "Air Compressor Oil",
+     "desc": "",
+     "products": [
+      {
+       "id": "air-compressor-non-detergent",
+       "name": "AIR-COMPRESSOR NON-DETERGENT",
+       "source": "air-comp-non-detergent.html",
+       "intro": [
+        "A high-quality, non-detergent circulating oil developed initially for application in older reciprocating air compressors. Formulated to deliver excellent oxidation resistance, foaming resistance, rust and corrosion protection."
+       ],
+       "grades": "Available in ISO Grade 100, 150.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Suitable for used in old reciprocating air compressors with low discharge temperatures. Recommended to use in vacuum pumps, well water pump gear drives and other industrial applications where the equipment manufacturers specified a non-detergent, ISO VG 100/ SAE 30 mineral base oil for industrial purpose."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Resist rust and corrosion formation"
+          },
+          {
+           "li": "Excellent oxidation stability"
+          },
+          {
+           "li": "Very good thermal stability"
+          },
+          {
+           "li": "Very good foaming resistance"
+          },
+          {
+           "li": "Good water separation properties"
+          },
+          {
+           "li": "Low carbon forming tendency"
+          },
+          {
+           "li": "Prevents varnish build-up"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "air-compressor-ashless",
+       "name": "AIR-COMPRESSOR ASHLESS",
+       "source": "air-comp-non-ashless.html",
+       "intro": [
+        "A highly-refined mineral oil base, ashless circulating oil developed primarily for many rotary and reciprocating compressors. Features additives that reduce carbonization that may occur at extreme pressure and temperature in the discharge system of air compressors. Meets the requirements of DIN 51506 VDL."
+       ],
+       "grades": "Available in ISO Grade 46, 68, 100, 150, 220.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Suitable for used as universal air compressor oil for internal and external lubrication of air compressors with end temperatures that up to 220 °C."
+          },
+          {
+           "p": "Recommended for used for either normal or extreme-load lubrication of reciprocating and rotary drip-feed air compressors, as defined by ISO 6743."
+          },
+          {
+           "p": "Designed for the lubrication of rotors, gears and bearings in rotary compressors, particularly oil flooded screw type with oil drain cycles of up to 2000 hours under normal operating conditions."
+          },
+          {
+           "li": "PRINCE® PI AIR-COM 51506 ISO VG 32 & 46 are recommended for use in oil flooded rotary compressors."
+          },
+          {
+           "li": "PRINCE® PI AIR-COM 51506 ISO VG 68 & 100 are recommended for lubricating the crankcase and cylinders of reciprocating compressors."
+          },
+          {
+           "li": "PRINCE® PI AIR-COM 51506 ISO VG 150 & 220 are recommended for sliding-vane compressors, as well as for lubricating reciprocating units at high ambient temperature."
+          },
+          {
+           "p": "Selection of the required viscosity grade should be based upon the compressor manufacturers’ recommendation."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Resist rust and corrosion formation"
+          },
+          {
+           "li": "Excellent oxidation stability"
+          },
+          {
+           "li": "Very good thermal stability"
+          },
+          {
+           "li": "Very good foaming resistance"
+          },
+          {
+           "li": "Outstanding coalescing properties"
+          },
+          {
+           "li": "Good water separation properties"
+          },
+          {
+           "li": "Low carbon forming tendency"
+          },
+          {
+           "li": "Prevents varnish build-up"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "turbine-oil",
+     "title": "Turbine Oil",
+     "desc": "",
+     "products": [
+      {
+       "id": "turb-x-zinc-free",
+       "name": "TURB-X ZINC-FREE",
+       "source": "turb-x-zinc-free.html",
+       "intro": [
+        "A high performance turbine oil produced with highly refined mineral base stocks and fortified with anti-oxidations and zinc-free additive package to ensure longer oil drain interval and prevent rust and corrosion.",
+        "This range of product meets a wide range of steam and gas turbine specifications."
+       ],
+       "grades": "Available in ISO Grade 32, 46, 68. 100.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "Meets or even exceeds the requirements of: · ASTM D4304-06a, BS 489: 1999, DIN 51515-1 (L-TD), GEK 27070; 28143A; 32568F; 46506E, ISO 8068, MAN Turbo SPD 10000494596, Siemens TLV 9013 04",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Developed initially for the universal lubrication of industrial steam turbines with its excellent air release properties, demulsification behaviour and resistance to foaming. Suitable for application in steam turbines operate in high-speed and exposed to high-temperature operating environments."
+          },
+          {
+           "p": "Recommended to also use in light-loaded industrial gas turbines where anti-wear performance is not essential. Ideal for application in turbo machinery where hydrodynamic lubrication prevails."
+          },
+          {
+           "p": "Selection of the viscosity grade should be based upon the compressor manufacturers’ recommendation and prescription."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Ensure fault-free operation"
+          },
+          {
+           "li": "Optimum air release properties"
+          },
+          {
+           "li": "High thermal stability"
+          },
+          {
+           "li": "Low foaming tendency"
+          },
+          {
+           "li": "Protect against rust and corrosion"
+          },
+          {
+           "li": "Outstanding EP properties"
+          },
+          {
+           "li": "Good demulsifying behaviour"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "Meets or even exceeds the requirements of:"
+          },
+          {
+           "p": "ASTM D4304-06a, BS 489: 1999, DIN 51515-1 (L-TD), GEK 27070; 28143A; 32568F; 46506E, ISO 8068, MAN Turbo SPD 10000494596, Siemens TLV 9013 04"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "turb-x-zinc-ep",
+       "name": "TURB-X ZINC EP",
+       "source": "turb-x-zinc-ep.html",
+       "intro": [
+        "A very high performance turbine oil produced with severely hydro treated premium mineral base oils and fortified with advanced additive package to ensure unsurpassed wear protection and prevention, as well as optimum oxidation resistance."
+       ],
+       "grades": "Available in ISO Grade 32, 46, 68.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "Meets or even exceeds the requirements of: · ASTM D4304-06a, BS 489: 1999, DIN 51515 Part 1 (L-TD); Part 2 (L-TG), GEK 28143B; 32568K; 46506E; 101941A; 107395A, ITN 52220.03, Siemens TLV 9013 04; 9013 05, Siemens MAT812108; MAT812109, Solar ES9-224 AA Class 2",
+       "sections": [
+        {
+         "label": "Description",
+         "blocks": [
+          {
+           "p": "Possible to rationalise grades without risk of misapplication as this product has been engineered for broad application range."
+          },
+          {
+           "p": "This range of product meets or even exceeds a wide range of steam and gas turbine specifications."
+          }
+         ]
+        },
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Developed initially for the lubrication of high-loaded industrial gas turbines, aero derivative power turbines, driven machinery and turbo machinery where the lubricant is exposed to high temperature environment in the operation process and the heat soaking period during run down."
+          },
+          {
+           "p": "Suitable for applications of industrial steam turbines with its excellent air release properties, demulsification behaviour and resistance to foaming, compliant and highly suitable for steam and gas turbines in single train that shared a common oil reservoir."
+          },
+          {
+           "p": "Selection of the viscosity grade should be based upon the compressor manufacturers’ recommendation and prescription."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Ensure fault-free operation"
+          },
+          {
+           "li": "Optimum air release properties"
+          },
+          {
+           "li": "High thermal stability"
+          },
+          {
+           "li": "Low foaming tendency"
+          },
+          {
+           "li": "Compatible with many applications"
+          },
+          {
+           "li": "Protect against rust and corrosion"
+          },
+          {
+           "li": "Excellent anti-wear properties"
+          },
+          {
+           "li": "Outstanding EP properties"
+          },
+          {
+           "li": "Good demulsifying behaviour"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "Meets or even exceeds the requirements of:"
+          },
+          {
+           "p": "ASTM D4304-06a, BS 489: 1999, DIN 51515 Part 1 (L-TD); Part 2 (L-TG), GEK 28143B; 32568K; 46506E; 101941A; 107395A, ITN 52220.03, Siemens TLV 9013 04; 9013 05, Siemens MAT812108; MAT812109, Solar ES9-224 AA Class 2"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "heat-transfer-oil",
+     "title": "Heat Transfer Oil",
+     "desc": "",
+     "products": [
+      {
+       "id": "heat-trans-vi-plus",
+       "name": "HEAT-TRANS VI+",
+       "source": "heat-trans-vi.html",
+       "intro": [
+        "A highly effective heat transfer oil produced with very stable paraffinic base oils fortified with high temperature oxidation inhibitors that serve purposes of carry away heat from operating components."
+       ],
+       "grades": "Available in ISO Grade 32, 32/46, 46, 68.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Description",
+         "blocks": [
+          {
+           "p": "This product features high viscosity index (VI) helps to eliminate heat from overheated pump motors, and protects against high fluid temperature in the heat exchanger."
+          }
+         ]
+        },
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Ideal for application in closed, liquid-phase, forced circulation heat transfer system with operating temperatures that up to 315°C/ (600° F). Suitable for used in system equipped with pressure relief valves and expansion tanks. Not recommended for use in vapor-phase heat transfer systems."
+          },
+          {
+           "p": "Some other common applications of heat transfer oils are including direct-fired & indirect-fired hot oil heaters in asphalt plants, organic synthesis hot oil systems, process of dehydrating, molding and extrusion equipment, as well as hot gluing and corrugation."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Ideal for open and closed system"
+          },
+          {
+           "li": "High boiling point"
+          },
+          {
+           "li": "High viscosity index (VI)"
+          },
+          {
+           "li": "Low vapor pressure"
+          },
+          {
+           "li": "Low odor"
+          },
+          {
+           "li": "Prevent sludge formation"
+          },
+          {
+           "li": "Prevent thermal breakdown"
+          },
+          {
+           "li": "Prolong service life"
+          },
+          {
+           "li": "Non-corrosive"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "electrical-insulating-oil",
+     "title": "Electrical Insulating Oil",
+     "desc": "",
+     "products": [
+      {
+       "id": "transformaxx-tf-ii",
+       "name": "TRANSFORMAXX TF-II",
+       "source": "transformaxx-tf.html",
+       "intro": [
+        "A Type II electrical insulating oil (transformer oil) produced with premium quality naphthenic base oils and oxidation inhibitor, provide extended service life compared with non-inhibited Type I transformer oils, offers very good deposits and sludge control and prevention.",
+        "Features high dielectric strength and low power factor to deliver optimum insulating properties."
+       ],
+       "grades": "Available in ISO Grade 10.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "Meets the requirements of: · ANSI/ASTM D3487-09 Type II Inhibited Oil · BS 148 Class 1A",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Designed for use in oil-immersed transformers, capacitors, circuit breakers, switches and tap changers where the assembly specified a Type II inhibited oil that fulfils ANSI/ASTM D3487-09 performance requirements."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Optimum insulating properties"
+          },
+          {
+           "li": "Low power factor"
+          },
+          {
+           "li": "High dielectric strength"
+          },
+          {
+           "li": "Compatible with copper"
+          },
+          {
+           "li": "Compatible with any materials that made up transformers"
+          },
+          {
+           "li": "Excellent oxidation and aging stability"
+          },
+          {
+           "li": "Resist sludge and deposits"
+          },
+          {
+           "li": "Does not contain PCB"
+          },
+          {
+           "li": "Outstanding low-temperature performance"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "Meets the requirements of:"
+          },
+          {
+           "p": "ANSI/ASTM D3487-09 Type II Inhibited Oil"
+          },
+          {
+           "p": "BS 148 Class 1A"
+          },
+          {
+           "p": "IEC 60296"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "hydraulic-oil",
+     "title": "Hydraulic Oil",
+     "desc": "",
+     "products": [
+      {
+       "id": "hydraulic-hlp-aws-zinc-plus",
+       "name": "HYDRAULIC HLP AWS ZINC-PLUS",
+       "source": "hydraulic-hlp-aws.html",
+       "intro": [
+        "A highly refined mineral oil based hydraulic oil fortified with stabilised zinc and other additives to offer excellent anti-wear, thermal and oxidation stability, ensure a minimal tendency for deposits and sludge to build-up within a hydraulic system."
+       ],
+       "grades": "Available in ISO Grade 22, 32, 46, 68, 100, 150.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "DIN 51502 Class HLP · DIN 51524 Part 2 · ISO 6743, 6744 Type HM",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Developed for use in industrial hydraulic systems which require highly effective anti-wear protection such as lightly loaded gears, bearings and variable speed units. Compatible with the most commonly used nitrile, silicone and fluoropolymer seal materials."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Good thermal and oxidation stability"
+          },
+          {
+           "li": "Effective anti-wear performance"
+          },
+          {
+           "li": "Outstanding filterability characteristic"
+          },
+          {
+           "li": "Excellent water separation behaviour"
+          },
+          {
+           "li": "Compatible with most seal materials"
+          },
+          {
+           "li": "Protect against corrosion in ferrous metals"
+          },
+          {
+           "li": "Reduce downtime"
+          },
+          {
+           "li": "Reduce unnecessary repair cost"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "DIN 51502 Class HLP"
+          },
+          {
+           "p": "DIN 51524 Part 2"
+          },
+          {
+           "p": "ISO 6743, 6744 Type HM"
+          },
+          {
+           "p": "ISO 11158 HM"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "hydraulic-hlp-aw-zinc-free",
+       "name": "HYDRAULIC HLP AW ZINC-FREE",
+       "source": "hydraulic-hlp-aws-free.html",
+       "intro": [
+        "A highly refined mineral oil based hydraulic oil that designed without zinc additives that offer good anti-wear, optimum level of thermal and oxidation stability that meets the most exacting performance requirements and standards."
+       ],
+       "grades": "Available In ISO Grade 10, 22, 32, 46, 68, 100.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "DIN 51502 Class HLP · DIN 51524 Part 2 · ISO 6743, 6744 Type HM",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Developed for many hydraulic systems using vane and piston pumps where elevated operating temperatures are encountered. For used in extremely stressed systems in which a high level of wear resistance and fine filtration are required the most. Compatible with the most commonly used nitrile, silicone and fluoropolymer seal materials."
+          },
+          {
+           "p": "They have been proven to be resistant to the effects of ‘dieseling’ in highly stressed systems that include fatigue testing equipment and plastic injection moulding where the applications may lead to rapid breakdown of more conventional products."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "Good thermal and oxidation stability"
+          },
+          {
+           "li": "Effective anti-wear performance"
+          },
+          {
+           "li": "Outstanding filterability characteristic"
+          },
+          {
+           "li": "Excellent water separation behaviour"
+          },
+          {
+           "li": "Compatible with most seal materials"
+          },
+          {
+           "li": "Protect against corrosion in ferrous metals"
+          },
+          {
+           "li": "Reduce downtime"
+          },
+          {
+           "li": "Reduce unnecessary repair cost"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "DIN 51502 Class HLP"
+          },
+          {
+           "p": "DIN 51524 Part 2"
+          },
+          {
+           "p": "ISO 6743, 6744 Type HM"
+          },
+          {
+           "p": "ISO 11158 HM"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "hydraulic-hvlp-high-vi",
+       "name": "HYDRAULIC HVLP HIGH VI",
+       "source": "hydraulic-hvlp.html",
+       "intro": [
+        "A highly refined mineral oil based hydraulic oil with high viscosity index (VI) characteristic designed for many hydraulic systems that required minimal variations in viscosity under large bandwidth of operating temperatures."
+       ],
+       "grades": "Available in ISO Grade 32, 46, 68, 100.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "DIN 51502 Class HVLP · DIN 51524 Part 3 · ISO 6743, 6744 Type HV",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Developed for use in hydraulic systems that are sensitive to variations in the fluid viscosity due to fluctuations in operating temperatures. Common applications are including outdoor plant and machinery, numerically controlled machinery and tools, precision machine tools, copying machines and more."
+          },
+          {
+           "p": "Compatible with the most common seal materials such as nitrile, Viton, Buna-N, silicone rubbers. Compatible with all ferrous metals but excluding silver-plated parts found in a few hydraulic pumps."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "High viscosity index"
+          },
+          {
+           "li": "Optimum viscosity retention"
+          },
+          {
+           "li": "Effective anti-wear performance"
+          },
+          {
+           "li": "Outstanding filterability characteristic"
+          },
+          {
+           "li": "Anti-foaming behaviour"
+          },
+          {
+           "li": "Excellent oxidation stability"
+          },
+          {
+           "li": "Protect against corrosion in ferrous metals"
+          },
+          {
+           "li": "Reduce unnecessary repair cost"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "DIN 51502 Class HVLP"
+          },
+          {
+           "p": "DIN 51524 Part 3"
+          },
+          {
+           "p": "ISO 6743, 6744 Type HV"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gear-oil",
+     "title": "Gear Oil",
+     "desc": "",
+     "products": [
+      {
+       "id": "canny-shift-ep-lead-free",
+       "name": "CANNY-SHIFT EP LEAD-FREE",
+       "source": "canny-shift-ep.html",
+       "intro": [
+        "A lead-free industrial gear oil with extreme pressure (EP) performance, developed using premium quality base oils with high viscosity index (VI) and low pour point characteristics. Features sulphur/phosphorus EP additive system for excellent load carrying properties and thermal stability. Contains corrosion and foaming inhibitors to allow reliable protection on the gear system."
+       ],
+       "grades": "Available in ISO Grade 100, 150, 220, 320, 460, 680 and 800.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "AGMA 9005-D94 · DIN 51517 Part 3 · DIN Class CLP",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Designed primarily for use in circulatory or oil bath enclosed industrial gearboxes working under extreme shock and heavily-loaded conditions that are up to temperatures of 125°C. Recommended also for lubrication of some lightly-loaded worm typed gears."
+          },
+          {
+           "p": "The viscosity selection must be followed assembly or manufacturer’s recommendations Selections are mainly based on the operating temperature, operating speed, load condition and pressure applied through the industrial gear system."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "EP additive for minimum wear"
+          },
+          {
+           "li": "Extend service life"
+          },
+          {
+           "li": "Prevent downtime"
+          },
+          {
+           "li": "Anti-foam and anti-corrosion"
+          },
+          {
+           "li": "Excellent oxidation stability"
+          },
+          {
+           "li": "Optimum load carrying ability"
+          },
+          {
+           "li": "Outstanding water separation behaviour"
+          },
+          {
+           "li": "Prevent rust formation"
+          },
+          {
+           "li": "Wide range of ISO Grade selection"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "AGMA 9005-D94"
+          },
+          {
+           "p": "DIN 51517 Part 3"
+          },
+          {
+           "p": "DIN Class CLP"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "canny-shift-ep-pao",
+       "name": "CANNY-SHIFT EP PAO",
+       "source": "canny-shift-ep-pao.html",
+       "intro": [
+        "An outstanding industrial gear oil engineered with using high-performance poly-alpha-olefin (PAO) synthetic base oils with an inherently high viscosity index (VI) and very low pour point characteristics. Features sulphur/phosphorus EP additive system for excellent load carrying properties and high thermal stability. Contains corrosion and foaming inhibitors to allow maximum protection on the gear system."
+       ],
+       "grades": "Available in ISO Grade 150, 220, 320, 460 and 680.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "AGMA 9005-F16 · DIN 51517 Part 3 · DIN Class CLP-HC",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Designed for use in all types of enclosed gears that include heavy and shock-loaded gears and bearings, as well as operations under severe environments such as marine, mining, quarrying, where extreme pressure (EP) properties are required."
+          },
+          {
+           "p": "Well-suited for application in gear boxes where micro-pitting resistance is essential."
+          },
+          {
+           "p": "Compatible with the most commonly used nitrile, silicone and fluoropolymer seal materials."
+          },
+          {
+           "p": "The viscosity selection must be followed assembly or manufacturer’s recommendations Selections are mainly based on the operating temperature, operating speed, load condition and pressure applied through the industrial gear system."
+          },
+          {
+           "p": "Not miscible with mineral oils."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "PAO base oils for wide temperature applications"
+          },
+          {
+           "li": "EP additive for minimum wear"
+          },
+          {
+           "li": "Extend service life"
+          },
+          {
+           "li": "Prevent downtime"
+          },
+          {
+           "li": "Very good air release properties"
+          },
+          {
+           "li": "Anti-rust and anti-corrosion"
+          },
+          {
+           "li": "Excellent thermal stability"
+          },
+          {
+           "li": "Optimum load carrying ability"
+          },
+          {
+           "li": "Outstanding water separation behaviour"
+          },
+          {
+           "li": "Compatible with most seal materials"
+          }
+         ]
+        },
+        {
+         "label": "Specification",
+         "blocks": [
+          {
+           "p": "AGMA 9005-F16"
+          },
+          {
+           "p": "DIN 51517 Part 3"
+          },
+          {
+           "p": "DIN Class CLP-HC"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
+        "200l-drum"
+       ]
+      },
+      {
+       "id": "canny-shift-pag",
+       "name": "CANNY-SHIFT PAG",
+       "source": "canny-shift-pag.html",
+       "intro": [
+        "A specially developed poly-alkylene-glycol (PAG) based industrial gear oil with high viscosity index (VI) and very low pour point characteristics for gear applications that required low coefficient of friction. Features elevated anti-oxidant properties, contains extreme pressure (EP) additive package to ensure high thermal stability and excellent load carrying performance."
+       ],
+       "grades": "Available in ISO Grade 150, 220, 320, and 460.",
+       "sizes": [
+        "20 Liter",
+        "200 Liter"
+       ],
+       "spec": "",
+       "sections": [
+        {
+         "label": "Application",
+         "blocks": [
+          {
+           "p": "Designed especially for applications in worm reduction gear boxes, where the low coefficient of friction of the PAG base oil improves efficiency and consequently reduces power consumption and lower operating temperatures, which are particularly important in applications where sliding contact is very high."
+          },
+          {
+           "p": "Application of this range of product when the manufacturer prescribed/ allowed a PAG based fluid."
+          },
+          {
+           "p": "The viscosity selection must be followed assembly or manufacturer’s recommendations Selections are mainly based on the operating temperature, operating speed, load condition and pressure applied through the industrial gear system."
+          },
+          {
+           "p": "Not miscible with mineral oils."
+          }
+         ]
+        },
+        {
+         "label": "Benefits",
+         "blocks": [
+          {
+           "li": "PAG base oils for wide temperature applications"
+          },
+          {
+           "li": "EP additive for minimum wear"
+          },
+          {
+           "li": "Extend service life"
+          },
+          {
+           "li": "Reduce overall energy consumption"
+          },
+          {
+           "li": "Low coefficient of friction"
+          },
+          {
+           "li": "Anti-rust and anti-corrosion"
+          },
+          {
+           "li": "Excellent thermal stability"
+          },
+          {
+           "li": "High load carrying ability"
+          },
+          {
+           "li": "Outstanding water separation behaviour"
+          },
+          {
+           "li": "Compatible with most seal materials"
+          }
+         ]
+        },
+        {
+         "label": "Product Technical Data",
+         "blocks": [
+          {
+           "p": "Data bulletin will be provided to each client and partner upon request. Data could be alternate and vary for several reasons that include specific requests for designated application. We tailored to deliver proximate product properties based on particular requirements."
+          }
+         ]
+        }
+       ],
+       "images": [
+        "18l-drum",
         "200l-drum"
        ]
       }

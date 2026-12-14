@@ -43,9 +43,11 @@ CATEGORIES = {
 FIXES = {
     "Why are esters used in high-performance engine oils": "Why are esters used in high-performance engine oils?",
 }
-# Words taken out of an answer: Gymkhana has no photographs in the client's Drive, so the site
-# no longer names it anywhere (the client's note, December 2026).
-CUTS = [("rally, drifting and gymkhana have", "rally and drifting have")]
+# Words changed in an answer, December 2026: Gymkhana has no photographs in the client's Drive,
+# so the site no longer names it; and the blending capacity is 80,000 MT, not more than 100,000
+# (the client, confirmed with its director).
+CUTS = [("rally, drifting and gymkhana have", "rally and drifting have"),
+        ("blending capacity exceeding 100,000 metric tonnes", "blending capacity of 80,000 metric tonnes")]
 
 
 def tidy(text):

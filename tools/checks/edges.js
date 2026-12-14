@@ -6,7 +6,8 @@
 //   - Home's motorsport photograph keeps the whole car in view on a laptop, a wide screen and a
 //     phone; each category banner keeps its vehicle or plant in view on a laptop and a wide
 //     screen, as does the truck on Become a Distributor (a phone shows only the middle of
-//     every banner).
+//     every banner). The cards the client asked to change (2026-12-14), the M5, the PRINCE BMW
+//     and the speedboat, keep their subject in view on Home and the Products page, phone too.
 async (page, base = 'http://127.0.0.1:8765', paths = null) => {
   const PAGES = paths || ['/', '/company/', '/company/airasia/', '/company/china-lubricant-expo-2017/', '/technology/',
     '/technology/p-9-ester/', '/technology/p-10-ester/', '/motorsport/', '/become-a-distributor/', '/contact/', '/faq/',
@@ -14,22 +15,30 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
     '/products/powersports/', '/products/industrial/', '/products/marine/',
     '/products/passenger-car/passenger-car-engine-oils/', '/products/competition/racing-engine-oils/',
     '/products/passenger-car/fs1-0w-30/', '/products/marine/marino-air-compressor-ac3/'];
-  const PACKS = [['/', 'products/fs1-4l-5w-40.webp'], ['/', 'products/fs1-mid-sap-4l-0w-20.webp'],
-    ['/technology/', 'products/fs1-4l-5w-40.webp'], ['/technology/', 'products/fs1-mid-sap-4l-0w-20.webp'],
-    ['/technology/p-9-ester/', 'products/fs1-4l-5w-40.webp'], ['/technology/p-9-ester/', 'products/fs1-mid-sap-4l-0w-20.webp'],
+  const PACKS = [['/', 'products/fs1-4l-5w-30.webp'], ['/', 'products/fs1-mid-sap-4l-0w-30.webp'],
+    ['/technology/', 'products/fs1-4l-5w-30.webp'], ['/technology/', 'products/fs1-mid-sap-4l-0w-30.webp'],
+    ['/technology/p-9-ester/', 'products/fs1-4l-5w-30.webp'], ['/technology/p-9-ester/', 'products/fs1-mid-sap-4l-0w-30.webp'],
     ['/technology/p-9-ester/', 'products/fs1-4l-5w-30.webp'], ['/technology/p-9-ester/', 'products/fsr-gt-extreme-1l-10w-60.webp']];
   // [page, photograph, the subject as fractions of the photograph (left, top, right, bottom), phone too].
   // A banner shows a band of its photograph: on a wide screen the band of a 16:9 photograph is under
-  // 60% of its height, of a square one a third. So a subject is what must stay in view: the race car
-  // may lose the top of its rear wing, the square truck its wheels and the bike its front tyre's foot.
+  // 60% of its height, of a square one a third. So a subject is what must stay in view: the square
+  // truck may lose its wheels and the bike its front tyre's foot. The GP3 car at Spa stays whole.
   const SUBJECTS = [['/', 'photo/gp3-panel.webp', [0.03, 0.31, 0.97, 0.69], true],
     ['/products/passenger-car/', 'photo/cat-passenger-car.webp', [0.15, 0.31, 0.72, 0.87], false],
-    ['/products/competition/', 'photo/cat-competition.webp', [0.08, 0.22, 0.88, 0.80], false],
+    ['/products/competition/', 'photo/cat-competition.webp', [0.36, 0.49, 0.74, 0.74], false],
     ['/products/commercial-vehicle/', 'photo/cat-commercial-vehicle.webp', [0.08, 0.36, 0.95, 0.66], false],
     ['/products/powersports/', 'photo/cat-powersports.webp', [0.10, 0.14, 0.60, 0.72], false],
     ['/products/industrial/', 'photo/cat-industrial.webp', [0.05, 0.16, 0.95, 0.48], false],
     ['/products/marine/', 'photo/cat-marine.webp', [0.10, 0.27, 0.76, 0.68], false],
-    ['/become-a-distributor/', 'photo/cat-commercial-vehicle.webp', [0.06, 0.33, 0.95, 0.72], false]];
+    ['/become-a-distributor/', 'photo/cat-commercial-vehicle.webp', [0.06, 0.33, 0.95, 0.72], false],
+    // The cards: an <img> cover-fitted at its object-position. Home's near-square card may take the
+    // M5's rear doors and the boat's transom and wake; never the car's face or the boat's bow.
+    ['/', 'photo/cat-passenger-car-card.webp', [0.2, 0.3, 0.98, 0.87], true],
+    ['/', 'photo/cat-competition-card.webp', [0.18, 0.2, 0.82, 0.71], true],
+    ['/', 'photo/cat-marine-card.webp', [0.1, 0.18, 0.966, 0.68], true],
+    ['/products/', 'photo/cat-passenger-car-card.webp', [0.1, 0.1, 0.985, 0.93], true],
+    ['/products/', 'photo/cat-competition-card.webp', [0.17, 0.19, 0.83, 0.72], true],
+    ['/products/', 'photo/cat-marine-card.webp', [0.035, 0.05, 0.97, 0.69], true]];
   const PHONES = [[360, 800], [390, 844]];
   const SCREENS = [[1366, 768], [1920, 1080], [390, 844]];
   const browser = page.context().browser();
@@ -103,20 +112,23 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
       if (size[0] < 900 && !phone) continue;
       const [ctx, p] = await open(path, size);
       // The part of the photograph on screen, as fractions of it: cover-fitted at its background
-      // position, inside its own box cut by every ancestor that clips.
+      // position (or an <img> at its object-position), inside its own box cut by every ancestor
+      // that clips.
       const seen = await p.evaluate(async (src) => {
-        const el = [...document.querySelectorAll('body *')].find((e) => getComputedStyle(e).backgroundImage.includes(src));
+        const img = [...document.querySelectorAll('img')].find((e) => (e.getAttribute('src') || '').endsWith(src));
+        const el = img || [...document.querySelectorAll('body *')].find((e) => getComputedStyle(e).backgroundImage.includes(src));
         if (!el) return null;
         const st = getComputedStyle(el);
-        const im = new Image();
-        im.src = st.backgroundImage.match(/url\("?(.*?)"?\)/)[1];
+        const im = img || new Image();
+        if (!img) im.src = st.backgroundImage.match(/url\("?(.*?)"?\)/)[1];
         await im.decode();
+        const [px, py] = img ? st.objectPosition.split(' ').map(parseFloat) : [parseFloat(st.backgroundPositionX), parseFloat(st.backgroundPositionY)];
         const r = el.getBoundingClientRect();
         const s = Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight);
         const dw = im.naturalWidth * s;
         const dh = im.naturalHeight * s;
-        const dx = r.left + (r.width - dw) * parseFloat(st.backgroundPositionX) / 100;
-        const dy = r.top + (r.height - dh) * parseFloat(st.backgroundPositionY) / 100;
+        const dx = r.left + (r.width - dw) * px / 100;
+        const dy = r.top + (r.height - dh) * py / 100;
         const c = { l: r.left, t: r.top, r: r.right, b: r.bottom };
         for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
           const as = getComputedStyle(a);
@@ -128,7 +140,7 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
       }, src);
       const whole = seen && seen[0] <= subject[0] + 0.005 && seen[1] <= subject[1] + 0.005 &&
         seen[2] >= subject[2] - 0.005 && seen[3] >= subject[3] - 0.005;
-      if (!whole) { out.pass = false; out.subjects[`${size[0]} ${path}`] = { seen, subject }; }
+      if (!whole) { out.pass = false; out.subjects[`${size[0]} ${path} ${src}`] = { seen, subject }; }
       await ctx.close();
     }
   }

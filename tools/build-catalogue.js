@@ -43,7 +43,7 @@ const META = {
     keywords: 'engine oil Singapore, car engine oil, fully synthetic engine oil, ester engine oil, FS1, ATF, gear oil, brake fluid, coolant',
   },
   competition: {
-    h1: 'MOTORSPORTS', photo: 'cat-competition.webp', pos: '50% 52%', dark: true,
+    h1: 'MOTORSPORTS', photo: 'cat-competition.webp', pos: '50% 62%', dark: true,
     lines: 'Racing Engine Oils · Gear Oils · Brake Fluids · Coolants',
     title: 'Racing Engine Oils & Motorsport Fluids | PRINCE LUBRICANTS',
     description: 'FSR racing engine oils with P-9/P-12 double ester, PRO-SHIFT GT RACING gear oils, BRAKE FLUID GT RACING and GT COOLING race coolants from Singapore.',
@@ -67,7 +67,7 @@ const META = {
     keywords: 'motorcycle engine oil, motorcycle oil Singapore, 4T oil, JASO MA2, scooter oil, 2T oil, fork oil, motorcycle coolant, MAXX GOLD',
   },
   industrial: {
-    h1: 'INDUSTRIAL', photo: 'cat-industrial.webp', pos: '50% 20%', dark: false,
+    h1: 'INDUSTRIAL', photo: 'cat-industrial.webp', pos: '50% 20%', dark: true,
     lines: 'Hydraulic · Compressor · Turbine · Gear Oils',
     title: 'Industrial Hydraulic, Compressor & Gear Oils | PRINCE LUBRICANTS',
     description: 'PRINCE LUBRICANTS industrial range: hydraulic, air compressor, refrigeration, turbine, spindle bearing, gear, heat transfer and electrical insulating oils.',
@@ -75,7 +75,7 @@ const META = {
     keywords: 'industrial lubricants Singapore, hydraulic oil, compressor oil, turbine oil, industrial gear oil, refrigeration oil, heat transfer oil',
   },
   marine: {
-    h1: 'MARINE', photo: 'cat-marine.webp', pos: '45% 50%', dark: true,
+    h1: 'MARINE', photo: 'cat-marine.webp', pos: '45% 50%', dark: false,
     lines: 'Outboard Engine Oils · Heavy-Duty Oils · System Lubricants',
     title: 'Marine Lubricants & Outboard Oils | PRINCE LUBRICANTS',
     description: 'MARINO outboard oils and marine gear oils for boats, and cylinder, trunk piston, stern tube, gear, turbine, hydraulic and compressor oils for ships.',

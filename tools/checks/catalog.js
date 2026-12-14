@@ -78,9 +78,9 @@ async (page) => {
     r.consoleErrors = [...errors];
     r.landing = await landing('/products/', 'marine');
     r.noJsHidden = await noJs('/products/');
-    const wantOrder = ['passenger-car', 'competition', 'commercial-vehicle', 'powersports', 'industrial', 'marine'];
+    const wantOrder = ['passenger-car', 'competition', 'commercial-vehicle', 'powersports', 'marine', 'industrial'];
     const wantSeries = { 'passenger-car': ['FS1 SERIES', 'FS1 EUROGEN SERIES', 'FS1 TECHNICA SERIES'], competition: ['FSR SERIES'],
-      'commercial-vehicle': ['D1 GOLD 4X4 SERIES', 'D1 GOLD SERIES'], powersports: ['MAXX GOLD 4T SERIES', 'MAXX GOLD 2T'], industrial: [], marine: [] };
+      'commercial-vehicle': ['D1 GOLD 4X4 SERIES', 'D1 GOLD SERIES'], powersports: ['MAXX GOLD 4T SERIES', 'MAXX GOLD 2T'], marine: [], industrial: [] };
     // A product listed in a second category is counted once, where its page is.
     const pages = catalogue.categories.flatMap((c) => (c.types ? c.types.flatMap((t) => t.ranges) : c.ranges)).flatMap((x) => x.products).filter((p) => !p.page).length;
     r.pass = r.missing.length === 0 && r.h1.length === 1 && r.h1[0] === 'FROM RACE TO ROAD. INDUSTRY TO SEA.' &&

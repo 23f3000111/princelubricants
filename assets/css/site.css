@@ -330,6 +330,9 @@ body[data-section="home"] .nav-link[data-nav="home"]::after { width: 70%; }
 .about-main { position: relative; z-index: 1; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 64px rgba(0, 0, 0, .14); }
 .about-main img { width: 100%; height: 440px; object-fit: cover; transition: transform .8s var(--ease2); }
 .about-main:hover img { transform: scale(1.04); }
+/* The Products page's category photographs are 5:4 cuts around their subject: shown at their own
+   shape, so a phone or a tablet does not crop the car, the bike or the boat to a narrow band. */
+.cat-section .about-main img { height: auto; aspect-ratio: 5 / 4; }
 .cert-row { position: absolute; bottom: 0; left: -16px; z-index: 2; display: flex; gap: 10px; }
 .cert { padding: 10px 14px; border-radius: 7px; text-align: center; background: var(--d1); color: var(--gold); font-family: var(--fh); font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid rgba(255, 215, 0, .22); box-shadow: 0 4px 22px rgba(0, 0, 0, .35); transition: transform .3s, box-shadow .3s; }
 .cert:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0, 0, 0, .4); }
@@ -358,11 +361,13 @@ body[data-section="home"] .nav-link[data-nav="home"]::after { width: 70%; }
 /* The packs stand still (the client: "stop the bounce") and large. */
 .tech-bottle { position: relative; z-index: 2; filter: drop-shadow(0 0 40px rgba(255, 215, 0, .2)); }
 .tech-bottle img { width: 100%; max-width: 640px; }
-/* The FS1 pair (the client: "make the bottles big and stop the bounce", twice): today's FS1 and
-   FS1 EUROGEN 4 L packs, the second in front of the first's handle, as wide as the column. */
+/* The FS1 pair (the client: "make the bottles big and stop the bounce", twice), as wide as the
+   column: "FS1 5W-30 at the front, followed by FS1 EUROGEN 0W-30 at the back", a little smaller
+   behind its shoulder. */
 .tech-bottle--pair { display: flex; align-items: flex-end; justify-content: center; width: 100%; }
 .tech-bottle--pair img { width: 56%; max-width: none; height: auto; }
-.tech-bottle--pair img + img { position: relative; margin-left: -10%; }
+.tech-bottle--pair img:first-child { position: relative; z-index: 1; }
+.tech-bottle--pair img + img { width: 51%; margin-left: -12%; margin-bottom: 3%; }
 /* Nothing moves around a pack: the rings stand still and the orbiting spark is gone, here and
    on every product and type page. */
 :is(.tech-img-wrap, .ty-visual) > .g-ring { animation: none; }

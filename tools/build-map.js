@@ -43,6 +43,8 @@ const HUB = { id: 'singapore', name: 'Singapore', at: [103.8198, 1.3521], label:
 // `at` is where the marker sits: the Natural Earth label point, or a capital where the
 // label point would land on top of Singapore. `label` is [dx, dy, text-anchor]. The
 // Maldives are too small for 1:110m data, so they have a marker at Malé and no dots.
+// The markets are the client's list of 2026-12-14 (Mongolia, Cambodia and Myanmar in,
+// Bangladesh out), west to east.
 const MARKETS = [
   { id: 'united-kingdom', name: 'United Kingdom', at: [-1.5, 52.5], label: [-9, 4, 'end'] },
   { id: 'egypt', name: 'Egypt', at: [29.45, 26.19], label: [-9, 4, 'end'] },
@@ -52,9 +54,11 @@ const MARKETS = [
   { id: 'kenya', name: 'Kenya', at: [37.91, 0.55], label: [-9, 8, 'end'] },
   { id: 'maldives', name: 'Maldives', at: [73.51, 4.17], label: [-9, 4, 'end'], dotless: true },
   { id: 'india', name: 'India', at: [79.36, 22.69], label: [-9, 4, 'end'] },
-  { id: 'bangladesh', name: 'Bangladesh', at: [89.68, 24.21], label: [0, -10, 'middle'] },
+  { id: 'myanmar', name: 'Myanmar', at: [95.8, 21.57], label: [0, -10, 'middle'] },
   { id: 'china', name: 'China', at: [106.34, 32.5], label: [9, -6, 'start'] },
+  { id: 'mongolia', name: 'Mongolia', at: [104.15, 46.0], label: [9, 4, 'start'] },
   { id: 'thailand', name: 'Thailand', at: [100.5, 15.0], label: [-9, 4, 'end'] },
+  { id: 'cambodia', name: 'Cambodia', at: [104.5, 12.65], label: [9, 4, 'start'] },
   { id: 'vietnam', name: 'Vietnam', at: [105.39, 21.72], label: [9, 2, 'start'] },
   { id: 'philippines', name: 'Philippines', at: [122.47, 11.2], label: [9, 4, 'start'] },
   { id: 'malaysia', name: 'Malaysia', at: [113.84, 2.53], label: [9, 4, 'start'] },

@@ -49,9 +49,10 @@ I, X, Y = "industrial_oil_product.html", "metal_processing_product.html", "marin
 
 DOCUMENT = "document"
 
-# The six categories of the site, in its order. One with a client document takes everything
-# from it. The others list the current site's ranges: (range page, range title[, only these
-# pages]). Every crawled product lands exactly once: here, in SUPERSEDED or in LEFT_OUT.
+# The six categories of the site, in its order: Marine before Industrial, as the client prefers
+# (2026-12-14). One with a client document takes everything from it. The others list the current
+# site's ranges: (range page, range title[, only these pages]). Every crawled product lands
+# exactly once: here, in SUPERSEDED, in LEFT_OUT or in DUPLICATES.
 CATEGORIES = [
     ("passenger-car", "Passenger Car", DOCUMENT),
     # Named "Competition" in the client's document; the client renamed it Motorsports on the site
@@ -59,15 +60,16 @@ CATEGORIES = [
     ("competition", "Motorsports", DOCUMENT),
     ("commercial-vehicle", "Commercial Vehicle", DOCUMENT),
     ("powersports", "Powersports", DOCUMENT),
+    # MARINO GOLD first, then SILVER, "then only MARINO RACING" (the client, 2026-12-14).
+    ("marine", "Marine", [
+        (S, "MARINO GOLD 4T"), (S, "MARINO SILVER 4T"), (S, "MARINO RACING 4T", ["marino-racing-4t-25w-50.html"]),
+        (S, "MARINO BLUE 2T"), (T, "MARINE TRANSMISSION SPECIALTIES"),
+        (Y, "Cylinder Oils"), (Y, "Trunk Piston Engine Oils"), (Y, "Stern Tube Oils"), (Y, "Auxiliary Gear Oils"),
+        (Y, "Turbine Oils"), (Y, "Hydraulic Oils"), (Y, "Compressor Oils"),
+    ]),
     ("industrial", "Industrial", [
         (I, "Spindle Bearing Oils"), (I, "Refrigeration Oil"), (I, "Air Compressor Oil"), (I, "Turbine Oil"),
         (I, "Heat Transfer Oil"), (I, "Electrical Insulating Oil"), (I, "Hydraulic Oil"), (I, "Gear Oil"),
-    ]),
-    ("marine", "Marine", [
-        (S, "MARINO RACING 4T"), (S, "MARINO GOLD 4T"), (S, "MARINO SILVER 4T"), (S, "MARINO BLUE 2T"),
-        (T, "MARINE TRANSMISSION SPECIALTIES"),
-        (Y, "Cylinder Oils"), (Y, "Trunk Piston Engine Oils"), (Y, "Stern Tube Oils"), (Y, "Auxiliary Gear Oils"),
-        (Y, "Turbine Oils"), (Y, "Hydraulic Oils"), (Y, "Compressor Oils"),
     ]),
 ]
 
@@ -90,6 +92,11 @@ SUPERSEDED = [
 # The current site's ranges the client asked to leave out: its metal processing fluids
 # (2026-11-28, "metal cutting fluid not needed").
 LEFT_OUT = [(X, "Way Oils"), (X, "Neat Oils"), (X, "Emulsifiable / Soluble Oils"), (X, "Quenching Oils")]
+# A product the current site lists twice under two names, left out where the client asked: the
+# MARINO RACING 4T range's ULTRA-PERFORMANCE 80W-90 is the MARINO GEAR OIL GL-5 80W-90 of the
+# transmission range, the same API GL-5 80W-90 and the same pack ("Remove this here.. since
+# below gear oil shown", 2026-12-14). Its pages lead to the one kept (SUCCESSOR_PAGES, REMOVED).
+DUPLICATES = [(S, "MARINO RACING 4T", ["marino-ultraperformance-80w-90.html"])]
 # A document series that goes on from one of the current site's ranges keeps its line. The
 # current D1 line is not carried: it describes a low-SAPS oil, and the document's D1 series is
 # D1 SPORT, D1 PLUS and D1 LONGLIFE.
@@ -134,7 +141,10 @@ SUCCESSORS = {
     (F, "Suspension Fork Oil"): "powersports/fork-and-suspension-oils",
 }
 # The products whose successor is in another range than the rest of theirs.
-SUCCESSOR_PAGES = {"coolant-heavy.html": "commercial-vehicle/50-50-antifreeze-coolant-hd-elc"}
+SUCCESSOR_PAGES = {"coolant-heavy.html": "commercial-vehicle/50-50-antifreeze-coolant-hd-elc",
+                   "marino-ultraperformance-80w-90.html": "marine/marino-gear-oil-gl-5-80w-90"}
+# Pages this site has had and no longer has, and where they lead now.
+REMOVED = {"marine/marino-ultra-performance-80w-90": "marine/marino-gear-oil-gl-5-80w-90"}
 # The categories this site itself has renamed (the review site had them under these names).
 RENAMED = {"motorsport": "competition", "commercial-fleet": "commercial-vehicle", "motorcycle": "powersports"}
 
@@ -261,6 +271,8 @@ def redirects(details, old_ranges, new_pages, categories):
         else:
             to = "industrial"   # the ranges the client asked to leave out
         out[f"/{href}"] = f"/products/{to}/"
+    for old, new in REMOVED.items():
+        out[f"/products/{old}/"] = f"/products/{new}/"
     for old, new in RENAMED.items():
         out[f"/products/{old}/:path*"] = f"/products/{new}/"
     return [{"source": k, "destination": v, "permanent": True} for k, v in out.items()]
@@ -423,6 +435,8 @@ def main():
     for source in LEFT_OUT:
         for item in crawled(source, f"{source[1]}, left out at the client's request")[1]:
             old_ranges[item["href"]] = (source[0], source[1])
+    for source in DUPLICATES:
+        crawled(source, f"{source[1]}, a second listing of a product kept elsewhere")
     lines = {series: tidy(ranges_by_page[source]["desc"]) for series, source in LINES.items()}
 
     categories, pages = [], {}

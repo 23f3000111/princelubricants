@@ -105,7 +105,7 @@
     { "source": "/maxx-scooter-ultra-10w-30.html", "destination": "/products/powersports/maxx-ultra-scooter-4t-10w-30-mb/", "permanent": true },
     { "source": "/maxx-scooter-ultra-10w-40.html", "destination": "/products/powersports/maxx-ultra-scooter-4t-10w-40-mb/", "permanent": true },
     { "source": "/marino-racing-4t-25w-50.html", "destination": "/products/marine/marino-racing-4t-25w-50/", "permanent": true },
-    { "source": "/marino-ultraperformance-80w-90.html", "destination": "/products/marine/marino-ultra-performance-80w-90/", "permanent": true },
+    { "source": "/marino-ultraperformance-80w-90.html", "destination": "/products/marine/marino-gear-oil-gl-5-80w-90/", "permanent": true },
     { "source": "/marino-gold-5w-30.html", "destination": "/products/marine/marino-gold-4t-5w-30/", "permanent": true },
     { "source": "/marino-gold-10w-30.html", "destination": "/products/marine/marino-gold-4t-10w-30/", "permanent": true },
     { "source": "/marino-gold-10w-40.html", "destination": "/products/marine/marino-gold-4t-10w-40/", "permanent": true },
@@ -198,6 +198,7 @@
     { "source": "/marino-turbo-t01.html", "destination": "/products/marine/marino-turbo-to1/", "permanent": true },
     { "source": "/marino-peakpress.html", "destination": "/products/marine/marino-peakpress-high-vi-hvlp/", "permanent": true },
     { "source": "/marino-air-comp.html", "destination": "/products/marine/marino-air-compressor-ac3/", "permanent": true },
+    { "source": "/products/marine/marino-ultra-performance-80w-90/", "destination": "/products/marine/marino-gear-oil-gl-5-80w-90/", "permanent": true },
     { "source": "/products/motorsport/:path*", "destination": "/products/competition/", "permanent": true },
     { "source": "/products/commercial-fleet/:path*", "destination": "/products/commercial-vehicle/", "permanent": true },
     { "source": "/products/motorcycle/:path*", "destination": "/products/powersports/", "permanent": true }

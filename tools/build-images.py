@@ -47,6 +47,12 @@ CROPS = {
 #          (20211016171955).jpg" (CC BY-SA 4.0): Beijing, where the 2017 exhibition was held,
 #          standing in for the client's own photographs of its stand. Every page that shows it
 #          credits it, as the licence asks.
+#   bmw-m5-g90-myle-dsc9764.jpg  Alexander Migl on Wikimedia Commons, "BMW M5 (G90) MYLE
+#          Festival 2025 DSC 9764.jpg" (CC BY-SA 4.0): the current BMW M5 in yellow, the
+#          Passenger Car card (CATEGORY). The client asked for "the latest BMW M5 in Speed
+#          Yellow" (2026-12-14); this is the only free photograph of a yellow one found. Its
+#          dealer's number plate and a skip's lettering behind are blurred, and every page that
+#          shows it credits it.
 # name: (file, crop box or None, widest edge in px)
 STOCK = {
     "aston": ("am-front.jpg", (0, 900, 2000, 2250), 1400),
@@ -57,29 +63,60 @@ STOCK = {
 # The client's own photographs of its six markets (December 2026), named by category and kept
 # as sent in Website Images/ at the top of this folder, which is not committed (2 to 6 MB each).
 # Each makes its category's banner, at most 2400 px wide and never enlarged, and its card for
-# Home and the Products page: a 5:4 cut around the subject, 1200 px wide. Marine came in two:
-# the wide boat makes the banner, the PRINCE liveried one the card. The race car is too long
-# for 5:4, so its card keeps the front of the car and lets the rear wing go.
-# name: (banner file, card file or None for the banner's, card box as fractions of it)
+# Home and the Products page: a 5:4 cut around the subject, at most 1200 px wide.
+# On 2026-12-14 the client asked for real pictures on three cards, so they come from elsewhere:
+#   competition  "real Prince racing car image, potentially the M2": the PRINCE BMW 2 Series
+#                at the Nurburgring, from the Drive. Its photographs are 960 px, too small for a
+#                banner, so the banner is the real GP3 car at Spa, from the Drive too.
+#   passenger-car  "the latest BMW M5 in Speed Yellow": the stock photograph above.
+#   marine  "too fake, just use speedboat or outboard without prince livery": the client's own
+#           wide speedboat, the banner's, instead of the PRINCE liveried one.
+# name: (banner, card or None for the banner's, card box as fractions of it, boxes to blur)
+# A plain name is a file in Website Images/; a path is used as it is.
 CLIENT = ROOT / "Website Images"
+RACING = DATA / "racing"
 CATEGORY = {
-    "passenger-car": ("01-passenger-car-clean.png", None, (0.08, 0, 0.783, 1)),
-    "commercial-vehicle": ("02-COMMERCIAL VEHICLE.png", None, (0, 0.12, 1, 0.92)),
-    "industrial": ("03-Industrial.png", None, (0, 0.04, 1, 0.84)),
-    "powersports": ("04-powersports.jpg", None, (0, 0, 0.703, 1)),
-    "competition": ("05-motorsports.jpg", None, (0.21, 0, 0.913, 1)),
-    "marine": ("06-marine-clean.png", "06-marine-clean 2.png", (0, 0.06, 1, 0.86)),
+    "passenger-car": ("01-passenger-car-clean.png", DATA / "stock" / "bmw-m5-g90-myle-dsc9764.jpg",
+                      (0.22, 0, 0.986, 1), [(0.715, 0.717, 0.870, 0.811), (0.19, 0.06, 0.26, 0.105)]),
+    "commercial-vehicle": ("02-COMMERCIAL VEHICLE.png", None, (0, 0.12, 1, 0.92), []),
+    "industrial": ("03-Industrial.png", None, (0, 0.04, 1, 0.84), []),
+    "powersports": ("04-powersports.jpg", None, (0, 0, 0.703, 1), []),
+    "competition": (RACING / "FIA GP3" / "Mitchell Gilbert, Carlin, Spa 2015-70021.jpg",
+                    RACING / "24 Hours of Nurburgring Germany" / "10404251_574119656027163_2806166268242582577_n.jpg",
+                    (0.155, 0, 0.98833, 1), []),
+    "marine": ("06-marine-clean.png", None, (0.078, 0, 0.781, 1), []),
 }
+# A banner's widest edge and quality when not 2400 px at 78: the Spa photograph is sharp from edge
+# to edge (trees, crowd, kerbs) and weighs 600 KB so; at 2000 px, still wider than a 1920 px
+# screen, and 74 it weighs 400 KB.
+BANNER = {"competition": (2000, 74)}
+
+
+def blur_out(img, box):
+    """Blurs a box (fractions of the frame) past reading, its edge feathered into the photograph."""
+    w, h = img.size
+    x0, y0, x1, y1 = round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)
+    pad = max(8, (x1 - x0) // 10)
+    area = (max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad), min(h, y1 + pad))
+    soft = img.crop(area).filter(ImageFilter.GaussianBlur(max(12, (x1 - x0) // 25)))
+    mask = Image.new("L", soft.size, 0)
+    ImageDraw.Draw(mask).rectangle((x0 - area[0], y0 - area[1], x1 - area[0], y1 - area[1]), fill=255)
+    img.paste(soft, area[:2], mask.filter(ImageFilter.GaussianBlur(pad / 3)))
+    return img
 
 
 def categories():
     made = []
-    for name, (banner, card, box) in CATEGORY.items():
-        img = Image.open(CLIENT / banner).convert("RGB")
+    opened = lambda f: ImageOps.exif_transpose(Image.open(f if isinstance(f, Path) else CLIENT / f)).convert("RGB")
+    for name, (banner, card, box, blurs) in CATEGORY.items():
+        img = opened(banner)
         wide = img.copy()
-        wide.thumbnail((2400, 2400), Image.LANCZOS)
-        made.append(save_webp(wide, f"cat-{name}", quality=78))
-        src = Image.open(CLIENT / card).convert("RGB") if card else img
+        edge, quality = BANNER.get(name, (2400, 78))
+        wide.thumbnail((edge, edge), Image.LANCZOS)
+        made.append(save_webp(wide, f"cat-{name}", quality=quality))
+        src = opened(card) if card else img
+        for b in blurs:
+            src = blur_out(src, b)
         w, h = src.size
         cut = src.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
         cut.thumbnail((1200, 1200), Image.LANCZOS)

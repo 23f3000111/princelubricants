@@ -173,6 +173,22 @@ class Sharing(unittest.TestCase):
             build.share("powersports", types, {}, own_pages=set())
 
 
+class Redirects(unittest.TestCase):
+    """Where a page leads when the product it showed is listed elsewhere: the MARINO RACING 4T
+    range's ULTRA-PERFORMANCE 80W-90 is the transmission range's GEAR OIL GL-5 80W-90."""
+
+    def lead(self):
+        details = {"marino-ultraperformance-80w-90.html": {"name": "MARINO ULTRA-PERFORMANCE 80W-90"}}
+        return {r["source"]: r["destination"] for r in build.redirects(details, {}, {}, [])}
+
+    def test_the_current_sites_second_listing_leads_to_the_product_kept(self):
+        self.assertEqual(self.lead()["/marino-ultraperformance-80w-90.html"], "/products/marine/marino-gear-oil-gl-5-80w-90/")
+
+    def test_a_page_this_site_no_longer_has_leads_to_the_product_kept(self):
+        self.assertEqual(self.lead()["/products/marine/marino-ultra-performance-80w-90/"],
+                         "/products/marine/marino-gear-oil-gl-5-80w-90/")
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -17,7 +17,7 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
   const PACKS = [['/', 'products/fs1-4l-5w-40.webp'], ['/', 'products/fs1-mid-sap-4l-0w-20.webp'],
     ['/technology/', 'products/fs1-4l-5w-40.webp'], ['/technology/', 'products/fs1-mid-sap-4l-0w-20.webp'],
     ['/technology/p-9-ester/', 'products/fs1-4l-5w-40.webp'], ['/technology/p-9-ester/', 'products/fs1-mid-sap-4l-0w-20.webp'],
-    ['/technology/p-9-ester/', 'products/fs1-4l-5w-30.webp'], ['/technology/p-9-ester/', 'products/fsr-4l-10w-60.webp']];
+    ['/technology/p-9-ester/', 'products/fs1-4l-5w-30.webp'], ['/technology/p-9-ester/', 'products/fsr-gt-extreme-1l-10w-60.webp']];
   // [page, photograph, the subject as fractions of the photograph (left, top, right, bottom), phone too].
   // A banner shows a band of its photograph: on a wide screen the band of a 16:9 photograph is under
   // 60% of its height, of a square one a third. So a subject is what must stay in view: the race car

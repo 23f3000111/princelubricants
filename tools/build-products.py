@@ -347,24 +347,45 @@ def image_name(src):
     return slug(Path(src).stem)
 
 
-def key_white(path):
-    """The pack on a transparent ground: the white connected to the edges goes, then a trim."""
+def key_white(path, strict=False):
+    """The pack on a transparent ground: the white connected to the edges goes, then a trim.
+
+    strict is for the client's studio renders (tools/data/packs/, December 2026): white plastic
+    a level or four under a pure white ground. Only pure white is ground there, and a hole is
+    an enclosed region that is nearly all pure white, the ground seen through a jug's handle;
+    the white plastic and label around it are mixed, and the looser rule cut them away."""
     im = Image.open(path).convert("RGBA")
     rgb = np.asarray(im.convert("RGB")).astype(np.int16)
+    lowest = rgb.min(axis=2)
     # Near-pure white only: the white plastic packs (coolants, GT COOLING) are shaded a few
     # levels below the studio ground, and a looser threshold eats into them.
-    white = rgb.min(axis=2) > 250
+    white = lowest >= 254 if strict else lowest > 250
     labels, count = ndimage.label(white)
     edge = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
     ground = set(edge[edge > 0].tolist())
-    # The hole in a jug's handle is ground too: white, enclosed and big (about 4% of the
-    # frame). The white lettering on the labels is under 1%, so it stays.
-    areas = ndimage.sum(white, labels, index=np.arange(1, count + 1))
-    ground |= {i for i, area in enumerate(areas, start=1) if area >= 0.02 * white.size}
+    index = np.arange(1, count + 1)
+    areas = ndimage.sum(white, labels, index=index)
+    if strict:
+        rows, cols = np.nonzero(~np.isin(labels, list(ground)))
+        box = (rows.max() - rows.min() + 1) * (cols.max() - cols.min() + 1) if rows.size else white.size
+        pure = ndimage.sum(lowest == 255, labels, index=index)
+        ground |= {int(i) for i, area, p in zip(index, areas, pure) if area >= 0.01 * box and p >= 0.93 * area}
+    else:
+        # The hole in a jug's handle is ground too: white, enclosed and big (about 4% of the
+        # frame). The white lettering on the labels is under 1%, so it stays.
+        ground |= {i for i, area in enumerate(areas, start=1) if area >= 0.02 * white.size}
     pack = ~np.isin(labels, list(ground))
-    # Pull the cut in by a pixel, which drops the white fringe of the anti-aliased edge, then
-    # soften it so the edge does not stair-step on a coloured ground.
-    pack = ndimage.binary_erosion(pack, iterations=1)
+    if strict:
+        # Near-white specks of the render's ground are not pure, so not ground: they are not
+        # the pack either. The pack is its largest piece.
+        parts, n = ndimage.label(pack)
+        if n > 1:
+            sizes = ndimage.sum(pack, parts, index=np.arange(1, n + 1))
+            pack = parts == int(np.argmax(sizes)) + 1
+    # Pull the cut in by a pixel (two on a render, whose ground fades into the pack), which
+    # drops the white fringe of the anti-aliased edge, then soften it so the edge does not
+    # stair-step on a coloured ground.
+    pack = ndimage.binary_erosion(pack, iterations=2 if strict else 1)
     alpha = np.where(pack, 255, 0).astype(np.uint8)
     alpha_img = Image.fromarray(alpha, "L").filter(ImageFilter.GaussianBlur(0.6))
     alpha = np.minimum(np.asarray(alpha_img), np.asarray(im.getchannel("A")))
@@ -459,7 +480,7 @@ def main():
         out = OUT_IMG / f"{name}.webp"
         if out.exists() and out.stat().st_mtime >= src.stat().st_mtime:
             continue
-        key_white(src).save(out, "WEBP", quality=82, method=4)
+        key_white(src, strict=src.parent == NEW_PACKS).save(out, "WEBP", quality=82, method=4)
         made += 1
     # A pack no product shows any more is not deployed.
     dropped = [f for f in OUT_IMG.glob("*.webp") if f.stem not in images]

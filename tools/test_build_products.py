@@ -175,3 +175,36 @@ class Sharing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PackCutOut(unittest.TestCase):
+    """A pack shot comes off its white ground: the studio renders of December 2026 are white
+    plastic (251-254) on pure white (255), with a jug's handle hole showing the pure white."""
+
+    @staticmethod
+    def render(tmp):
+        import numpy as np
+        from PIL import Image
+        img = np.full((400, 300, 3), 255, np.uint8)
+        img[40:360, 60:240] = 120                 # the jug's outline
+        img[44:356, 64:236] = 252                 # its white plastic body
+        img[200:300, 80:220] = 253                # a white label on it
+        img[210:220, 90:130] = 255                # pure white print on the label: a thin stroke
+        img[60:140, 170:220] = 255                # the handle hole: big, pure white
+        path = Path(tmp) / "jug.png"
+        Image.fromarray(img).save(path)
+        return path
+
+    def test_a_studio_render_keeps_its_white_plastic_and_loses_its_handle_hole(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            im = build.key_white(self.render(tmp), strict=True)
+            a = im.getchannel("A")
+            w, h = im.size
+            # the trimmed jug: its body and label stay, the hole goes
+            def at(fx, fy):
+                return a.getpixel((round(fx * (w - 1)), round(fy * (h - 1))))
+            self.assertEqual(at(0.15, 0.3), 255)   # body
+            self.assertEqual(at(0.5, 0.66), 255)   # label
+            self.assertEqual(at(0.28, 0.55), 255)  # white print on the label
+            self.assertEqual(at(0.75, 0.19), 0)    # handle hole

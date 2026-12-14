@@ -43,7 +43,13 @@
  "brake-and-clutch-fluid-dot-5-1": ["dot5-1-1l"],
  "brake-and-clutch-fluid-dot-4": ["dot4-1l"],
  "brake-and-clutch-fluid-dot-3": ["dot3-1l"],
- "50-50-antifreeze-coolant-g11": ["g11-iat-1l"],
- "50-50-antifreeze-coolant-g12-g12-plus": ["g12-plus-oat-1l"],
- "50-50-antifreeze-coolant-g12-plus-plus-g13": ["g13-oat"]
+ "50-50-antifreeze-coolant-g11": ["antifreeze-g11-hoat"],
+ "50-50-antifreeze-coolant-g12-g12-plus": ["antifreeze-g12-oat"],
+ "50-50-antifreeze-coolant-g12-plus-plus-g13": ["antifreeze-g13-si-oat"],
+ "atf-eurospec-7gt": ["atf-eurospec-7gt-1l"],
+ "atf-eurospec-8hp": ["atf-eurospec-8hp-1l"],
+ "atf-eurospec-9gt": ["atf-eurospec-9gt-1l"],
+ "atf-eurospec-9hp": ["atf-eurospec-9hp-1l"],
+ "atf-eurospec-8at-aw-2": ["atf-eurospec-aw-2-1l"],
+ "50-50-antifreeze-coolant-g12-evo": ["antifreeze-g12-evo-p-si-oat"]
 }

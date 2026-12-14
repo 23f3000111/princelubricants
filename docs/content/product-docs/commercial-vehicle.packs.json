@@ -22,5 +22,9 @@
  "super-shift-gl-4-90": ["18l-drum"],
  "super-shift-gl-5-85w-140": ["18l-drum"],
  "super-shift-gl-5-140": ["18l-drum"],
- "50-50-antifreeze-coolant-hd-elc": ["coolant-heavy-4l"]
+ "50-50-antifreeze-coolant-hd-elc": ["coolant-hd-elc-oat"],
+ "d1-sport-10w-30-ck-4-sn": ["d1-sport-8l-10w-30"],
+ "d1-sport-10w-40-ck-4-sn": ["d1-sport-8l-10w-40"],
+ "50-50-antifreeze-coolant-hd-elc-noat": ["coolant-hd-elc-noat"],
+ "50-50-antifreeze-coolant-hd": ["coolant-hd-sca"]
 }

@@ -19,5 +19,11 @@
  "maxx-shift-gl-4-10w-30": ["maxx-gearoil-1l-10w-30"],
  "fork-oil-5w-light": ["forkoil-light-1l-5w"],
  "fork-oil-10w-moderate": ["forkoil-moderate-1l-10w"],
- "brake-and-clutch-fluid-dot-4": ["dot4-1l"]
+ "brake-and-clutch-fluid-dot-4": ["dot4-1l"],
+ "maxx-gold-2t": ["maxx-gold-2t-1l"],
+ "maxx-ultra-2t": ["maxx-ultra-2t-1l"],
+ "maxx-scooter-gear-oil-80w-90": ["maxx-scooter-gear-oil-80w-90"],
+ "maxx-cool-sport-yellow": ["maxx-cool-sport-1l"],
+ "maxx-cool-factory-blue": ["maxx-cool-factory-1l"],
+ "maxx-chain-lube": ["maxx-chain-lube-400ml"]
 }

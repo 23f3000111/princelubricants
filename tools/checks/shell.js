@@ -55,6 +55,13 @@ async (page) => {
       getComputedStyle(panel).visibility === 'hidden';
   });
 
+  // The visitor's own pointer, always: the ring cursor came off at the client's request
+  // (December 2026), so nothing hides the native cursor or draws one of its own.
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await page.mouse.move(700, 450);
+  r.nativeCursor = await page.evaluate(() => !document.getElementById('cur-ring') && !document.getElementById('cur-dot') &&
+    !document.documentElement.classList.contains('cursor-on') && getComputedStyle(document.body).cursor === 'auto');
+
   // Reduced motion: no custom cursor, native cursor kept.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(BASE + '/404.html', { waitUntil: 'networkidle' });
@@ -91,7 +98,7 @@ async (page) => {
   }
 
   r.pass = r.consoleErrors.length === 0 && r.footerListsBulletless && r.goldBarDrawn && r.firstTabIsSkip && r.skipFocusesMain && r.tabReachesCompanyToggle &&
-    r.enterOpens && r.escCloses && r.reducedCursorRingHidden && r.reducedBodyCursor !== 'none' &&
+    r.enterOpens && r.escCloses && r.nativeCursor && r.reducedCursorRingHidden && r.reducedBodyCursor !== 'none' &&
     r.noJsBodyCursor !== 'none' && r.noJsHiddenText.length === 0 && !r.noJsLoaderShown &&
     String(r.fileCompanyHref).endsWith('company/index.html');
   return r;

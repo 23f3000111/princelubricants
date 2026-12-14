@@ -2,7 +2,7 @@
  * PRINCE LUBRICANTS: site runtime.
  *
  * The behaviour of the client-approved index.html (loader, gold progress bar, ring
- * cursor, side dots, back-to-top, typewriter title, particles, reveals, counters,
+ * side dots, back-to-top, typewriter title, particles, reveals, counters,
  * parallax, card tilt), carried to every page and taken further with GSAP where it is
  * present. Every module is a no-op on a page without its elements. Nothing here writes
  * content: every word is already in the HTML, which is what crawlers read.
@@ -228,36 +228,6 @@
       if (!queued) { queued = true; requestAnimationFrame(update); }
     }, { passive: true });
     update();
-  }
-
-  function cursor() {
-    const ring = $('#cur-ring');
-    const dot = $('#cur-dot');
-    if (!ring || !dot || !finePointer || reduced) return;
-    html.classList.add('cursor-on');
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    // The ring eases after the pointer only while it has somewhere to go: once it has caught
-    // up, no frame is drawn until the pointer moves again, so an idle page costs nothing.
-    let following = false;
-    const follow = () => {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      if (Math.abs(mx - rx) < 0.3 && Math.abs(my - ry) < 0.3) { rx = mx; ry = my; following = false; }
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      if (following) requestAnimationFrame(follow);
-    };
-    window.addEventListener('pointermove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx}px, ${my}px)`;
-      if (!following) { following = true; requestAnimationFrame(follow); }
-    }, { passive: true });
-    window.addEventListener('pointerdown', () => ring.classList.add('click'));
-    window.addEventListener('pointerup', () => ring.classList.remove('click'));
-    d.addEventListener('pointerover', (e) => {
-      ring.classList.toggle('big', !!e.target.closest('a, button, summary, .tilt, .pillar, .why-card, .tp, .tn, .tag, .cert'));
-    });
-    html.addEventListener('mouseleave', () => { ring.classList.add('gone'); dot.classList.add('gone'); });
-    html.addEventListener('mouseenter', () => { ring.classList.remove('gone'); dot.classList.remove('gone'); });
   }
 
   function sideDots() {
@@ -1027,7 +997,7 @@
   }
 
   function init() {
-    [fileLinks, noOrphans, loaderOnce, navbar, progress, cursor, sideDots, backToTop, reveals, splitTitles, counters, parallax, pauseOffscreen, frameWatch, tilt, forms, enquiryFromProduct, packSizes, galleries, faq, scenes]
+    [fileLinks, noOrphans, loaderOnce, navbar, progress, sideDots, backToTop, reveals, splitTitles, counters, parallax, pauseOffscreen, frameWatch, tilt, forms, enquiryFromProduct, packSizes, galleries, faq, scenes]
       .forEach(safely);
     html.classList.add('motion-ready');
     safely(landOnSection);

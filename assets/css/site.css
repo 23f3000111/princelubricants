@@ -162,16 +162,6 @@ html.js:not(.seen):not(.reduced) #loader { display: flex; }
   @keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
 
-#cur-ring, #cur-dot { display: none; position: fixed; top: 0; left: 0; z-index: 99997; pointer-events: none; border-radius: 50%; }
-html.cursor-on #cur-ring, html.cursor-on #cur-dot { display: block; }
-html.cursor-on, html.cursor-on body, html.cursor-on a, html.cursor-on button { cursor: none; }
-html.cursor-on input, html.cursor-on textarea { cursor: text; }
-html.cursor-on select { cursor: pointer; }
-#cur-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid rgba(255, 215, 0, .55); transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), border-color .35s, background-color .35s, opacity .3s; }
-#cur-ring.big { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-color: var(--gold); background: rgba(255, 215, 0, .04); }
-#cur-ring.click { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
-#cur-ring.gone, #cur-dot.gone { opacity: 0; }
-#cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold); box-shadow: 0 0 8px rgba(255, 215, 0, .8); }
 
 #sidenav { position: fixed; right: 22px; top: 50%; z-index: 800; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; }
 .snd { position: relative; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(255, 215, 0, .4); transition: all .35s var(--ease); }
@@ -1289,8 +1279,7 @@ body[data-nav="solid"] #nav { top: 0; background: rgba(6, 6, 17, .97); box-shado
 }
 
 /* An open gallery (site.js): a card over the page, one photograph at a time with an arrow on
-   either side, and the event's photographs in a strip below. It sits under the ring cursor, so
-   the cursor stays in sight over it. */
+   either side, and the event's photographs in a strip below. */
 html.lb-open { overflow: hidden; scrollbar-gutter: stable; }
 html.lb-open #progress { opacity: 0; }
 .lb { position: fixed; inset: 0; z-index: 99990; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 24px; }

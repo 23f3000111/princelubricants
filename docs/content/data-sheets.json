@@ -1,0 +1,466 @@
+{
+ "commercial-vehicle/50-50-antifreeze-coolant-hd-elc": {
+  "file": "prince-50-50-antifreeze-coolant-hd-elc-tds.pdf",
+  "kb": 142
+ },
+ "commercial-vehicle/50-50-antifreeze-coolant-hd-elc-noat": {
+  "file": "prince-50-50-antifreeze-coolant-hd-elc-noat-tds.pdf",
+  "kb": 142
+ },
+ "commercial-vehicle/d1-gold-10w-30-ck-4-sn": {
+  "file": "prince-d1-gold-10w-30-ck-4-sn-tds.pdf",
+  "kb": 146
+ },
+ "commercial-vehicle/d1-gold-10w-40-ck-4-sn": {
+  "file": "prince-d1-gold-10w-40-ck-4-sn-tds.pdf",
+  "kb": 145
+ },
+ "commercial-vehicle/d1-gold-4x4-10w-30-ck-4-sn": {
+  "file": "prince-d1-gold-4x4-10w-30-ck-4-sn-tds.pdf",
+  "kb": 146
+ },
+ "commercial-vehicle/d1-gold-4x4-10w-40-ck-4-sn": {
+  "file": "prince-d1-gold-4x4-10w-40-ck-4-sn-tds.pdf",
+  "kb": 146
+ },
+ "commercial-vehicle/d1-gold-4x4-5w-40-ck-4-sn": {
+  "file": "prince-d1-gold-4x4-5w-40-ck-4-sn-tds.pdf",
+  "kb": 146
+ },
+ "commercial-vehicle/d1-gold-5w-30-ck-4-sn": {
+  "file": "prince-d1-gold-5w-30-ck-4-sn-tds.pdf",
+  "kb": 146
+ },
+ "commercial-vehicle/d1-gold-5w-40-ck-4-sn": {
+  "file": "prince-d1-gold-5w-40-ck-4-sn-tds.pdf",
+  "kb": 145
+ },
+ "commercial-vehicle/d1-longlife-10w-30-ci-4": {
+  "file": "prince-d1-longlife-10w-30-ci-4-tds.pdf",
+  "kb": 143
+ },
+ "commercial-vehicle/d1-longlife-10w-40-ci-4": {
+  "file": "prince-d1-longlife-10w-40-ci-4-tds.pdf",
+  "kb": 143
+ },
+ "commercial-vehicle/d1-longlife-15w-40-ci-4": {
+  "file": "prince-d1-longlife-15w-40-ci-4-tds.pdf",
+  "kb": 143
+ },
+ "commercial-vehicle/d1-plus-10w-30-ck-4-sn": {
+  "file": "prince-d1-plus-10w-30-ck-4-sn-tds.pdf",
+  "kb": 143
+ },
+ "commercial-vehicle/d1-plus-10w-40-ck-4-sn": {
+  "file": "prince-d1-plus-10w-40-ck-4-sn-tds.pdf",
+  "kb": 143
+ },
+ "commercial-vehicle/d1-sport-10w-30-ck-4-sn": {
+  "file": "prince-d1-sport-10w-30-ck-4-sn-tds.pdf",
+  "kb": 144
+ },
+ "commercial-vehicle/d1-sport-10w-40-ck-4-sn": {
+  "file": "prince-d1-sport-10w-40-ck-4-sn-tds.pdf",
+  "kb": 144
+ },
+ "commercial-vehicle/devo-shpd-10w-30-ci-4": {
+  "file": "prince-devo-shpd-10w-30-ci-4-tds.pdf",
+  "kb": 141
+ },
+ "commercial-vehicle/devo-shpd-10w-40-ci-4": {
+  "file": "prince-devo-shpd-10w-40-ci-4-tds.pdf",
+  "kb": 141
+ },
+ "commercial-vehicle/devo-shpd-15w-40-ci-4": {
+  "file": "prince-devo-shpd-15w-40-ci-4-tds.pdf",
+  "kb": 141
+ },
+ "commercial-vehicle/devo-shpd-20w-50-ci-4": {
+  "file": "prince-devo-shpd-20w-50-ci-4-tds.pdf",
+  "kb": 142
+ },
+ "commercial-vehicle/super-shift-gl-4-80w-90": {
+  "file": "prince-super-shift-gl-4-80w-90-tds.pdf",
+  "kb": 135
+ },
+ "commercial-vehicle/super-shift-gl-4-85w-90": {
+  "file": "prince-super-shift-gl-4-85w-90-tds.pdf",
+  "kb": 135
+ },
+ "commercial-vehicle/super-shift-gl-4-90": {
+  "file": "prince-super-shift-gl-4-90-tds.pdf",
+  "kb": 135
+ },
+ "commercial-vehicle/super-shift-gl-5-85w-140": {
+  "file": "prince-super-shift-gl-5-85w-140-tds.pdf",
+  "kb": 138
+ },
+ "competition/brake-fluid-gt-racing": {
+  "file": "prince-brake-fluid-gt-racing-tds.pdf",
+  "kb": 138
+ },
+ "competition/fsr-10w-40": {
+  "file": "prince-fsr-10w-40-tds.pdf",
+  "kb": 140
+ },
+ "competition/fsr-5w-40": {
+  "file": "prince-fsr-5w-40-tds.pdf",
+  "kb": 143
+ },
+ "competition/fsr-gt-endurance-10w-50": {
+  "file": "prince-fsr-gt-endurance-10w-50-tds.pdf",
+  "kb": 143
+ },
+ "competition/fsr-gt-endurance-15w-50": {
+  "file": "prince-fsr-gt-endurance-15w-50-tds.pdf",
+  "kb": 143
+ },
+ "competition/fsr-gt-extreme-10w-60": {
+  "file": "prince-fsr-gt-extreme-10w-60-tds.pdf",
+  "kb": 143
+ },
+ "competition/pro-shift-gt-racing-gl-5-75w-140": {
+  "file": "prince-pro-shift-gt-racing-gl-5-75w-140-tds.pdf",
+  "kb": 141
+ },
+ "competition/pro-shift-gt-racing-gl-5-75w-90": {
+  "file": "prince-pro-shift-gt-racing-gl-5-75w-90-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/50-50-antifreeze-coolant-g11": {
+  "file": "prince-50-50-antifreeze-coolant-g11-tds.pdf",
+  "kb": 142
+ },
+ "passenger-car/50-50-antifreeze-coolant-g12-evo": {
+  "file": "prince-50-50-antifreeze-coolant-g12-evo-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/50-50-antifreeze-coolant-g12-g12-plus": {
+  "file": "prince-50-50-antifreeze-coolant-g12-g12-plus-tds.pdf",
+  "kb": 167
+ },
+ "passenger-car/50-50-antifreeze-coolant-g12-plus-plus-g13": {
+  "file": "prince-50-50-antifreeze-coolant-g12-plus-plus-g13-tds.pdf",
+  "kb": 142
+ },
+ "passenger-car/atf-10-mercon-ulv": {
+  "file": "prince-atf-10-mercon-ulv-tds.pdf",
+  "kb": 137
+ },
+ "passenger-car/atf-3h": {
+  "file": "prince-atf-3h-tds.pdf",
+  "kb": 137
+ },
+ "passenger-car/atf-6-mercon-lv-dexron-vi": {
+  "file": "prince-atf-6-mercon-lv-dexron-vi-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/atf-eurospec-7gt": {
+  "file": "prince-atf-eurospec-7gt-tds.pdf",
+  "kb": 137
+ },
+ "passenger-car/atf-eurospec-7gt-fe-plus": {
+  "file": "prince-atf-eurospec-7gt-fe-plus-tds.pdf",
+  "kb": 137
+ },
+ "passenger-car/atf-eurospec-8at-aw-2": {
+  "file": "prince-atf-eurospec-8at-aw-2-tds.pdf",
+  "kb": 140
+ },
+ "passenger-car/atf-eurospec-8hp": {
+  "file": "prince-atf-eurospec-8hp-tds.pdf",
+  "kb": 140
+ },
+ "passenger-car/atf-eurospec-9gt": {
+  "file": "prince-atf-eurospec-9gt-tds.pdf",
+  "kb": 137
+ },
+ "passenger-car/atf-eurospec-9hp": {
+  "file": "prince-atf-eurospec-9hp-tds.pdf",
+  "kb": 139
+ },
+ "passenger-car/atf-lv-multi-vehicle": {
+  "file": "prince-atf-lv-multi-vehicle-tds.pdf",
+  "kb": 142
+ },
+ "passenger-car/atf-sv-multi-vehicle": {
+  "file": "prince-atf-sv-multi-vehicle-tds.pdf",
+  "kb": 142
+ },
+ "passenger-car/brake-and-clutch-fluid-dot-3": {
+  "file": "prince-brake-and-clutch-fluid-dot-3-tds.pdf",
+  "kb": 135
+ },
+ "passenger-car/brake-and-clutch-fluid-dot-4": {
+  "file": "prince-brake-and-clutch-fluid-dot-4-tds.pdf",
+  "kb": 137
+ },
+ "passenger-car/brake-and-clutch-fluid-dot-5-1": {
+  "file": "prince-brake-and-clutch-fluid-dot-5-1-tds.pdf",
+  "kb": 139
+ },
+ "passenger-car/central-hydraulic-fluid-chf-11s": {
+  "file": "prince-central-hydraulic-fluid-chf-11s-tds.pdf",
+  "kb": 137
+ },
+ "passenger-car/cvt-fe": {
+  "file": "prince-cvt-fe-tds.pdf",
+  "kb": 138
+ },
+ "passenger-car/dct-magna-lv": {
+  "file": "prince-dct-magna-lv-tds.pdf",
+  "kb": 140
+ },
+ "passenger-car/dct-plus": {
+  "file": "prince-dct-plus-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/fs-super-0w-20-sp-rc": {
+  "file": "prince-fs-super-0w-20-sp-rc-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/fs-super-0w-30-a5-b5": {
+  "file": "prince-fs-super-0w-30-a5-b5-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/fs-super-0w-30-sp-rc": {
+  "file": "prince-fs-super-0w-30-sp-rc-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/fs-super-5w-30-a5-b5": {
+  "file": "prince-fs-super-5w-30-a5-b5-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/fs-super-5w-30-sp": {
+  "file": "prince-fs-super-5w-30-sp-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/fs-super-5w-40-sp": {
+  "file": "prince-fs-super-5w-40-sp-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/fs1-0w-30": {
+  "file": "prince-fs1-0w-30-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/fs1-0w-40": {
+  "file": "prince-fs1-0w-40-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/fs1-5w-30": {
+  "file": "prince-fs1-5w-30-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/fs1-5w-40": {
+  "file": "prince-fs1-5w-40-tds.pdf",
+  "kb": 145
+ },
+ "passenger-car/fs1-eurogen-0w-20-c6-c5": {
+  "file": "prince-fs1-eurogen-0w-20-c6-c5-tds.pdf",
+  "kb": 148
+ },
+ "passenger-car/fs1-eurogen-0w-30-c3": {
+  "file": "prince-fs1-eurogen-0w-30-c3-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/fs1-eurogen-5w-30-c3": {
+  "file": "prince-fs1-eurogen-5w-30-c3-tds.pdf",
+  "kb": 145
+ },
+ "passenger-car/fs1-eurogen-5w-40-c3": {
+  "file": "prince-fs1-eurogen-5w-40-c3-tds.pdf",
+  "kb": 145
+ },
+ "passenger-car/fs1-technica-0w-30-c2": {
+  "file": "prince-fs1-technica-0w-30-c2-tds.pdf",
+  "kb": 147
+ },
+ "passenger-car/fs1-technica-5w-30-a7-b7": {
+  "file": "prince-fs1-technica-5w-30-a7-b7-tds.pdf",
+  "kb": 146
+ },
+ "passenger-car/fs1-technica-5w-30-c4": {
+  "file": "prince-fs1-technica-5w-30-c4-tds.pdf",
+  "kb": 147
+ },
+ "passenger-car/fse-0w-16-gf-6b": {
+  "file": "prince-fse-0w-16-gf-6b-tds.pdf",
+  "kb": 142
+ },
+ "passenger-car/fse-0w-20-gf-6a": {
+  "file": "prince-fse-0w-20-gf-6a-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/fse-0w-30-gf-6a": {
+  "file": "prince-fse-0w-30-gf-6a-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/fse-5w-20-gf-6a": {
+  "file": "prince-fse-5w-20-gf-6a-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/fse-5w-30-gf-6a": {
+  "file": "prince-fse-5w-30-gf-6a-tds.pdf",
+  "kb": 144
+ },
+ "passenger-car/m1-10w-30": {
+  "file": "prince-m1-10w-30-tds.pdf",
+  "kb": 138
+ },
+ "passenger-car/m1-15w-40": {
+  "file": "prince-m1-15w-40-tds.pdf",
+  "kb": 138
+ },
+ "passenger-car/power-steering-fluid": {
+  "file": "prince-power-steering-fluid-tds.pdf",
+  "kb": 135
+ },
+ "passenger-car/pro-shift-mtf-gl-4-75w": {
+  "file": "prince-pro-shift-mtf-gl-4-75w-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/pro-shift-mtf-gl-4-75w-80": {
+  "file": "prince-pro-shift-mtf-gl-4-75w-80-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/pro-shift-mtf-gl-4-75w-85": {
+  "file": "prince-pro-shift-mtf-gl-4-75w-85-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/ss-super-10w-40": {
+  "file": "prince-ss-super-10w-40-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/ss1-10w-40": {
+  "file": "prince-ss1-10w-40-tds.pdf",
+  "kb": 142
+ },
+ "passenger-car/ss1-fuel-economy-10w-30": {
+  "file": "prince-ss1-fuel-economy-10w-30-tds.pdf",
+  "kb": 142
+ },
+ "passenger-car/ss1-fuel-economy-5w-30": {
+  "file": "prince-ss1-fuel-economy-5w-30-tds.pdf",
+  "kb": 143
+ },
+ "passenger-car/super-shift-gl-4-gl-5-75w-90": {
+  "file": "prince-super-shift-gl-4-gl-5-75w-90-tds.pdf",
+  "kb": 140
+ },
+ "passenger-car/super-shift-gl-5-75w-90": {
+  "file": "prince-super-shift-gl-5-75w-90-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/super-shift-gl-5-80w-90": {
+  "file": "prince-super-shift-gl-5-80w-90-tds.pdf",
+  "kb": 140
+ },
+ "passenger-car/super-shift-gl-5-85w-90": {
+  "file": "prince-super-shift-gl-5-85w-90-tds.pdf",
+  "kb": 139
+ },
+ "passenger-car/super-shift-gl-5-plus-lsd-75w-140": {
+  "file": "prince-super-shift-gl-5-plus-lsd-75w-140-tds.pdf",
+  "kb": 141
+ },
+ "passenger-car/super-shift-gl-5-plus-lsd-75w-90": {
+  "file": "prince-super-shift-gl-5-plus-lsd-75w-90-tds.pdf",
+  "kb": 140
+ },
+ "passenger-car/super-shift-gl-5-plus-lsd-80w-90": {
+  "file": "prince-super-shift-gl-5-plus-lsd-80w-90-tds.pdf",
+  "kb": 140
+ },
+ "passenger-car/super-shift-gl-5-plus-lsd-85w-90": {
+  "file": "prince-super-shift-gl-5-plus-lsd-85w-90-tds.pdf",
+  "kb": 140
+ },
+ "powersports/brake-and-clutch-fluid-dot-4": {
+  "file": "prince-brake-and-clutch-fluid-dot-4-tds.pdf",
+  "kb": 137
+ },
+ "powersports/maxx-gold-2t": {
+  "file": "prince-maxx-gold-2t-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-gold-4t-10w-40": {
+  "file": "prince-maxx-gold-4t-10w-40-tds.pdf",
+  "kb": 141
+ },
+ "powersports/maxx-gold-4t-10w-50": {
+  "file": "prince-maxx-gold-4t-10w-50-tds.pdf",
+  "kb": 141
+ },
+ "powersports/maxx-gold-4t-10w-60": {
+  "file": "prince-maxx-gold-4t-10w-60-tds.pdf",
+  "kb": 141
+ },
+ "powersports/maxx-gold-4t-15w-50": {
+  "file": "prince-maxx-gold-4t-15w-50-tds.pdf",
+  "kb": 141
+ },
+ "powersports/maxx-gold-4t-5w-40": {
+  "file": "prince-maxx-gold-4t-5w-40-tds.pdf",
+  "kb": 141
+ },
+ "powersports/maxx-gold-scooter-4t-5w-30-mb": {
+  "file": "prince-maxx-gold-scooter-4t-5w-30-mb-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-gold-scooter-4t-5w-40-mb": {
+  "file": "prince-maxx-gold-scooter-4t-5w-40-mb-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-launch-4t-15w-40": {
+  "file": "prince-maxx-launch-4t-15w-40-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-launch-4t-20w-40": {
+  "file": "prince-maxx-launch-4t-20w-40-tds.pdf",
+  "kb": 137
+ },
+ "powersports/maxx-launch-4t-20w-50": {
+  "file": "prince-maxx-launch-4t-20w-50-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-scooter-gear-oil-80w-90": {
+  "file": "prince-maxx-scooter-gear-oil-80w-90-tds.pdf",
+  "kb": 134
+ },
+ "powersports/maxx-shift-gl-4-10w-30": {
+  "file": "prince-maxx-shift-gl-4-10w-30-tds.pdf",
+  "kb": 136
+ },
+ "powersports/maxx-shift-gl-5-75w-90-4t": {
+  "file": "prince-maxx-shift-gl-5-75w-90-4t-tds.pdf",
+  "kb": 136
+ },
+ "powersports/maxx-shift-gl-5-80w-90-4t": {
+  "file": "prince-maxx-shift-gl-5-80w-90-4t-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-ultra-2t": {
+  "file": "prince-maxx-ultra-2t-tds.pdf",
+  "kb": 137
+ },
+ "powersports/maxx-ultra-4t-10w-30": {
+  "file": "prince-maxx-ultra-4t-10w-30-tds.pdf",
+  "kb": 139
+ },
+ "powersports/maxx-ultra-4t-10w-40": {
+  "file": "prince-maxx-ultra-4t-10w-40-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-ultra-4t-15w-50": {
+  "file": "prince-maxx-ultra-4t-15w-50-tds.pdf",
+  "kb": 139
+ },
+ "powersports/maxx-ultra-scooter-4t-10w-30-mb": {
+  "file": "prince-maxx-ultra-scooter-4t-10w-30-mb-tds.pdf",
+  "kb": 138
+ },
+ "powersports/maxx-ultra-scooter-4t-10w-40-mb": {
+  "file": "prince-maxx-ultra-scooter-4t-10w-40-mb-tds.pdf",
+  "kb": 138
+ }
+}

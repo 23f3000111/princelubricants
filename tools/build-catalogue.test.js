@@ -110,3 +110,28 @@ test('a product listed in a second category links to its page in the first', () 
   assert.equal(c.hrefOf(product({ id: 'atf-3h' })), '../atf-3h/');
   assert.equal(c.hrefOf(product({ id: 'atf-3h', page: 'passenger-car/atf-3h' })), '../../passenger-car/atf-3h/');
 });
+
+const sheet = { file: 'prince-fs1-0w-30-tds.pdf', kb: 144 };
+
+test('a product page offers its data sheet as a download that says what it is', () => {
+  const html = c.sheetButton(product(), sheet, '../../../');
+  assert.match(html, /^<a class="btn-dark" href="\.\.\/\.\.\/\.\.\/assets\/tds\/prince-fs1-0w-30-tds\.pdf" download>/);
+  const said = html.replace(/<svg.*?<\/svg>/, '').replace(/<[^>]+>/g, '');
+  assert.equal(said, 'Download TDS: technical data sheet for PRINCE® FS1 SAE 0W-30, PDF, 144 KB');
+});
+
+test('a product without a data sheet has no button, not a dead one', () => {
+  assert.equal(c.sheetButton(product(), undefined, '../../../'), '');
+});
+
+test('search engines are told of the data sheet, at its own address', () => {
+  assert.deepEqual(c.sheetLd(product(), sheet), { '@type': 'DigitalDocument', name: 'PRINCE® FS1 SAE 0W-30 technical data sheet',
+    encodingFormat: 'application/pdf', url: 'https://www.princelubricants.com/assets/tds/prince-fs1-0w-30-tds.pdf' });
+  assert.equal(c.sheetLd(product(), undefined), undefined);
+});
+
+test('a series lists its data sheets by what tells them apart', () => {
+  assert.equal(c.inSeries('PRINCE® FS1 SAE 0W-30', 'FS1'), 'SAE 0W-30');
+  assert.equal(c.inSeries('PRINCE® FSR GT ENDURANCE SAE 10W-50', 'FSR'), 'GT ENDURANCE SAE 10W-50');
+  assert.equal(c.inSeries('PRINCE® FS1 EUROGEN SAE 0W-20 C6/C5', 'FS1 EUROGEN'), 'SAE 0W-20 C6/C5');
+});

@@ -74,7 +74,7 @@ test('assemble leaves out the documents and pictures the client sent, and the to
   const put = (rel) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true }); fs.writeFileSync(path.join(root, rel), 'x'); };
   fs.copyFileSync(path.join(ROOT, '.vercelignore'), path.join(root, '.vercelignore'));
   const keep = ['index.html', 'assets/data-sheet.pdf'];
-  const out = ['Product Page - Motorcycles.pdf', 'Amendment 2.PDF', 'New Prince Website Doc/1.png', 'Prince Lubricants Images/a.png', '.playwright-mcp/shot.png', '.agents/skills/x.md', 'skills-lock.json'];
+  const out = ['Product Page - Motorcycles.pdf', 'Amendment 2.PDF', 'New Prince Website Doc/1.png', 'Prince Lubricants Images/a.png', 'Website Images/01.png', '.playwright-mcp/shot.png', '.agents/skills/x.md', 'skills-lock.json'];
   [...keep, ...out].forEach(put);
   try {
     const site = path.join(root, '_site');

@@ -258,6 +258,9 @@ body[data-section="home"] .nav-link[data-nav="home"]::after { width: 70%; }
    property: a relative url() inside a variable resolves against this stylesheet, not the page. */
 .hero { position: relative; height: 100vh; min-height: 680px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .hero-bg { position: absolute; inset: -6% 0; background-position: var(--hero-pos, center); background-size: cover; background-repeat: no-repeat; transform: scale(1.1); will-change: transform; }
+/* The client's photographs fill their banner from side to side (the speedboat's bow ends 3% from
+   the edge): no zoom, or the sides are cut off. The drift on scroll only ever moves it down. */
+.page-hero--photo .hero-bg { transform: none; }
 .hero-ov { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(6, 6, 17, .68) 0%, rgba(6, 6, 17, .8) 60%, rgba(6, 6, 17, .96) 100%); }
 .h-grid {
   position: absolute; inset: 0; pointer-events: none;
@@ -997,6 +1000,13 @@ a.c-value:hover { color: var(--gold-ink); }
 .range-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin-bottom: 22px; }
 .range-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%; padding: 11px 14px 11px 16px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--cream2); font-family: var(--fh); font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--td); transition: transform .35s var(--ease2), background-color .3s, box-shadow .3s; }
 .range-link:hover { transform: translateX(6px); background: var(--cream3); box-shadow: 4px 0 20px rgba(255, 215, 0, .15); }
+.range-link svg { flex: none; color: var(--gold-text); }
+/* The data sheets of an ester's series, each a PDF, on the P-9 and P-10 pages: a column per series,
+   or one series across. */
+.sheets { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 34px 24px; }
+.sheets h3 { margin-bottom: 14px; font-family: var(--fh); font-size: 17px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--td); }
+.sheets ul { display: grid; gap: 8px; list-style: none; }
+.sheets--one ul { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 14px; }
 .cat-section:not([data-light]) .range-link { background: rgba(255, 215, 0, .05); color: #fff; }
 .cat-section:not([data-light]) .range-link:hover { background: rgba(255, 215, 0, .11); }
 .cat-total { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }

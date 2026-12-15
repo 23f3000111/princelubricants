@@ -3,7 +3,7 @@ Cuts the site's imagery out of the client's existing banners, and draws the favi
 and the share image.
 
     python tools/build-images.py              everything
-    python tools/build-images.py categories   only the client's category photographs (CATEGORY)
+    python tools/build-images.py categories   only the client's own pictures (CATEGORY, CLIENT_WHOLE)
     python tools/build-images.py drive        only the photographs from the client's Drive (DRIVE)
     python tools/build-images.py stock        only the stock photographs (STOCK)
 
@@ -41,86 +41,68 @@ CROPS = {
 
 # Stock photography under free licences, standing in until the client supplies its own
 # (amendment 1, page 3). The downloads live in tools/data/stock/, which is not committed.
-#   aston  Eric Joseph on Pexels, photo 35662012 (Pexels licence): a yellow Aston Martin
-#          V12 Vantage; no free photograph of a yellow DBS Superleggera could be found
 #   beijing  N509FZ on Wikimedia Commons, "Skyline of Beijing CBD with B-5906 approaching
 #          (20211016171955).jpg" (CC BY-SA 4.0): Beijing, where the 2017 exhibition was held,
 #          standing in for the client's own photographs of its stand. Every page that shows it
 #          credits it, as the licence asks.
-#   bmw-m5-g90-myle-dsc9764.jpg  Alexander Migl on Wikimedia Commons, "BMW M5 (G90) MYLE
-#          Festival 2025 DSC 9764.jpg" (CC BY-SA 4.0): the current BMW M5 in yellow, the
-#          Passenger Car card (CATEGORY). The client asked for "the latest BMW M5 in Speed
-#          Yellow" (2026-12-14); this is the only free photograph of a yellow one found. Its
-#          dealer's number plate and a skip's lettering behind are blurred, and every page that
-#          shows it credits it.
 # name: (file, crop box or None, widest edge in px)
 STOCK = {
-    "aston": ("am-front.jpg", (0, 900, 2000, 2250), 1400),
     "beijing": ("beijing-cbd.jpg", None, 1200),
 }
 
 
-# The client's own photographs of its six markets (December 2026), named by category and kept
-# as sent in Website Images/ at the top of this folder, which is not committed (2 to 6 MB each).
-# Each makes its category's banner, at most 2400 px wide and never enlarged, and its card for
-# Home and the Products page: a 5:4 cut around the subject, at most 1200 px wide.
-# On 2026-12-14 the client asked for real pictures on three cards, so they come from elsewhere:
+# The client's own pictures of its six markets (December 2026), kept as sent in Website Images/
+# at the top of this folder, which is not committed (2 to 6 MB each). Each makes its category's
+# banner, at most 2400 px wide and never enlarged, and its card for Home and the Products page:
+# a 5:4 cut around the subject, at most 1200 px wide. Three have changed since the first set:
+#   passenger-car  "the latest BMW M5 in Speed Yellow" (2026-12-14): the client's own, sent the
+#                  day after, where a free-licence M5 had stood in for a day.
+#   marine  "too fake, just use speedboat or outboard without prince livery" (2026-12-14): the
+#           plain black speedboat the client then sent. It fills its square from side to side, so
+#           its card is cut less wide than 5:4, to the shape of Home's card: at 5:4 that card
+#           would lose the bow, and left square it would stand taller than the others.
 #   competition  "real Prince racing car image, potentially the M2": the PRINCE BMW 2 Series
 #                at the Nurburgring, from the Drive. Its photographs are 960 px, too small for a
 #                banner, so the banner is the real GP3 car at Spa, from the Drive too.
-#   passenger-car  "the latest BMW M5 in Speed Yellow": the stock photograph above.
-#   marine  "too fake, just use speedboat or outboard without prince livery": the client's own
-#           wide speedboat, the banner's, instead of the PRINCE liveried one.
-# name: (banner, card or None for the banner's, card box as fractions of it, boxes to blur)
+# name: (banner, card or None for the banner's, card box as fractions of it)
 # A plain name is a file in Website Images/; a path is used as it is.
 CLIENT = ROOT / "Website Images"
 RACING = DATA / "racing"
 CATEGORY = {
-    "passenger-car": ("01-passenger-car-clean.png", DATA / "stock" / "bmw-m5-g90-myle-dsc9764.jpg",
-                      (0.22, 0, 0.986, 1), [(0.715, 0.717, 0.870, 0.811), (0.19, 0.06, 0.26, 0.105)]),
-    "commercial-vehicle": ("02-COMMERCIAL VEHICLE.png", None, (0, 0.12, 1, 0.92), []),
-    "industrial": ("03-Industrial.png", None, (0, 0.04, 1, 0.84), []),
-    "powersports": ("04-powersports.jpg", None, (0, 0, 0.703, 1), []),
+    "passenger-car": ("Yellow BMW cruising under overcast skies.png", None, (0.0645, 0, 0.8978, 1)),
+    "commercial-vehicle": ("02-COMMERCIAL VEHICLE.png", None, (0, 0.12, 1, 0.92)),
+    "industrial": ("03-Industrial.png", None, (0, 0.04, 1, 0.84)),
+    "powersports": ("04-powersports.jpg", None, (0, 0, 0.703, 1)),
     "competition": (RACING / "FIA GP3" / "Mitchell Gilbert, Carlin, Spa 2015-70021.jpg",
                     RACING / "24 Hours of Nurburgring Germany" / "10404251_574119656027163_2806166268242582577_n.jpg",
-                    (0.155, 0, 0.98833, 1), []),
-    "marine": ("06-marine-clean.png", None, (0.078, 0, 0.781, 1), []),
+                    (0.155, 0, 0.98833, 1)),
+    "marine": ("Obsidian Luxury Speedboat on Mediterranean Waters.png", None, (0, 0.08, 1, 0.973)),
 }
 # A banner's widest edge and quality when not 2400 px at 78: the Spa photograph is sharp from edge
 # to edge (trees, crowd, kerbs) and weighs 600 KB so; at 2000 px, still wider than a 1920 px
 # screen, and 74 it weighs 400 KB.
 BANNER = {"competition": (2000, 74)}
-
-
-def blur_out(img, box):
-    """Blurs a box (fractions of the frame) past reading, its edge feathered into the photograph."""
-    w, h = img.size
-    x0, y0, x1, y1 = round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)
-    pad = max(8, (x1 - x0) // 10)
-    area = (max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad), min(h, y1 + pad))
-    soft = img.crop(area).filter(ImageFilter.GaussianBlur(max(12, (x1 - x0) // 25)))
-    mask = Image.new("L", soft.size, 0)
-    ImageDraw.Draw(mask).rectangle((x0 - area[0], y0 - area[1], x1 - area[0], y1 - area[1]), fill=255)
-    img.paste(soft, area[:2], mask.filter(ImageFilter.GaussianBlur(pad / 3)))
-    return img
+# The client's other pictures, whole: name: file in Website Images/
+#   aston  the yellow Aston Martin its brief asked for on Home's P-9 card (sent 2026-12-15)
+CLIENT_WHOLE = {"aston": "OEM Sunshine Yellow Performance Car.png"}
 
 
 def categories():
     made = []
     opened = lambda f: ImageOps.exif_transpose(Image.open(f if isinstance(f, Path) else CLIENT / f)).convert("RGB")
-    for name, (banner, card, box, blurs) in CATEGORY.items():
+    for name, (banner, card, box) in CATEGORY.items():
         img = opened(banner)
         wide = img.copy()
         edge, quality = BANNER.get(name, (2400, 78))
         wide.thumbnail((edge, edge), Image.LANCZOS)
         made.append(save_webp(wide, f"cat-{name}", quality=quality))
         src = opened(card) if card else img
-        for b in blurs:
-            src = blur_out(src, b)
         w, h = src.size
         cut = src.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
         cut.thumbnail((1200, 1200), Image.LANCZOS)
         made.append(save_webp(cut, f"cat-{name}-card", quality=80))
+    for name, file in CLIENT_WHOLE.items():
+        made.append(save_webp(opened(file), name, quality=80))
     return made
 
 

@@ -1,8 +1,9 @@
 // P-9 and P-10 page checks: each carries its doc copy verbatim (headline, sub, body, the
 // five pillars, the home card's tagline and small line), a breadcrumb through Our
 // Technology, series cards that open their range in the catalogue and show a real image
-// (no photo slot), sibling links, the labelled placeholder for technical data (the line-up
-// itself now lives in the catalogue), no console errors, nothing hidden without JS.
+// (no photo slot), sibling links, its series' data sheets as PDF downloads, the labelled
+// placeholder for the test data (the line-up itself now lives in the catalogue), no console
+// errors, nothing hidden without JS.
 async (page) => {
   const BASE = 'http://127.0.0.1:8765';
   const norm = (s) => s.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
@@ -19,6 +20,7 @@ async (page) => {
         'FS1 SERIES', 'FS1 EUROGEN SERIES', 'FSR SERIES'],
       series: ['../../products/passenger-car/flagship-ester-based-engine-oils/#fs1', '../../products/passenger-car/flagship-ester-based-engine-oils/#fs1-eurogen', '../../products/competition/racing-engine-oils/'],
       siblings: ['../p-10-ester/', '../#p-plus-synthese', '../'],
+      sheets: { 'FSR SERIES': 5, 'FS1 SERIES': 4, 'FS1 EUROGEN SERIES': 4, 'FS1 TECHNICA SERIES': 3 },
     },
     'p-10-ester': {
       h1: 'P-10 ESTER BASED TECHNOLOGY', crumb: 'P-10 ESTER',
@@ -32,6 +34,7 @@ async (page) => {
         'MAXX GOLD SERIES'],
       series: ['../../products/powersports/motorcycle-engine-oils/#maxx-gold-4t'],
       siblings: ['../p-9-ester/', '../#p-plus-synthese', '../'],
+      sheets: { 'MAXX GOLD 4T SERIES': 5 },
     },
   };
   const out = { pass: true };
@@ -58,6 +61,12 @@ async (page) => {
     r.series = await page.evaluate((hrefs) => hrefs.filter((h) => !document.querySelector(`main a[href="${h}"]`)), spec.series);
     r.siblings = await page.evaluate((hrefs) => hrefs.filter((h) => !document.querySelector(`main a[href="${h}"]`)), spec.siblings);
     r.placeholder = await page.evaluate(() => !!document.querySelector('main .ph .ph-tag'));
+    // The sheets, series by series in the client's order, each a PDF that is there.
+    r.sheets = await page.evaluate(async () => {
+      const groups = [...document.querySelectorAll('#data-sheets .sheets > div')];
+      const there = await Promise.all(groups.flatMap((g) => [...g.querySelectorAll('a[download]')]).map(async (a) => (await fetch(a.href, { method: 'HEAD' })).ok));
+      return { groups: Object.fromEntries(groups.map((g) => [g.querySelector('h3').textContent.trim(), g.querySelectorAll('a[download][href$=".pdf"]').length])), there: there.every(Boolean) };
+    });
     r.lineupPending = text.includes('product line-up');
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(800);
@@ -79,6 +88,7 @@ async (page) => {
     await ctx.close();
     r.pass = r.missing.length === 0 && r.h1.length === 1 && r.h1[0] === spec.h1 && r.crumb &&
       r.series.length === 0 && r.siblings.length === 0 && r.placeholder && !r.lineupPending &&
+      JSON.stringify(r.sheets.groups) === JSON.stringify(spec.sheets) && r.sheets.there &&
       r.seriesImages.slots === 0 && r.seriesImages.loaded === r.seriesImages.cards && r.consoleErrors.length === 0 && r.noJsHidden.length === 0;
     out[slug] = r;
     out.pass = out.pass && r.pass;

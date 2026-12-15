@@ -7,7 +7,8 @@
 //     phone; each category banner keeps its vehicle or plant in view on a laptop and a wide
 //     screen, as does the truck on Become a Distributor (a phone shows only the middle of
 //     every banner). The cards the client asked to change (2026-12-14), the M5, the PRINCE BMW
-//     and the speedboat, keep their subject in view on Home and the Products page, phone too.
+//     and the speedboat, show their subject whole on Home and the Products page, phone too, and
+//     Home's P-9 card keeps the front of the Aston Martin clear of its edge.
 async (page, base = 'http://127.0.0.1:8765', paths = null) => {
   const PAGES = paths || ['/', '/company/', '/company/airasia/', '/company/china-lubricant-expo-2017/', '/technology/',
     '/technology/p-9-ester/', '/technology/p-10-ester/', '/motorsport/', '/become-a-distributor/', '/contact/', '/faq/',
@@ -22,23 +23,25 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
   // [page, photograph, the subject as fractions of the photograph (left, top, right, bottom), phone too].
   // A banner shows a band of its photograph: on a wide screen the band of a 16:9 photograph is under
   // 60% of its height, of a square one a third. So a subject is what must stay in view: the square
-  // truck may lose its wheels and the bike its front tyre's foot. The GP3 car at Spa stays whole.
+  // truck may lose its wheels and the bike its front tyre's foot. The GP3 car at Spa, the M5 and
+  // the speedboat stay whole.
   const SUBJECTS = [['/', 'photo/gp3-panel.webp', [0.03, 0.31, 0.97, 0.69], true],
-    ['/products/passenger-car/', 'photo/cat-passenger-car.webp', [0.15, 0.31, 0.72, 0.87], false],
+    ['/products/passenger-car/', 'photo/cat-passenger-car.webp', [0.118, 0.245, 0.845, 0.745], false],
     ['/products/competition/', 'photo/cat-competition.webp', [0.36, 0.49, 0.74, 0.74], false],
     ['/products/commercial-vehicle/', 'photo/cat-commercial-vehicle.webp', [0.08, 0.36, 0.95, 0.66], false],
     ['/products/powersports/', 'photo/cat-powersports.webp', [0.10, 0.14, 0.60, 0.72], false],
     ['/products/industrial/', 'photo/cat-industrial.webp', [0.05, 0.16, 0.95, 0.48], false],
-    ['/products/marine/', 'photo/cat-marine.webp', [0.10, 0.27, 0.76, 0.68], false],
+    ['/products/marine/', 'photo/cat-marine.webp', [0.03, 0.368, 0.972, 0.70], false],
     ['/become-a-distributor/', 'photo/cat-commercial-vehicle.webp', [0.06, 0.33, 0.95, 0.72], false],
-    // The cards: an <img> cover-fitted at its object-position. Home's near-square card may take the
-    // M5's rear doors and the boat's transom and wake; never the car's face or the boat's bow.
-    ['/', 'photo/cat-passenger-car-card.webp', [0.2, 0.3, 0.98, 0.87], true],
+    // The cards: an <img> cover-fitted at its object-position. The Aston's rear fades into P-9's
+    // dark side, so only its front counts, from the front wheel on.
+    ['/', 'photo/aston.webp', [0.31, 0.295, 0.848, 0.755], false],
+    ['/', 'photo/cat-passenger-car-card.webp', [0.064, 0.245, 0.937, 0.745], true],
     ['/', 'photo/cat-competition-card.webp', [0.18, 0.2, 0.82, 0.71], true],
-    ['/', 'photo/cat-marine-card.webp', [0.1, 0.18, 0.966, 0.68], true],
-    ['/products/', 'photo/cat-passenger-car-card.webp', [0.1, 0.1, 0.985, 0.93], true],
+    ['/', 'photo/cat-marine-card.webp', [0.03, 0.322, 0.972, 0.694], true],
+    ['/products/', 'photo/cat-passenger-car-card.webp', [0.064, 0.245, 0.937, 0.745], true],
     ['/products/', 'photo/cat-competition-card.webp', [0.17, 0.19, 0.83, 0.72], true],
-    ['/products/', 'photo/cat-marine-card.webp', [0.035, 0.05, 0.97, 0.69], true]];
+    ['/products/', 'photo/cat-marine-card.webp', [0.03, 0.322, 0.972, 0.694], true]];
   const PHONES = [[360, 800], [390, 844]];
   const SCREENS = [[1366, 768], [1920, 1080], [390, 844]];
   const browser = page.context().browser();
@@ -71,9 +74,11 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
           if (![...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim())) continue;
           if (el.closest('[aria-hidden="true"], .ticker, .sr-only, #mob-menu, .skip-link, [hidden]')) continue;
           if (!el.checkVisibility({ checkVisibilityCSS: true, checkOpacity: false }) || scrolls(el)) continue;
-          const range = document.createRange();
-          range.selectNodeContents(el);
-          for (const r of range.getClientRects()) {
+          // Its own words only: the words for screen readers inside a link (.sr-only) are cut to a
+          // pixel on screen, but a range over the whole link would measure them at full length.
+          const own = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+          const rects = own.flatMap((n) => { const range = document.createRange(); range.selectNode(n); return [...range.getClientRects()]; });
+          for (const r of rects) {
             if (r.width && (r.right > W + 1 || r.left < -1)) {
               found.push(`${el.tagName.toLowerCase()} ${Math.round(r.left)}..${Math.round(r.right)}: ${el.textContent.trim().slice(0, 40)}`);
               break;

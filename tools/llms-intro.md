@@ -26,6 +26,7 @@ PRINCE LUBRICANTS develops performance-driven and advanced lubricants for demand
 - Powersports: 27 products in eight types. MAXX GOLD 4T (P-10 Ester), MAXX ULTRA 4T and MAXX LAUNCH 4T motorcycle engine oils (JASO MA2), MAXX GOLD and MAXX ULTRA SCOOTER 4T oils (JASO MB), MAXX GOLD 2T and MAXX ULTRA 2T (JASO FD), MAXX-SHIFT gear oils, fork oils, DOT 4 brake fluid, MAXX COOL coolants and MAXX CHAIN LUBE.
 - Marine: MARINO four-stroke and two-stroke outboard engine oils, marine transmission oils, and cylinder, trunk piston engine, stern tube, auxiliary gear, turbine, hydraulic and compressor oils for ships.
 - Industrial: spindle bearing, refrigeration, air compressor, turbine, heat transfer, electrical insulating, hydraulic and gear oils.
+- Technical data sheets: the Passenger Car, Motorsports, Commercial Vehicle and Powersports product pages offer theirs as a PDF (Download TDS) with specifications, scope of application and typical properties such as viscosity, flash point and pour point. The P-9 ESTER and P-10 ESTER pages list those of their series.
 
 ## Motorsport and milestones
 

@@ -12,6 +12,8 @@
  *                                              specifications, application, benefits, data
  *   products/index.html                        each category's write-up, its ranges or types and
  *                                              its buttons, between <!-- @cat:<id> --> markers
+ *   technology/p-9-ester/, p-10-ester/         the data sheets of the series each ester is in,
+ *                                              between <!-- @sheets --> markers
  *
  * Every page carries the partial markers; build.js fills them and checks every link. The
  * copy is the client's: the category's product document if it has one, otherwise the current
@@ -26,6 +28,8 @@ const TYPES = require('./product-types.js');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://www.princelubricants.com';
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/content/products.json'), 'utf8'));
+// The client's data sheets: the PDF each product page offers (tools/build-datasheets.py).
+const SHEETS = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/content/data-sheets.json'), 'utf8'));
 // "PRINCE LUBRICANTS products are manufactured by PRINCE GLOBAL PTE. LTD. in Singapore" (the
 // client's FAQ, docs/content/faq.json).
 const ORIGIN_COUNTRY = { '@type': 'Country', name: 'Singapore' };
@@ -35,7 +39,7 @@ const ORIGIN_COUNTRY = { '@type': 'Country', name: 'Singapore' };
 // CATEGORY), `pos` where its banner centres it, on the vehicle or the plant.
 const META = {
   'passenger-car': {
-    h1: 'PASSENGER <span>CAR</span>', photo: 'cat-passenger-car.webp', pos: '40% 81%', dark: false,
+    h1: 'PASSENGER <span>CAR</span>', photo: 'cat-passenger-car.webp', pos: '74% 49%', dark: false,
     lines: 'Engine Oils · Transmission Fluids · Antifreeze Coolants',
     title: 'Passenger Car Engine Oils & Fluids | PRINCE LUBRICANTS',
     description: 'PRINCE LUBRICANTS for passenger cars: ester based and synthetic engine oils, ATF, manual transmission and gear oils, hydraulic, brake and cooling fluids.',
@@ -75,7 +79,7 @@ const META = {
     keywords: 'industrial lubricants Singapore, hydraulic oil, compressor oil, turbine oil, industrial gear oil, refrigeration oil, heat transfer oil',
   },
   marine: {
-    h1: 'MARINE', photo: 'cat-marine.webp', pos: '45% 50%', dark: false,
+    h1: 'MARINE', photo: 'cat-marine.webp', pos: '85% 56%', dark: false,
     lines: 'Outboard Engine Oils · Heavy-Duty Oils · System Lubricants',
     title: 'Marine Lubricants & Outboard Oils | PRINCE LUBRICANTS',
     description: 'MARINO outboard oils and marine gear oils for boats, and cylinder, trunk piston, stern tube, gear, turbine, hydraulic and compressor oils for ships.',
@@ -104,6 +108,47 @@ const countOf = (ranges) => ranges.reduce((n, r) => n + r.products.length, 0);
 const hrefOf = (p) => (p.page ? `../../${p.page}/` : `../${p.id}/`);
 const urlOf = (cat, p) => `${ORIGIN}/products/${p.page || `${cat.id}/${p.id}`}/`;
 const categoryOf = (id) => DATA.categories.find((c) => c.id === id);
+
+// A product's data sheet, a PDF to download: "Where to download the technical data sheet" (the
+// client, 2026-12-14). A product whose sheet has not come yet has no button.
+const sheetOf = (cat, p) => SHEETS[p.page || `${cat.id}/${p.id}`];
+const DOWN = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.2M4.8 7 8 10.2 11.2 7M2.8 13.6h10.4"/></svg>';
+const sheetButton = (p, sheet, root) => (sheet
+  ? `<a class="btn-dark" href="${root}assets/tds/${sheet.file}" download>${DOWN}Download TDS<span class="sr-only">: technical data sheet for ${esc(p.name)}, PDF, ${sheet.kb} KB</span></a>`
+  : '');
+const sheetLd = (p, sheet) => (sheet
+  ? { '@type': 'DigitalDocument', name: `${p.name} technical data sheet`, encodingFormat: 'application/pdf', url: `${ORIGIN}/assets/tds/${sheet.file}` }
+  : undefined);
+// What tells a product apart within its series: "PRINCE® FS1 SAE 0W-30" in FS1 is "SAE 0W-30".
+const inSeries = (name, series) => name.replace(/^PRINCE®\s+/, '').replace(new RegExp(`^${series}\\s+`), '');
+
+// The series each ester is in, for the data sheets on its technology page, in the client's order
+// (2026-12-14): [title, category, type, range or none for the whole type].
+const SHEET_LISTS = {
+  'p-9-ester': [['FSR', 'competition', 'racing-engine-oils'], ['FS1', 'passenger-car', 'flagship-ester-based-engine-oils', 'fs1'],
+    ['FS1 EUROGEN', 'passenger-car', 'flagship-ester-based-engine-oils', 'fs1-eurogen'], ['FS1 TECHNICA', 'passenger-car', 'flagship-ester-based-engine-oils', 'fs1-technica']],
+  'p-10-ester': [['MAXX GOLD 4T', 'powersports', 'motorcycle-engine-oils', 'maxx-gold-4t']],
+};
+
+function sheetLists(lists) {
+  const groups = lists.map(([series, cid, tid, rid], i) => {
+    const cat = categoryOf(cid);
+    const products = cat.types.find((t) => t.id === tid).ranges.filter((r) => !rid || r.id === rid).flatMap((r) => r.products);
+    const items = products.filter((p) => sheetOf(cat, p)).map((p) => {
+      const sheet = sheetOf(cat, p);
+      return `            <li><a class="range-link" href="../../assets/tds/${sheet.file}" download><span class="rl-name"><span class="sr-only">PRINCE® ${esc(series)} </span>${esc(inSeries(p.name, series))}<span class="sr-only"> technical data sheet, PDF, ${sheet.kb} KB</span></span>${DOWN}</a></li>`;
+    });
+    return `        <div class="rv" style="--d:${i}">
+          <h3>${esc(series)} SERIES</h3>
+          <ul>
+${items.join('\n')}
+          </ul>
+        </div>`;
+  });
+  return `      <div class="sheets${lists.length === 1 ? ' sheets--one' : ''}">
+${groups.join('\n')}
+      </div>`;
+}
 
 // A description for search results: the first sentences that fit in 155 characters.
 function summary(text) {
@@ -352,7 +397,7 @@ function productPage(cat, range, p) {
     '@graph': [
       { '@type': 'Product', '@id': `${url}#product`, name: p.name, description: p.intro.join(' ') || description, image,
         brand: { '@type': 'Brand', name: 'PRINCE LUBRICANTS' }, manufacturer: { '@id': `${ORIGIN}/#organization` }, countryOfOrigin: ORIGIN_COUNTRY,
-        category: `${cat.name} > ${range.title}`, url },
+        category: `${cat.name} > ${range.title}`, url, subjectOf: sheetLd(p, sheetOf(cat, p)) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
         { '@type': 'ListItem', position: 2, name: 'Products', item: `${ORIGIN}/products/` },
@@ -412,7 +457,7 @@ ${others.map((o, k) => card(o, range, root, `../${o.id}/`, k)).join('\n')}
           ${grades}
           ${p.intro.map((t) => `<p class="sec-text rv">${esc(t)}</p>`).join('\n          ')}
           <div class="pd-facts rv">${sizes}${p.spec ? `<div class="pd-fact"><span class="pd-fact-label">Specification</span><span class="pd-fact-value">${esc(p.spec)}</span></div>` : ''}</div>
-          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a><a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
+          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a>${sheetButton(p, sheetOf(cat, p), root)}<a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
         </div>
       </div>
     </div>
@@ -770,7 +815,7 @@ function docProductPage(cat, type, range, p) {
     '@graph': [
       { '@type': 'Product', '@id': `${url}#product`, name: p.name, description: p.intro.join(' '), image,
         brand: { '@type': 'Brand', name: 'PRINCE LUBRICANTS' }, manufacturer: { '@id': `${ORIGIN}/#organization` }, countryOfOrigin: ORIGIN_COUNTRY,
-        category: `${cat.name} > ${type.title}${series}`, url,
+        category: `${cat.name} > ${type.title}${series}`, url, subjectOf: sheetLd(p, sheetOf(cat, p)),
         additionalProperty: [...p.facts, ['Available Packaging', `${p.sizes.join(' / ')}${p.sizeNote ? ` (${p.sizeNote})` : ''}`]]
           .map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) },
       breadcrumb(cat, [type.title, typeUrl], [p.name, url]),
@@ -830,7 +875,7 @@ function docProductPage(cat, type, range, p) {
           <div class="gold-bar rv"></div>
           ${p.intro.map((t) => `<p class="sec-text rv">${prose(t)}</p>`).join('\n          ')}${notices}${also}
           <div class="pd-facts rv"><div class="pd-fact"><span class="pd-fact-label">Available Packaging</span><ul class="pd-sizes">${p.sizes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>${p.sizeNote ? `<span class="pd-fact-note">(${esc(p.sizeNote)})</span>` : ''}</div></div>
-          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a><a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
+          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a>${sheetButton(p, sheetOf(cat, p), root)}<a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
         </div>
       </div>
     </div>
@@ -932,9 +977,16 @@ function main() {
       <ul class="cat-total rv"><li><b>${total}</b> products</li><li><b>${ranges}</b> ranges</li><li><b>${DATA.categories.length}</b> categories</li></ul>
       <!-- /@cat-total -->`);
   fs.writeFileSync(path.join(ROOT, 'products/index.html'), overview);
+  for (const [slug, lists] of Object.entries(SHEET_LISTS)) {
+    const file = path.join(ROOT, 'technology', slug, 'index.html');
+    const html = fs.readFileSync(file, 'utf8');
+    const re = /<!-- @sheets -->[\s\S]*?<!-- \/@sheets -->/;
+    if (!re.test(html)) throw new Error(`technology/${slug}/index.html has no <!-- @sheets --> markers`);
+    fs.writeFileSync(file, html.replace(re, () => `<!-- @sheets -->\n${sheetLists(lists)}\n      <!-- /@sheets -->`));
+  }
   console.log(`${pages} catalogue pages from ${DATA.categories.length} categories`);
 }
 
-module.exports = { summary, nameParts, goldGrade, prose, keepCase, packSize, columns, docDescription, docCard, outlineOf, hrefOf };
+module.exports = { summary, nameParts, goldGrade, prose, keepCase, packSize, columns, docDescription, docCard, outlineOf, hrefOf, sheetButton, sheetLd, inSeries };
 
 if (require.main === module) main();

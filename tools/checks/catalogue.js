@@ -4,10 +4,12 @@
 // in gold, its series and one card per product with every line of the document's list, the rows
 // of the cards beside each other level. The first and last product of each category carry the
 // product's name as their only h1, its introduction, sizes and sections, a Product JSON-LD and
-// an enquiry link; that link fills in the contact form. No console errors; nothing hidden
-// without JavaScript.
+// an enquiry link; that link fills in the contact form. A product with a data sheet offers that
+// PDF once, and a click downloads it and stays on the page; one without offers none. No console
+// errors; nothing hidden without JavaScript.
 async (page, base = 'http://127.0.0.1:8765') => {
   const data = await (await page.request.get(base + '/docs/content/products.json')).json();
+  const sheets = await (await page.request.get(base + '/docs/content/data-sheets.json')).json();
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -138,6 +140,7 @@ async (page, base = 'http://127.0.0.1:8765') => {
           sections: prod.sections.every((s) => titles.includes(s.label)),
           ld: !!ld && ld.name === prod.name && !!ld.image === prod.images.length > 0,
           enquiry: !!enquiry && decodeURIComponent(enquiry.getAttribute('href').split('product=')[1]) === prod.name,
+          pdfs: [...document.querySelectorAll('main a[href$=".pdf"]')].map((a) => [a.href, a.hasAttribute('download')]),
           // Its pack, or the labelled outline while the client still has to send one.
           image: prod.images.length ? !!img && img.complete && img.naturalWidth > 0 : !!document.querySelector('.pd-pack .pack-outline') && /Pack shot to come/.test(main),
           // The whole first section is cream with dark words, under a solid menu bar (the
@@ -156,11 +159,26 @@ async (page, base = 'http://127.0.0.1:8765') => {
       }, p);
       r.status = res.status();
       r.errors = [...errors];
-      r.pass = r.status === 200 && r.h1.length === 1 && r.h1[0] === p.name && r.intro && r.sizes && r.sections && r.ld && r.enquiry && r.image && r.cream && !r.errors.length;
+      const sheet = sheets[`${cat.id}/${p.id}`];
+      r.sheet = JSON.stringify(r.pdfs) === JSON.stringify(sheet ? [[`${base}/assets/tds/${sheet.file}`, true]] : []);
+      r.pass = r.status === 200 && r.h1.length === 1 && r.h1[0] === p.name && r.intro && r.sizes && r.sections && r.ld && r.enquiry && r.image && r.cream && r.sheet && !r.errors.length;
       out.products[`${cat.id}/${p.id}`] = r.pass ? 'ok' : r;
       out.pass = out.pass && r.pass;
     }
   }
+
+  // Every data sheet is there as a PDF, and a click on the button downloads it.
+  const files = [...new Set(Object.values(sheets).map((s) => s.file))];
+  out.sheets = { count: files.length, bad: [] };
+  for (const f of files) {
+    const res = await page.request.get(`${base}/assets/tds/${f}`);
+    if (res.status() !== 200 || !/application\/pdf/.test(res.headers()['content-type'] || '') || (await res.body()).subarray(0, 5).toString() !== '%PDF-') out.sheets.bad.push(f);
+  }
+  const [key, offered] = Object.entries(sheets)[0];
+  await page.goto(`${base}/products/${key}/`, { waitUntil: 'networkidle' });
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), page.click('main a[download]')]);
+  out.sheets.downloads = download.suggestedFilename() === offered.file && page.url() === `${base}/products/${key}/`;
+  out.pass = out.pass && files.length > 0 && !out.sheets.bad.length && out.sheets.downloads;
 
   // The enquiry link fills in the contact form.
   const first = productsOf(data.categories[0])[0];

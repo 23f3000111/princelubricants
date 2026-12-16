@@ -8,7 +8,8 @@
 //     screen, as does the truck on Become a Distributor (a phone shows only the middle of
 //     every banner). The cards the client asked to change (2026-12-14), the M5, the PRINCE BMW
 //     and the speedboat, show their subject whole on Home and the Products page, phone too, and
-//     Home's P-9 card keeps the front of the Aston Martin clear of its edge.
+//     Home's P-9 card keeps the front of the Aston Martin clear of its edge, and Our Company's
+//     AirAsia card the whole A320, nose to tail.
 async (page, base = 'http://127.0.0.1:8765', paths = null) => {
   const PAGES = paths || ['/', '/company/', '/company/airasia/', '/company/china-lubricant-expo-2017/', '/technology/',
     '/technology/p-9-ester/', '/technology/p-10-ester/', '/motorsport/', '/become-a-distributor/', '/contact/', '/faq/',
@@ -36,6 +37,7 @@ async (page, base = 'http://127.0.0.1:8765', paths = null) => {
     // The cards: an <img> cover-fitted at its object-position. The Aston's rear fades into P-9's
     // dark side, so only its front counts, from the front wheel on.
     ['/', 'photo/aston.webp', [0.31, 0.295, 0.848, 0.755], false],
+    ['/company/', 'photo/airasia-a320.webp', [0.02, 0.25, 0.985, 0.67], true],
     ['/', 'photo/cat-passenger-car-card.webp', [0.064, 0.245, 0.937, 0.745], true],
     ['/', 'photo/cat-competition-card.webp', [0.18, 0.2, 0.82, 0.71], true],
     ['/', 'photo/cat-marine-card.webp', [0.03, 0.322, 0.972, 0.694], true],

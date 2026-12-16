@@ -3,7 +3,7 @@ Cuts the site's imagery out of the client's existing banners, and draws the favi
 and the share image.
 
     python tools/build-images.py              everything
-    python tools/build-images.py categories   only the client's own pictures (CATEGORY, CLIENT_WHOLE)
+    python tools/build-images.py categories   only the client's own pictures (CATEGORY, CLIENT_PICTURES)
     python tools/build-images.py drive        only the photographs from the client's Drive (DRIVE)
     python tools/build-images.py stock        only the stock photographs (STOCK)
 
@@ -82,9 +82,16 @@ CATEGORY = {
 # to edge (trees, crowd, kerbs) and weighs 600 KB so; at 2000 px, still wider than a 1920 px
 # screen, and 74 it weighs 400 KB.
 BANNER = {"competition": (2000, 74)}
-# The client's other pictures, whole: name: file in Website Images/
+# The client's other pictures: name: (file in Website Images/, crop box as fractions or None)
 #   aston  the yellow Aston Martin its brief asked for on Home's P-9 card (sent 2026-12-15)
-CLIENT_WHOLE = {"aston": "OEM Sunshine Yellow Performance Car.png"}
+#   airasia-a320  the AirAsia A320 9M-AHL itself in PRINCE livery, for the AirAsia card on Our
+#          Company (2026-12-16), where the model from the launch had stood in. A Planespotters.net
+#          photograph, "Photo Copyright (c) Azimi Iahra": its credit strip is cut off the foot and
+#          the page credits him on the picture instead, as for the other photographs not the client's.
+CLIENT_PICTURES = {
+    "aston": ("OEM Sunshine Yellow Performance Car.png", None),
+    "airasia-a320": ("9m-ahl-airasia-airbus-a320-216_PlanespottersNet_560825_44ae1927a4_o.jpg", (0, 0, 1, 0.9852)),
+}
 
 
 def categories():
@@ -101,8 +108,12 @@ def categories():
         cut = src.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
         cut.thumbnail((1200, 1200), Image.LANCZOS)
         made.append(save_webp(cut, f"cat-{name}-card", quality=80))
-    for name, file in CLIENT_WHOLE.items():
-        made.append(save_webp(opened(file), name, quality=80))
+    for name, (file, box) in CLIENT_PICTURES.items():
+        img = opened(file)
+        if box:
+            w, h = img.size
+            img = img.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
+        made.append(save_webp(img, name, quality=80))
     return made
 
 

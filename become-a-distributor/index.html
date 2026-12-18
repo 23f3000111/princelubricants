@@ -211,21 +211,22 @@
           <p class="footprint">Our international footprint includes <b>the United Kingdom</b>, <b>Australia</b>, <b>China</b>, <b>Mongolia</b>, <b>Saudi Arabia</b>, <b>Oman</b>, <b>India</b>, <b>Vietnam</b>, <b>Thailand</b>, <b>Cambodia</b>, <b>Myanmar</b>, <b>Malaysia</b>, <b>Indonesia</b>, <b>the Philippines</b>, <b>Maldives</b>, <b>Egypt</b>, <b>Ethiopia</b>, <b>Kenya</b>, <b>Papua New Guinea</b>, <b>Fiji</b> and other markets worldwide.</p>
         </div>
 
-        <form class="c-form rv-r" data-enquiry data-subject="Distribution application" action="mailto:info@princelubricants.com" method="post" enctype="text/plain">
+        <form class="c-form rv-r" data-enquiry data-subject="Distribution application" action="../api/enquiry.php" method="post">
+          <input type="hidden" name="form" value="distributor">
           <span class="sec-label">Become a Distributor</span>
           <h2 class="form-title">DISTRIBUTOR <span>APPLICATION</span></h2>
           <div class="f-row">
-            <div class="f-field"><label for="d-company">Company *</label><input id="d-company" name="Company" type="text" autocomplete="organization" required></div>
-            <div class="f-field"><label for="d-name">Contact Name *</label><input id="d-name" name="Contact name" type="text" autocomplete="name" required></div>
+            <div class="f-field"><label for="d-company">Company *</label><input id="d-company" name="company" type="text" autocomplete="organization" maxlength="160" required></div>
+            <div class="f-field"><label for="d-name">Contact Name *</label><input id="d-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
           </div>
           <div class="f-row">
-            <div class="f-field"><label for="d-email">Email *</label><input id="d-email" name="Email" type="email" autocomplete="email" required></div>
-            <div class="f-field"><label for="d-phone">Phone</label><input id="d-phone" name="Phone" type="tel" autocomplete="tel"></div>
+            <div class="f-field"><label for="d-email">Email *</label><input id="d-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+            <div class="f-field"><label for="d-phone">Phone</label><input id="d-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
           </div>
           <div class="f-row">
-            <div class="f-field"><label for="d-country">Country / Territory *</label><input id="d-country" name="Country or territory" type="text" autocomplete="country-name" required></div>
+            <div class="f-field"><label for="d-country">Country / Territory *</label><input id="d-country" name="country" type="text" autocomplete="country-name" maxlength="80" required></div>
             <div class="f-field"><label for="d-type">Business Type *</label>
-              <select id="d-type" name="Business type" required>
+              <select id="d-type" name="business_type" required>
                 <option value="">Choose one</option>
                 <option>Importer</option>
                 <option>Distributor</option>
@@ -234,11 +235,12 @@
               </select>
             </div>
           </div>
-          <div class="f-field"><label for="d-brands">Brands You Currently Carry</label><input id="d-brands" name="Current brands" type="text"></div>
-          <div class="f-field"><label for="d-message">About Your Business</label><textarea id="d-message" name="About the business" rows="5"></textarea></div>
+          <div class="f-field"><label for="d-brands">Brands You Currently Carry</label><input id="d-brands" name="brands" type="text" maxlength="300"></div>
+          <div class="f-field"><label for="d-message">About Your Business</label><textarea id="d-message" name="message" rows="5" maxlength="5000"></textarea></div>
+          <div class="f-hp" aria-hidden="true"><label for="d-website">Leave this field empty</label><input id="d-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn-dark f-submit" type="submit">SEND APPLICATION →</button>
           <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note">Sending opens your email app with the application addressed to info@princelubricants.com.</p>
+          <p class="form-note">Your application is sent to hello@princelubricants.com, and the reply comes to the email address you give.</p>
         </form>
       </div>
     </div>
@@ -294,7 +296,7 @@
         </div>
         <div class="ft-contact">
           <a href="tel:+6591148735">+65 9114 8735</a>
-          <a href="mailto:info@princelubricants.com">info@princelubricants.com</a>
+          <a href="mailto:hello@princelubricants.com">hello@princelubricants.com</a>
         </div>
         <p class="ft-h">Certified</p>
         <div class="ft-certs">

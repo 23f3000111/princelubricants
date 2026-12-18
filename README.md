@@ -8,7 +8,8 @@ documents (November 2026); Industrial and Marine are carried over from the curre
 princelubricants.com, as the client asked, without its metal processing fluids, which the
 client does not want on the site. The client's first round of design amendments
 (5 Oct 2026) is in `docs/content/amendment-1-2026-10-05.md`. There is no framework and no
-build step at deploy time. What is in this folder is the site.
+build step at deploy time. What is in this folder is the site. It went live at
+https://www.princelubricants.com/ in December 2026, on the client's own hosting (see Deploy).
 
 ## Pages
 
@@ -110,9 +111,16 @@ disk.
   phone, a long pair such as "PERFORMANCE FORWARD." used to push its column past the
   screen's edge). `tools/checks/orphans.js` checks every page at five desktop widths, and
   `tools/checks/edges.js` that no text runs off a phone's screen.
-- **Forms.** Contact and Become a Distributor open a mail draft to
-  info@princelubricants.com. To post to a form service instead, set `formEndpoint` in
-  the `SITE` constant near the top of `assets/js/site.js`.
+- **Forms.** Contact and Become a Distributor post to `api/enquiry.php`, which emails every
+  field to hello@princelubricants.com through the hosting's own mail server (PHP's `mail()`,
+  so no password is stored), with the visitor as Reply-To. It refuses another site's posts,
+  bots (a hidden field, a form sent within two seconds) and more than five sends an hour from
+  one address. With JavaScript the form says whether the message went; without it the
+  browser posts and lands on `/thank-you/`. A host without PHP (the GitHub copy) answers
+  without JSON, and there the form opens a mail draft to the same inbox instead.
+  `tools/enquiry.test.js` runs the handler under PHP; `tools/checks/forms.js` sends both
+  forms through it in Chrome (`ENQUIRY_MAIL_DIR=<dir> php -S 127.0.0.1:8771 -t .`, then the
+  check with that base: the mail is written to files there).
 
 ## Build
 
@@ -172,19 +180,53 @@ cars whole in Home's motorsport photograph and the Competition banner.
 
 ## Deploy
 
+- **The live site** (www.princelubricants.com) is on the client's hosting: Apache 2.4 with
+  PHP 8.2, DirectAdmin, the domain's mail on the same server. It went live on 18 December
+  2026. To publish a change:
+  1. `node tools/build.js`, the tests and checks above;
+  2. `node tools/production.js dist` assembles the live copy in `dist/` and packs it into
+     `dist.zip` (both ignored by git): the deployable files, the form handler and the
+     `.htaccess` that `tools/htaccess.js` writes from `vercel.json`;
+  3. in DirectAdmin (Files, then Upload), upload `dist.zip` to domains/princelubricants.com,
+     beside public_html, and extract it into a new folder there (e.g. `new-site-<date>`);
+  4. rename `public_html` to `site-<date>` and the new folder to `public_html`: the site is
+     away for a second, and a file the build no longer has is not left behind. Delete the zip,
+     and the previous folder once the new site is checked.
+  A change to one file can be uploaded straight into public_html instead (the upload
+  overwrites).
+  The `.htaccess` sends every address to https://www. in one step, redirects all 278 pages of
+  the old site, its data sheet folders (`assets/pdf/Sheet_Detail/...`, to the page that
+  lists those products) and the review site's renamed categories to their pages here, serves
+  `404.html` for anything else, and sets the security headers: a Content-Security-Policy that
+  runs only the site's own scripts (the head's one inline line is allowed by its hash, so a
+  change to it needs a new build), HSTS, nosniff, framing by the site alone, and no PHP
+  version in the answers. Pages are revalidated on every visit, style and script hourly,
+  pictures weekly; text is compressed (gzip). `tools/htaccess.test.js` checks that every old
+  page has its rule and that it leads to a page that is there, and that no rule hides a page
+  of the site.
+- **What the launch set on the hosting** (18 December 2026): a full DirectAdmin backup first
+  (`backups/backup-Dec-18-2026-1.tar.zst`, Create/Restore Backups can restore it); the old
+  site kept whole, outside the web, in `domains/princelubricants.com/old-site-2026-12-18`;
+  the domain's PHP from 5.6 to 8.2 (Domain Setup), which the form handler needs; and, in the
+  domain's ModSecurity settings, four of the host's crawler rules skipped, so ChatGPT
+  (1200007, ChatGPT-User; 1200009, OAI-SearchBot), OpenAI's GPTBot (1200004) and ClaudeBot
+  (1200002) can read the site, as `robots.txt` invites them to: the host's firewall
+  (Malware.Expert) otherwise closes the connection on them. It still turns away CCBot,
+  Amazonbot and Bytespider. The form handler counts sends in
+  `domains/princelubricants.com/form-limits`, outside the web.
 - **GitHub Pages.** Every push to `main` runs `.github/workflows/pages.yml`. The workflow
   runs the unit tests and the page checks. Then `node tools/pages.js _site <base>` copies
   the deployable files into `_site/` and publishes them. A project site lives under
   `/<repo>/`, so the script points 404.html's root links at that path. Every other page
-  links relatively and needs no change. The site is live at
-  https://23f3000111.github.io/princelubricants/.
-- **Vercel.** The site also deploys to Vercel as static files at a domain root.
-  `vercel.json` sets trailing-slash URLs and the headers, and holds a permanent redirect for
-  every page of the current princelubricants.com (`pcars.html`, `fs1-0w-30.html` and the
-  rest), which `build-products.py` writes: each product page leads to the same product here
-  or, where the documents renamed or dropped it, to the type that holds its successors. So
-  links and search results that point at the current site keep working when this site
-  replaces it on the same domain. GitHub Pages has no redirects.
+  links relatively and needs no change. It is the review copy since the launch, at
+  https://23f3000111.github.io/princelubricants/: `--noindex` marks every page of it for
+  search engines to leave out, so only www.princelubricants.com is found.
+- **`vercel.json`** is not deployed anywhere now; it is the redirect table. It holds a
+  permanent redirect for every page of the old princelubricants.com (`pcars.html`,
+  `fs1-0w-30.html` and the rest), which `build-products.py` writes: each product page leads to
+  the same product here or, where the documents renamed or dropped it, to the type that holds
+  its successors. `tools/htaccess.js` turns it into the live site's rules, so links and search
+  results that point at the old site keep working. GitHub Pages has no redirects.
 
 Both deployments leave out what `.vercelignore` lists: `tools/`, `partials/`, `docs/`,
 this README, the repository's own files, and the PDFs and folders the client sent, so a
@@ -256,10 +298,13 @@ deployment made from this folder never publishes them.
 | 60 | Ten notes (December 14, later) | Cards: "this boat is too fake, just use speedboat or outboard without prince livery": Marine's card was the client's own wide speedboat for a day (now row 61). "Put real Prince racing car image, potentially the M2": Motorsports' card is the PRINCE BMW 2 Series at the Nürburgring (Drive); its photographs are 960px, too small for a banner, so the banner is the GP3 car at Spa (Drive). "The latest BMW M5 in Speed Yellow": a free-licence photograph of one stood in for a day (now row 61). The Products page now shows each category photograph whole at its own 5:4 shape, so a phone no longer crops it to a narrow band. Company: annual base oil supply volume >35,000 MT, not >40,000 (also `llms.txt`). The international footprint is the client's list: the United Kingdom, Australia, China, Mongolia, Saudi Arabia, Oman, India, Vietnam, Thailand, Cambodia, Myanmar, Malaysia, Indonesia, the Philippines, Maldives, Egypt, Ethiopia, Kenya, Papua New Guinea, Fiji (Company, Become a Distributor, Home's search data, `llms.txt`); the map gains Mongolia ("Add Mongolia"), Cambodia and Myanmar, and loses Bangladesh, which the list leaves out. Marine comes before Industrial everywhere (menu, footer, Home, the Products page). Marine runs MARINO GOLD 4T, MARINO SILVER 4T, then MARINO RACING 4T; the RACING range no longer lists ULTRA-PERFORMANCE 80W-90, which is MARINO GEAR OIL GL-5 80W-90 under another name ("since below gear oil shown"); its page leads there (`DUPLICATES`, `REMOVED` in `build-products.py`). "Where to download the technical data sheet": row 61 |
 | 61 | Data sheets and three pictures (December 15) | "The technical sheets need to be put in all products to download in pdf." 116 sheets came in a Drive folder; 115 are on the site, on 116 product pages (the Powersports DOT 4 page offers Passenger Car's sheet), and the P-9 and P-10 ESTER pages list those of their series where their "Content to come" block waited for them. Each is published as sent, only its document title set (all were titled "PowerPoint Presentation"). **Left out:** SUPER-SHIFT GL-4/GL-4+ SAE 75W-80, whose sheet holds the PRO-SHIFT MTF GL-4 75W-85 text, approvals and figures under its own heading. Two slips to tell the client of, published as they are: the FSe 0W-16 sheet lists ILSAC GF-6A where its heading and text say GF-6B, and the FS1 EUROGEN 5W-30 C3 sheet says "requiring SAE 0W-30" in its Scope of Application. The products still without a sheet are under Placeholders. Pictures, from `Website Images/`: the yellow BMW M5 (Passenger Car), the plain black speedboat (Marine), each on its card, the Products page and its banner, and the yellow Aston Martin (Home's P-9 card). The photo banners no longer zoom 10% past their sides, which cut the boat's bow |
 | 62 | The real AirAsia A320 (December 16) | "Use [this] image in place of the image used in the thumbnail of PRINCE LUBRICANTS × AirAsia": Our Company's AirAsia card shows the A320 9M-AHL itself in PRINCE livery (`Website Images/`), where the model from the launch stood in, whole from nose to tail on every screen (story photographs keep their 3:2 shape on a phone or tablet). It is a Planespotters.net photograph, "Photo Copyright © Azimi Iahra": its credit strip is cut off and the card credits him on the picture. The photograph is his, so the client needs his permission to use it on the live site. The story page itself still opens on the model, as the start of its launch gallery |
+| 63 | Launch (December 17) | "Make the site production ready… the contact and become a distributor form should be working… hello@princelubricants.com". The forms email hello@princelubricants.com from the hosting (Forms above), and every address on the site is hello@ (Contact, footer, search data, `llms.txt`, which also gained a Contact section). Live-site work: the `.htaccess` (Deploy), every one of the old site's 278 pages redirected (`OLD_PAGES` in `build-products.py` adds the 97 front, information, series and article pages to the ranges' 172, and 9 its hosting still served unlinked), the review copy marked noindex, the placeholders taken off the pages (Placeholders), the car finder's inline handler moved into site.js for the Content-Security-Policy, old-site products' search descriptions led by their name. Live on December 18 (Deploy: what the launch set on the hosting): the old site backed up and kept, its data sheet links redirected too, PHP 8.2, ChatGPT's and Claude's crawlers let through the host's firewall; every page, link, file and old address checked on the live site, and a test enquiry sent from each form. Still open: the contact page's address is UOB Plaza 1, 80 Raffles Place, while the client's 2027 data sheets give 9 Raffles Place, #22-01 Republic Plaza: which is current? And the sitemap is to be submitted in Google Search Console, where the domain is already verified (its DNS has Google's TXT record) |
 
 ## Placeholders
 
-Every gap the client still has to fill is a visible, labelled slot in the page:
+What the client still has to send. Until the launch each gap was a labelled slot on its page;
+the live site shows none: a product without a pack shot shows the drawn shape of its pack,
+and the blocks that waited for a story, test data or logos are gone until they come.
 
 - **Pack shots:** Passenger Car: FS1 TECHNICA 0W-30 C2, 5W-30 C4 and 5W-30 A7/B7; FS SUPER
   0W-20 SP-RC and 0W-30 SP-RC; SS SUPER 10W-40; ATF EUROSPEC 7GT FE+; ATF LV and ATF SV
@@ -267,7 +312,7 @@ Every gap the client still has to fill is a visible, labelled slot in the page:
   Vehicle: D1 PLUS 10W-30 and 10W-40. Motorsports and Powersports have them all. PNG on white,
   as the others.
 - **Photography:** the Expo 2017 stand (the Company card and its story page show a stand-in,
-  row 48), and the three gallery photos of the Expo 2017 story page.
+  row 48), and photographs for a gallery on the Expo 2017 story page.
 - **Official marks:** the ISO 9001:2015, API ENERGY, API STARBURST, ACEA and EELQMS logos
   (Company).
 - **Content:** the full AirAsia and Expo 2017 stories, and the P-9 and P-10 test data.

@@ -188,6 +188,14 @@ class Redirects(unittest.TestCase):
         self.assertEqual(self.lead()["/products/marine/marino-ultra-performance-80w-90/"],
                          "/products/marine/marino-gear-oil-gl-5-80w-90/")
 
+    def test_the_current_sites_data_sheets_lead_to_their_products_and_any_other_pdf_to_products(self):
+        lead = self.lead()
+        self.assertEqual(lead["/assets/pdf/Sheet_Detail/MOTORBIKE FORK OIL/:path*"],
+                         "/products/powersports/fork-and-suspension-oils/")
+        sources = list(lead)
+        self.assertEqual(sources[-1], "/assets/pdf/:path*")   # after the folders, which it holds
+        self.assertEqual(lead["/assets/pdf/:path*"], "/products/")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -855,7 +855,12 @@ a.c-value:hover { color: var(--gold-ink); }
 .form-status { font-size: 13.5px; font-weight: 500; line-height: 1.6; color: var(--gold-ink); }
 .form-status:empty { margin-top: -16px; }
 .form-status a { text-decoration: underline; text-underline-offset: 3px; }
+.form-status[data-state="sent"] { padding: 12px 14px; border-radius: 8px; background: #edf7ee; color: #1d5e2a; }
+.form-status[data-state="error"] { padding: 12px 14px; border-radius: 8px; background: #fdeeec; color: #9b2a1c; }
 .form-note { font-size: 12px; line-height: 1.6; color: var(--tg); }
+/* The field only a bot fills in (api/enquiry.php ignores a form that has it): off screen, out of
+   the tab order and hidden from screen readers. */
+.f-hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
 /* Distributor: index.html's partner split, then the markets card beside the application */
 .partner-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
@@ -1180,8 +1185,9 @@ a.c-value:hover { color: var(--gold-ink); }
 
 /* A pack shot the client still has to send: PRINCE's own pack in outline, labelled */
 .pack-slot { position: relative; z-index: 1; display: grid; place-items: center; height: 100%; }
-.pack-outline { width: auto; height: 100%; max-height: 196px; overflow: visible; fill: rgba(184, 134, 11, .07); stroke: rgba(143, 108, 0, .6); stroke-width: 1.4; stroke-dasharray: 5 4; stroke-linejoin: round; }
-.pack-slot .ph-tag { position: absolute; top: 62%; left: 50%; margin: 0; transform: translate(-50%, -50%); white-space: nowrap; }
+/* The drawn shape of a pack whose photograph has not come: a quiet solid silhouette, not a
+   dashed placeholder, so the live site never looks unfinished. */
+.pack-outline { width: auto; height: 100%; max-height: 196px; overflow: visible; fill: rgba(184, 134, 11, .1); stroke: rgba(143, 108, 0, .32); stroke-width: 1.2; stroke-linejoin: round; }
 .pd-pack .pack-outline { height: 400px; max-height: none; stroke-width: 1.1; }
 
 /* Every pack shot stands on cream, never on the dark: a cut-out's edge is lighter or darker
@@ -1205,7 +1211,6 @@ a.c-value:hover { color: var(--gold-ink); }
 .line-up--2 .pack-outline { height: calc(var(--lu, 300px) * .9); }
 .line-up--2 .pack-outline:first-child { margin-right: calc(var(--lu, 300px) * .08); }
 .line-up--outline { position: relative; }
-.line-up--outline .ph-tag { position: absolute; top: 58%; left: 50%; z-index: 1; margin: 0; transform: translate(-50%, -50%); white-space: nowrap; }
 
 /* A product page's notices, as its document sets them, and the other places it is listed */
 .pd-notices { display: grid; gap: 8px; margin: 4px 0 18px; padding: 15px 18px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: rgba(255, 215, 0, .08); }

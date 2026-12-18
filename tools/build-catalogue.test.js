@@ -63,10 +63,10 @@ test('a search description gives up its packs, then its last standards, to stay 
   assert.match(out, /\.$/);
 });
 
-test('a product without a pack shot shows a labelled placeholder, never a broken image', () => {
+test('a product without a pack shot shows the shape of its pack, never a broken image or a placeholder label', () => {
   const html = c.docCard(product(), '../../../', 'x/', 0);
-  assert.match(html, /Pack shot to come/);
-  assert.doesNotMatch(html, /<img/);
+  assert.match(html, /<svg class="pack-outline"/);
+  assert.doesNotMatch(html, /<img|to come|ph-tag/i);
 });
 
 test('a document card lists every line of the document and links once, by its name', () => {

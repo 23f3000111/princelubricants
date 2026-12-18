@@ -28,14 +28,14 @@ jobs:
 
       - name: Test the build tools and check every page
         run: |
-          node --test tools/build.test.js tools/pages.test.js tools/build-catalogue.test.js tools/product-docs.test.js tools/datasheets.test.js
+          node --test tools/build.test.js tools/pages.test.js tools/build-catalogue.test.js tools/product-docs.test.js tools/datasheets.test.js tools/htaccess.test.js tools/enquiry.test.js tools/production.test.js
           node tools/build.js --check
 
       - id: pages
         uses: actions/configure-pages@v6
 
       - name: Assemble the site
-        run: node tools/pages.js _site "${{ steps.pages.outputs.base_path }}"
+        run: node tools/pages.js _site "${{ steps.pages.outputs.base_path }}" --noindex
 
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -2,7 +2,7 @@
 // five pillars, the home card's tagline and small line), a breadcrumb through Our
 // Technology, series cards that open their range in the catalogue and show a real image
 // (no photo slot), sibling links, its series' data sheets as PDF downloads, the labelled
-// placeholder for the test data (the line-up itself now lives in the catalogue), no console
+// no placeholder left on the live site (the line-up itself now lives in the catalogue), no console
 // errors, nothing hidden without JS.
 async (page) => {
   const BASE = 'http://127.0.0.1:8765';
@@ -87,7 +87,7 @@ async (page) => {
       .map((e) => e.tagName + ':' + e.textContent.trim().slice(0, 40)));
     await ctx.close();
     r.pass = r.missing.length === 0 && r.h1.length === 1 && r.h1[0] === spec.h1 && r.crumb &&
-      r.series.length === 0 && r.siblings.length === 0 && r.placeholder && !r.lineupPending &&
+      r.series.length === 0 && r.siblings.length === 0 && !r.placeholder && !r.lineupPending &&
       JSON.stringify(r.sheets.groups) === JSON.stringify(spec.sheets) && r.sheets.there &&
       r.seriesImages.slots === 0 && r.seriesImages.loaded === r.seriesImages.cards && r.consoleErrors.length === 0 && r.noJsHidden.length === 0;
     out[slug] = r;

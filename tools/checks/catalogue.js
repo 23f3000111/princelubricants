@@ -36,7 +36,7 @@ async (page, base = 'http://127.0.0.1:8765') => {
   const wells = () => {
     const imgs = [...document.querySelectorAll('main .pc-card img, main .type-tile img, main .ty-visual img')];
     return {
-      // Every picture has loaded; a type whose pack shots are all still to come shows outlines.
+      // Every picture has loaded; a type whose pack shots have not come shows the packs' shapes.
       images: (imgs.length > 0 || document.querySelectorAll('main .pack-outline').length > 0) && imgs.every((i) => i.complete && i.naturalWidth > 0),
       cropped: [...document.querySelectorAll('.pc-well, .tt-well')].filter((w) => {
         const a = w.getBoundingClientRect();
@@ -141,8 +141,8 @@ async (page, base = 'http://127.0.0.1:8765') => {
           ld: !!ld && ld.name === prod.name && !!ld.image === prod.images.length > 0,
           enquiry: !!enquiry && decodeURIComponent(enquiry.getAttribute('href').split('product=')[1]) === prod.name,
           pdfs: [...document.querySelectorAll('main a[href$=".pdf"]')].map((a) => [a.href, a.hasAttribute('download')]),
-          // Its pack, or the labelled outline while the client still has to send one.
-          image: prod.images.length ? !!img && img.complete && img.naturalWidth > 0 : !!document.querySelector('.pd-pack .pack-outline') && /Pack shot to come/.test(main),
+          // Its pack, or the drawn shape of its pack while the client still has to send one.
+          image: prod.images.length ? !!img && img.complete && img.naturalWidth > 0 : !!document.querySelector('.pd-pack .pack-outline') && !/to come/i.test(main),
           // The whole first section is cream with dark words, under a solid menu bar (the
           // client's note on the DOT 4 page), and the gold of the grade still reads on it.
           cream: (() => {

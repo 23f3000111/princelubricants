@@ -3,3 +3,5 @@ tools/data/
 node_modules/
 _site/
 __pycache__/
+dist/
+dist.zip

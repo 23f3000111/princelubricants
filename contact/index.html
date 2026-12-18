@@ -48,10 +48,10 @@
         "@type": "Organization",
         "@id": "https://www.princelubricants.com/#organization",
         "name": "PRINCE LUBRICANTS",
-        "email": "info@princelubricants.com",
+        "email": "hello@princelubricants.com",
         "telephone": "+65 9114 8735",
         "address": { "@type": "PostalAddress", "streetAddress": "36th Floor, UOB Plaza 1, 80 Raffles Place", "addressLocality": "Singapore", "postalCode": "048624", "addressCountry": "SG" },
-        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "info@princelubricants.com", "telephone": "+65 9114 8735", "areaServed": "Worldwide" }
+        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "hello@princelubricants.com", "telephone": "+65 9114 8735", "areaServed": "Worldwide" }
       }
     },
     {
@@ -152,7 +152,7 @@
           <ul class="c-details">
             <li class="c-item"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><span class="c-label">Address</span><span class="c-value">36th Floor, UOB Plaza 1, 80 Raffles Place, Singapore 048624</span></span></li>
             <li class="c-item"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></span><span><span class="c-label">Phone</span><a class="c-value" href="tel:+6591148735">+65 9114 8735</a></span></li>
-            <li class="c-item"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span><span><span class="c-label">Email</span><a class="c-value" href="mailto:info@princelubricants.com">info@princelubricants.com</a></span></li>
+            <li class="c-item"><span class="c-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span><span><span class="c-label">Email</span><a class="c-value" href="mailto:hello@princelubricants.com">hello@princelubricants.com</a></span></li>
           </ul>
           <div class="c-socials">
             <a class="soc-btn" href="https://www.facebook.com/PrinceLubricants" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3Z" fill="currentColor"/></svg>Facebook</a>
@@ -160,21 +160,22 @@
           </div>
         </div>
 
-        <form class="c-form rv-r" data-enquiry data-subject="Website enquiry" action="mailto:info@princelubricants.com" method="post" enctype="text/plain">
+        <form class="c-form rv-r" data-enquiry data-subject="Website enquiry" action="../api/enquiry.php" method="post">
+          <input type="hidden" name="form" value="contact">
           <span class="sec-label">Send an enquiry</span>
           <h2 class="form-title">PRODUCT ENQUIRIES, TECHNICAL SUPPORT <span>&amp; DISTRIBUTION</span></h2>
           <div class="f-row">
-            <div class="f-field"><label for="c-name">Your Name *</label><input id="c-name" name="Name" type="text" autocomplete="name" required></div>
-            <div class="f-field"><label for="c-company">Company</label><input id="c-company" name="Company" type="text" autocomplete="organization"></div>
+            <div class="f-field"><label for="c-name">Your Name *</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+            <div class="f-field"><label for="c-company">Company</label><input id="c-company" name="company" type="text" autocomplete="organization" maxlength="160"></div>
           </div>
           <div class="f-row">
-            <div class="f-field"><label for="c-email">Email *</label><input id="c-email" name="Email" type="email" autocomplete="email" required></div>
-            <div class="f-field"><label for="c-phone">Phone</label><input id="c-phone" name="Phone" type="tel" autocomplete="tel"></div>
+            <div class="f-field"><label for="c-email">Email *</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+            <div class="f-field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
           </div>
           <div class="f-row">
-            <div class="f-field"><label for="c-country">Country *</label><input id="c-country" name="Country" type="text" autocomplete="country-name" required></div>
+            <div class="f-field"><label for="c-country">Country *</label><input id="c-country" name="country" type="text" autocomplete="country-name" maxlength="80" required></div>
             <div class="f-field"><label for="c-type">Enquiry Type *</label>
-              <select id="c-type" name="Enquiry type" required>
+              <select id="c-type" name="enquiry_type" required>
                 <option value="">Choose one</option>
                 <option>Product enquiry</option>
                 <option>Technical support</option>
@@ -182,10 +183,11 @@
               </select>
             </div>
           </div>
-          <div class="f-field"><label for="c-message">Message *</label><textarea id="c-message" name="Message" rows="5" required></textarea></div>
+          <div class="f-field"><label for="c-message">Message *</label><textarea id="c-message" name="message" rows="5" maxlength="5000" required></textarea></div>
+          <div class="f-hp" aria-hidden="true"><label for="c-website">Leave this field empty</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn-dark f-submit" type="submit">SEND ENQUIRY →</button>
           <p class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-note">Sending opens your email app with the enquiry addressed to info@princelubricants.com.</p>
+          <p class="form-note">Your enquiry is sent to hello@princelubricants.com, and the reply comes to the email address you give.</p>
         </form>
       </div>
     </div>
@@ -241,7 +243,7 @@
         </div>
         <div class="ft-contact">
           <a href="tel:+6591148735">+65 9114 8735</a>
-          <a href="mailto:info@princelubricants.com">info@princelubricants.com</a>
+          <a href="mailto:hello@princelubricants.com">hello@princelubricants.com</a>
         </div>
         <p class="ft-h">Certified</p>
         <div class="ft-certs">

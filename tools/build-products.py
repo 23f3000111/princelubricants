@@ -148,6 +148,82 @@ REMOVED = {"marine/marino-ultra-performance-80w-90": "marine/marino-gear-oil-gl-
 # The categories this site itself has renamed (the review site had them under these names).
 RENAMED = {"motorsport": "competition", "commercial-fleet": "commercial-vehicle", "motorcycle": "powersports"}
 
+# The current site's other pages (its front, information, series and article pages, which the
+# crawl of its ranges does not hold), each to the page here that now covers what it did, so its
+# links and its place in search results carry over at launch. Read from the live site on
+# 2026-12-17: 269 pages, these and the ranges' 172. "" is Home.
+P, PE, CV, PS = "products/passenger-car/", "products/passenger-car/passenger-car-engine-oils/", "products/commercial-vehicle/", "products/powersports/"
+OLD_PAGES = {
+    "index.html": "", "about.html": "company/", "about-company.html": "become-a-distributor/",
+    "about-our-technology-P9.html": "technology/p-9-ester/", "sustainability.html": "technology/",
+    "contact.html": "contact/", "faq.html": "faq/",
+    # The Sharing Hub and its twelve articles (racing oil, emissions, LSPI, HTHS, GF-6, API SP): the
+    # FAQ answers the same questions.
+    "sharing.html": "faq/", **{f"s{n}.html": "faq/" for n in range(1, 13)},
+    # Front pages of the product families.
+    "motor_oil.html": "products/", "gearoil.html": "products/", "mfluid_front.html": "products/",
+    "racing.html": "products/competition/", "atf_front.html": P + "automatic-transmission-fluids/",
+    "industrial_oil.html": "products/industrial/", "mpfluid.html": "products/industrial/",
+    "marine_solution.html": "products/marine/",
+    "pcarinfo.html": P, "ctruckinfo.html": CV, "sportinfo.html": PS, "mspecinfo.html": "products/marine/",
+    "all-fully-syn.html": P,
+    # Series pages.
+    "fs-fs1-ultra.html": P + "flagship-ester-based-engine-oils/#fs1", "fs1-5w-50.html": P + "flagship-ester-based-engine-oils/#fs1",
+    "fse.html": PE + "#fse", "fse-extra-info.html": PE + "#fse", "fs-super.html": PE + "#fs-super",
+    "ss-ss1.html": PE + "#ss1", "ss1-15w-50.html": PE + "#ss1",
+    "m-multigrade.html": PE + "#m1", "m2-10w-30.html": PE + "#m1", "m2-20w-50.html": PE + "#m1",
+    "fs-fs2-performance-extra.html": PE, "fs2-0w-20.html": PE, "fs2-0w-30.html": PE, "fs2-5w-30.html": PE, "fs2-5w-40.html": PE,
+    "fs-fsr-gt-racing.html": "products/competition/racing-engine-oils/",
+    "pro-shift-75w-140.html": "products/competition/racing-gear-axle-and-differential-oils/",
+    "atf.html": P + "automatic-transmission-fluids/", "gear-oil.html": P + "manual-transmission-oils/",
+    "super-shift.html": P + "differential-and-hypoid-gear-oils/", "dura-shift-ls-85w-140.html": P + "differential-and-hypoid-gear-oils/",
+    "brake-fluid.html": P + "brake-and-clutch-fluids/", "coolant.html": P + "antifreeze-and-coolants/",
+    "central-hydraulic-fluid.html": P + "hydraulic-and-power-steering-fluids/", "power-steering-fluid.html": P + "hydraulic-and-power-steering-fluids/",
+    "d1-gold-4x4.html": CV + "signature-ester-based-engine-oils/#d1-gold-4x4", "d1-gold-s.html": CV + "signature-ester-based-engine-oils/#d1-gold",
+    "d1-ss.html": CV + "heavy-duty-engine-oils/#d1", "devo-mix.html": CV + "heavy-duty-engine-oils/#devo",
+    **{f"{p}.html": CV + "heavy-duty-engine-oils/" for p in ("d2-ms", "d2-10w-30", "d2-15w-40", "d2-15w-50", "d2-20w-50",
+                                                           "d3-hdms", "d3-plus-15w-40", "d3-plus-20w-50")},
+    "maxx-gold.html": PS + "motorcycle-engine-oils/#maxx-gold-4t", "maxx-ultra.html": PS + "motorcycle-engine-oils/#maxx-ultra-4t",
+    "maxx-launch.html": PS + "motorcycle-engine-oils/#maxx-launch-4t", "maxx-scooter.html": PS + "scooter-engine-oils/",
+    "powersport-gear-oil.html": PS + "gear-and-drivetrain-lubricants/", "powersport-fork-oil.html": PS + "fork-and-suspension-oils/",
+    "marino-gold.html": "products/marine/#marino-gold-4t", "marino-silver.html": "products/marine/#marino-silver-4t",
+    "marino-racing.html": "products/marine/#marino-racing-4t", "marino-blue.html": "products/marine/#marino-blue-2t",
+    "marino-gear-oil.html": "products/marine/#marine-transmission-specialties",
+    # Industrial and marine oil ranges, by their short names.
+    **{f"{k}.html": f"products/industrial/#{v}" for k, v in (("sbo", "spindle-bearing-oils"), ("ro", "refrigeration-oil"),
+        ("aco", "air-compressor-oil"), ("to", "turbine-oil"), ("hto", "heat-transfer-oil"), ("eio", "electrical-insulating-oil"),
+        ("ho", "hydraulic-oil"), ("go", "gear-oil"))},
+    **{f"{k}.html": "products/industrial/" for k in ("wo", "no", "eso", "qo")},   # metal processing, left out
+    **{f"{k}.html": f"products/marine/#{v}" for k, v in (("co", "cylinder-oils"), ("tpeo", "trunk-piston-engine-oils"),
+        ("sto", "stern-tube-oils"), ("ago", "auxiliary-gear-oils"), ("mto", "turbine-oils"), ("mho", "hydraulic-oils"),
+        ("cmo", "compressor-oils"))},
+    # Nine pages its hosting still served on 2026-12-18 that none of its pages linked to any more
+    # (278 files in all): search results and old bookmarks can still hold them.
+    "about-our-oil.html": "company/", "quality-assurance.html": "company/#quality", "motorsport.html": "motorsport/",
+    "product-all-page4.html": "products/", "ss1-5w-40.html": PE + "#ss1",
+    "marino-gold-25w-40.html": "products/marine/#marino-gold-4t",
+    **{f"marino-silver-{g}.html": "products/marine/#marino-silver-4t" for g in ("10w-30", "10w-40", "25w-50")},
+}
+
+# The current site's data sheets, a folder for each kind of product (read from its hosting on
+# 2026-12-18): a link to one, in a distributor's email or bookmarks, leads to the page that lists
+# those products, where each has its data sheet now. Any other old PDF leads to Products.
+SHEETS = "assets/pdf/Sheet_Detail/"
+OLD_FILES = {
+    SHEETS + "ATF": P + "automatic-transmission-fluids/",
+    SHEETS + "BRAKE FLUID": P + "brake-and-clutch-fluids/",
+    SHEETS + "CAR ENGINE OIL": PE,
+    SHEETS + "Coolant": P + "antifreeze-and-coolants/",
+    SHEETS + "GEAR OIL": P + "differential-and-hypoid-gear-oils/",
+    SHEETS + "MARINE ENGINE OIL": "products/marine/",
+    SHEETS + "MARINE GEAR OIL": "products/marine/#marine-transmission-specialties",
+    SHEETS + "MOTORBIKE ENGINE OIL": PS + "motorcycle-engine-oils/",
+    SHEETS + "MOTORBIKE FORK OIL": PS + "fork-and-suspension-oils/",
+    SHEETS + "MOTORBIKE GEAR OIL": PS + "gear-and-drivetrain-lubricants/",
+    SHEETS + "TRUCK ENGINE OIL": CV + "heavy-duty-engine-oils/",
+    "assets/pdf": "products/",      # last: the folders above go first
+}
+
 # A document's series that the site shows under another title.
 SERIES_TITLES = {"others ATF": "Other ATF, DCT & CVT"}
 
@@ -271,10 +347,16 @@ def redirects(details, old_ranges, new_pages, categories):
         else:
             to = "industrial"   # the ranges the client asked to leave out
         out[f"/{href}"] = f"/products/{to}/"
+    for old, new in OLD_PAGES.items():
+        if f"/{old}" in out:
+            raise SystemExit(f"{old} is both a range or product page and in OLD_PAGES")
+        out[f"/{old}"] = f"/{new}"
     for old, new in REMOVED.items():
         out[f"/products/{old}/"] = f"/products/{new}/"
     for old, new in RENAMED.items():
         out[f"/products/{old}/:path*"] = f"/products/{new}/"
+    for old, new in OLD_FILES.items():
+        out[f"/{old}/:path*"] = f"/{new}"
     return [{"source": k, "destination": v, "permanent": True} for k, v in out.items()]
 
 

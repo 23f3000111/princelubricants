@@ -44,7 +44,7 @@ LONG_EDGE = 1600      # a photograph in the open gallery
 THUMB = (360, 120)    # a thumbnail in its strip: 120 px tall
 COVER = 800           # a card's width
 FEATURE = 1440        # the first card's: it takes four places in the grid
-SKIP = {".git", ".github", "node_modules", "_site", "tools", "docs", "partials"}
+SKIP = {".git", ".github", "node_modules", "_site", "dist", "tools", "docs", "partials"}
 
 # The expand icon of the cards, after the site's line icons.
 ICON_OPEN = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '

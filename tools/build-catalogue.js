@@ -229,8 +229,9 @@ const outline = (kind) => {
   return `<svg class="pack-outline" viewBox="${o.box}" aria-hidden="true"><path fill-rule="evenodd" d="${o.body}"/><path d="${o.cap}"/></svg>`;
 };
 
+// A product whose pack shot has not come: the shape of its pack, drawn, unlabelled on the live site.
 function packSlot(p) {
-  return `<span class="pack-slot">${outline(outlineOf(p))}<span class="ph-tag">Pack shot to come</span></span>`;
+  return `<span class="pack-slot">${outline(outlineOf(p))}</span>`;
 }
 
 const pack = (p, root, cls, lazy) => (p.images.length ? img(p.images[0], root, `${p.name} pack`, cls, lazy) : packSlot(p));
@@ -390,7 +391,10 @@ function productPage(cat, range, p) {
   // Search results cut titles at about 60 characters; a long product name keeps the short brand.
   const full = `${p.name} | PRINCE LUBRICANTS`;
   const title = full.length <= 65 ? full : `${p.name} | PRINCE`;
-  const description = summary(p.intro[0] || `${p.name}, from the ${range.title} range of PRINCE LUBRICANTS.`);
+  // Led by the product's name: the current site gives grades of one range the same words, and a
+  // search result should say which oil it is.
+  const lead = p.intro[0] || `From the ${range.title} range of PRINCE LUBRICANTS.`;
+  const description = summary(lead.toUpperCase().includes(p.name.toUpperCase()) ? lead : `${p.name}: ${lead}`);
   const image = `${ORIGIN}/assets/img/products/${p.images[0]}.webp`;
   const ld = {
     '@context': 'https://schema.org',
@@ -537,7 +541,7 @@ const isOutline = (name) => name in OUTLINES;
 const isJug = (name) => (isOutline(name) ? name === 'jug' : DATA.imageSizes[name][0] / DATA.imageSizes[name][1] > 0.65);
 const lineUp = (info, root, lazy) => {
   const waiting = info.packs.every(isOutline);
-  return `<span class="line-up line-up--${info.packs.length}${info.packs.some(isJug) ? ' line-up--jugs' : ''}${waiting ? ' line-up--outline' : ''}" aria-hidden="true">${info.packs.map((name) => (isOutline(name) ? outline(name) : img(name, root, '', '', lazy))).join('')}${waiting ? `<span class="ph-tag">${info.packs.length > 1 ? 'Pack shots' : 'Pack shot'} to come</span>` : ''}</span>`;
+  return `<span class="line-up line-up--${info.packs.length}${info.packs.some(isJug) ? ' line-up--jugs' : ''}${waiting ? ' line-up--outline' : ''}" aria-hidden="true">${info.packs.map((name) => (isOutline(name) ? outline(name) : img(name, root, '', '', lazy))).join('')}</span>`;
 };
 
 // The document's menu of types, with the page's own type in gold.
@@ -644,7 +648,7 @@ function finderSection(cat) {
         <div class="gold-bar rv"></div>
         <p class="sec-text rv">Type your car's make or model to see the PRINCE products recommended for it in our product documents, and their category.</p>
       </div>
-      <form class="finder rv" role="search" data-scene="carFinder" onsubmit="return false">
+      <form class="finder rv" role="search" data-scene="carFinder">
         <label class="sr-only" for="car">Your car's make or model</label>
         <span class="finder-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
         <input id="car" type="search" list="car-makes" placeholder="Your car, e.g. Toyota Camry" autocomplete="off" spellcheck="false">

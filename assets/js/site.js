@@ -36,9 +36,8 @@
   // Page scenes register here by name and run for each [data-scene="name"] element.
   const SCENES = {};
 
-  // Where enquiries go. Set formEndpoint to a form service URL and the forms post there;
-  // while it is empty they open a mail draft to the company inbox instead.
-  const SITE = { email: 'info@princelubricants.com', formEndpoint: '' };
+  // The company inbox: where the forms' messages go, and the address offered if one fails.
+  const SITE = { email: 'hello@princelubricants.com' };
 
   /* Double-click preview from disk: under file: a folder link opens a folder listing,
      so point it at that folder's index.html. Served, nothing changes. */
@@ -576,6 +575,9 @@
      products whose specifications in the product document name that make, with the
      specification and the product's category. The data is in the page (build-catalogue.js). */
   SCENES.carFinder = (form) => {
+    // The search answers as it is typed; Enter sends nothing. (Not an onsubmit attribute: the
+    // site's Content-Security-Policy runs no inline script.)
+    form.addEventListener('submit', (e) => e.preventDefault());
     const sec = form.closest('section');
     const data = JSON.parse($('#car-finder', sec).textContent);
     const input = $('input', form);
@@ -688,44 +690,63 @@
     d.addEventListener('visibilitychange', start);
   };
 
-  /* Enquiry and application forms. The browser's own validation runs first: the submit
-     event only fires once every required field is filled. With an endpoint the form posts
-     there; without one it writes a link to a mail draft holding every filled field into
-     the status line and follows it, so the link stays there if no mail app answers.
-     Without JavaScript the form's own mailto: action does the same, more plainly. */
+  /* Enquiry and application forms. The browser's own validation runs first: the submit event
+     only fires once every required field is filled. The form posts to the site's mail handler
+     (its action, api/enquiry.php), with how long the page has been open, and says whether the
+     message went. A host without the handler (the review copy on GitHub Pages) answers without
+     JSON: there the form writes a link to a mail draft holding every filled field into the
+     status line and follows it, so the link stays if no mail app answers. Without JavaScript
+     the browser posts the form itself, and the handler sends the visitor to the thank-you page. */
   function forms() {
+    const OWN = new Set(['form', 'website', 'elapsed']);
     for (const form of $$('form[data-enquiry]')) {
       const status = $('.form-status', form);
       const button = $('[type="submit"]', form);
-      const say = (...parts) => { if (status) status.replaceChildren(...parts); };
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (SITE.formEndpoint) {
-          say('Sending…');
-          if (button) button.disabled = true;
-          try {
-            const res = await fetch(SITE.formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            form.reset();
-            say('Thank you. Your message has been sent.');
-          } catch (err) {
-            say(`Sorry, the message could not be sent. Please email ${SITE.email}.`);
-          } finally {
-            if (button) button.disabled = false;
-          }
-          return;
-        }
-        const body = Array.from(new FormData(form))
-          .map(([name, value]) => [name, String(value).trim()])
-          .filter(([, value]) => value)
-          .map(([name, value]) => `${name}: ${value}`)
+      const opened = Date.now();
+      const say = (state, ...parts) => {
+        if (!status) return;
+        status.dataset.state = state;
+        status.replaceChildren(...parts);
+      };
+      // Every filled field under its label, in a mail draft to the inbox.
+      const draft = () => {
+        const body = $$('input, select, textarea', form)
+          .filter((c) => c.name && !OWN.has(c.name) && c.type !== 'hidden' && String(c.value).trim())
+          .map((c) => {
+            const label = c.id && form.querySelector(`label[for="${c.id}"]`);
+            return `${label ? label.textContent.replace(/\s*\*\s*$/, '').trim() : c.name}: ${String(c.value).trim()}`;
+          })
           .join('\r\n');
         const subject = form.dataset.subject || 'Website enquiry';
-        const draft = d.createElement('a');
-        draft.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        draft.textContent = 'open the draft';
-        say('Your email app is opening with the message ready to send. If nothing happens, ', draft, ` or write to ${SITE.email}.`);
-        draft.click();
+        const link = d.createElement('a');
+        link.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        link.textContent = 'open the draft';
+        say('draft', 'Your email app is opening with the message ready to send. If nothing happens, ', link, ` or write to ${SITE.email}.`);
+        link.click();
+      };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        data.set('elapsed', String(Date.now() - opened));
+        const email = String(data.get('email') || '').trim();
+        say('busy', 'Sending…');
+        if (button) button.disabled = true;
+        try {
+          const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+          const json = /json/.test(res.headers.get('content-type') || '') ? await res.json().catch(() => null) : null;
+          if (!json) {
+            draft();
+          } else if (json.ok) {
+            form.reset();
+            say('sent', `Thank you. Your message has been sent to PRINCE LUBRICANTS, and the reply will come to ${email}.`);
+          } else {
+            say('error', json.error || `Sorry, the message could not be sent. Please write to ${SITE.email}.`);
+          }
+        } catch (err) {
+          say('error', `Sorry, the message could not be sent. Please check your connection, or write to ${SITE.email}.`);
+        } finally {
+          if (button) button.disabled = false;
+        }
       });
     }
   }

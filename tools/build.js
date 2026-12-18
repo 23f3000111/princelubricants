@@ -20,7 +20,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'https://www.princelubricants.com';
 const PARTIALS = ['head', 'header', 'footer', 'cta'];
-const SKIP_DIRS = new Set(['.git', '.superpowers', 'node_modules', 'docs', 'tools', 'partials', 'assets']);
+const SKIP_DIRS = new Set(['.git', '.superpowers', 'node_modules', 'docs', 'tools', 'partials', 'assets', 'dist', '_site']);
 // A URL scheme (https:, mailto:, tel:, data:) or protocol-relative: not ours to check.
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
 const NOINDEX = /<meta name="robots" content="[^"]*noindex/;

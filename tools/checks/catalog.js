@@ -74,19 +74,18 @@ async (page) => {
       return { id: c.id, intro: (s.querySelector('.cat-intro')?.textContent.trim().split(/\s+/).length || 0) >= 20,
         ranges: JSON.stringify(got) === JSON.stringify(want), browse: !!browse && /Browse Products/i.test(browse.textContent) };
     }), catalogue.categories);
-    r.total = await page.evaluate(() => document.querySelector('.cat-total')?.textContent.replace(/\s+/g, ' ').trim());
+    // No count of products anywhere ("remove all the numbers", the client, December 2026).
+    r.counted = await page.evaluate(() => /\b\d+\s+(products|ranges|categories)\b/i.test(document.querySelector('main').textContent));
     r.consoleErrors = [...errors];
     r.landing = await landing('/products/', 'marine');
     r.noJsHidden = await noJs('/products/');
     const wantOrder = ['passenger-car', 'competition', 'commercial-vehicle', 'powersports', 'marine', 'industrial'];
     const wantSeries = { 'passenger-car': ['FS1 SERIES', 'FS1 EUROGEN SERIES', 'FS1 TECHNICA SERIES'], competition: ['FSR SERIES'],
       'commercial-vehicle': ['D1 GOLD 4X4 SERIES', 'D1 GOLD SERIES'], powersports: ['MAXX GOLD 4T SERIES', 'MAXX GOLD 2T'], marine: [], industrial: [] };
-    // A product listed in a second category is counted once, where its page is.
-    const pages = catalogue.categories.flatMap((c) => (c.types ? c.types.flatMap((t) => t.ranges) : c.ranges)).flatMap((x) => x.products).filter((p) => !p.page).length;
     r.pass = r.missing.length === 0 && r.h1.length === 1 && r.h1[0] === 'FROM RACE TO ROAD. INDUSTRY TO SEA.' &&
       JSON.stringify(r.order) === JSON.stringify(wantOrder) && JSON.stringify(r.chips) === JSON.stringify(wantOrder.map((i) => `#${i}`)) &&
       JSON.stringify(r.seriesWhere) === JSON.stringify(wantSeries) && !r.placeholder &&
-      r.categories.every((c) => c.intro && c.ranges && c.browse) && new RegExp(`^${pages} products`).test(r.total || '') &&
+      r.categories.every((c) => c.intro && c.ranges && c.browse) && !r.counted &&
       r.landing.headingTop >= r.landing.coveredTo && r.consoleErrors.length === 0 && r.noJsHidden.length === 0;
     out.products = r;
     out.pass = out.pass && r.pass;

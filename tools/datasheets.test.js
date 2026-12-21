@@ -12,7 +12,8 @@ const SHEETS = JSON.parse(read('docs/content/data-sheets.json'));
 const DATA = JSON.parse(read('docs/content/products.json'));
 const pages = DATA.categories.flatMap((c) => (c.types || [c]).flatMap((o) => o.ranges).flatMap((r) => r.products)
   .filter((p) => !p.page).map((p) => ({ key: `${c.id}/${p.id}`, p })));
-const links = (html) => [...html.matchAll(/<a [^>]*href="([^"]*\.pdf)"([^>]*)>/g)].map((m) => ({ href: m[1], rest: m[2] }));
+// A page's data sheet links (its series' poster is a PDF too, in assets/posters/).
+const links = (html) => [...html.matchAll(/<a [^>]*href="([^"]*assets\/tds\/[^"]*\.pdf)"([^>]*)>/g)].map((m) => ({ href: m[1], rest: m[2] }));
 
 test('every sheet is a PDF, and no PDF is there that no page offers', () => {
   const offered = new Set(Object.values(SHEETS).map((s) => s.file));

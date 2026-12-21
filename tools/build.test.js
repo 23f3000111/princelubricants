@@ -79,3 +79,20 @@ test('sitemap lists absolute URLs without lastmod', () => {
   assert.match(xml, /<loc>https:\/\/www\.princelubricants\.com\/company\/<\/loc>/);
   assert.doesNotMatch(xml, /lastmod/);
 });
+
+test("the sitemap lists each page's pictures for image search, and a page without any plainly", () => {
+  const xml = b.sitemap([{ url: '/products/x/', images: ['https://www.princelubricants.com/assets/img/products/a.webp'] }, { url: '/faq/', images: [] }]);
+  assert.match(xml, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
+  assert.match(xml, /<url><loc>https:\/\/www\.princelubricants\.com\/products\/x\/<\/loc>\n {4}<image:image><image:loc>https:\/\/www\.princelubricants\.com\/assets\/img\/products\/a\.webp<\/image:loc><\/image:image>\n {2}<\/url>/);
+  assert.match(xml, /<url><loc>https:\/\/www\.princelubricants\.com\/faq\/<\/loc><\/url>/);
+});
+
+test("a page's pictures are its packs, posters and photographs, from src, srcset and og:image, never its logo", () => {
+  const html = `<meta property="og:image" content="https://www.princelubricants.com/assets/img/products/p.webp">
+<img src="../assets/img/brand/logo.png" alt="">
+<img src="../assets/posters/x-sm.webp" srcset="../assets/posters/x-sm.webp 480w, ../assets/posters/x.jpg 1240w" alt="">
+<img src="../assets/img/photo/lab.webp" alt=""><img src="data:image/gif;base64,R0lGOD" alt="">`;
+  assert.deepEqual(b.pageImages('downloads/index.html', html), [
+    'https://www.princelubricants.com/assets/posters/x-sm.webp', 'https://www.princelubricants.com/assets/posters/x.jpg',
+    'https://www.princelubricants.com/assets/img/photo/lab.webp', 'https://www.princelubricants.com/assets/img/products/p.webp']);
+});

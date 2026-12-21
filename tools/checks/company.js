@@ -1,5 +1,5 @@
 // Our Company checks: doc copy verbatim in the served HTML, the anchors the header links
-// to, the five proof counters, the story links, the map's 20 markets and hub with arcs
+// to, the five proof figures, the story links, the map's 20 markets and hub with arcs
 // that draw in, no console errors, and nothing hidden without JavaScript.
 async (page) => {
   const BASE = 'http://127.0.0.1:8765';
@@ -67,7 +67,7 @@ async (page) => {
   await page.waitForTimeout(700);
   await page.evaluate(() => document.querySelector('.chain')?.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(2600);
-  r.counters = await page.evaluate(() => [...document.querySelectorAll('.chain [data-count]')].map((e) => e.textContent.trim()));
+  r.counters = await page.evaluate(() => [...document.querySelectorAll('.chain [data-figure]')].map((e) => e.textContent.trim()));
 
   await page.evaluate(() => document.querySelector('.map-wrap')?.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(3200);

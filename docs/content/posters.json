@@ -1,0 +1,1750 @@
+{
+ "posters": [
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "flagship-ester-based-engine-oils",
+   "typeTitle": "Flagship Ester Based Engine Oils",
+   "range": "fs1",
+   "title": "FS1",
+   "generic": false,
+   "kind": "P-9 Ester-Based Fully Synthetic Engine Oil",
+   "line": "Infused with P-9 Ester to shield your engine from heat, mechanical shear, friction and wear while delivering unrivalled cleaning power and consistent high and low temperature performance.",
+   "grades": [
+    "0W-30",
+    "0W-40",
+    "5W-30",
+    "5W-40"
+   ],
+   "standards": [
+    "API SP-Approved",
+    "API CF",
+    "ACEA A3/B4",
+    "API SP"
+   ],
+   "sizes": [
+    "1L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/fs1-0w-30",
+    "passenger-car/fs1-0w-40",
+    "passenger-car/fs1-5w-30",
+    "passenger-car/fs1-5w-40"
+   ],
+   "page": "/products/passenger-car/flagship-ester-based-engine-oils/#fs1",
+   "name": "prince-fs1-poster",
+   "pdf": "prince-fs1-poster.pdf",
+   "jpg": "prince-fs1-poster.jpg",
+   "preview": "prince-fs1-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 403,
+   "jpgKb": 258
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "flagship-ester-based-engine-oils",
+   "typeTitle": "Flagship Ester Based Engine Oils",
+   "range": "fs1-eurogen",
+   "title": "FS1 EUROGEN",
+   "generic": false,
+   "kind": "P-9 Ester-Based Fully Synthetic Engine Oil",
+   "line": "Built for the current and emerging European engines, combining P-9 Ester strength with advanced protection and precision cleaning for high efficiency and low-emission performance.",
+   "grades": [
+    "0W-20",
+    "0W-30",
+    "5W-30",
+    "5W-40"
+   ],
+   "standards": [
+    "API SP",
+    "API CF",
+    "ACEA C6",
+    "ACEA C3"
+   ],
+   "sizes": [
+    "1L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/fs1-eurogen-0w-20-c6-c5",
+    "passenger-car/fs1-eurogen-0w-30-c3",
+    "passenger-car/fs1-eurogen-5w-30-c3",
+    "passenger-car/fs1-eurogen-5w-40-c3"
+   ],
+   "page": "/products/passenger-car/flagship-ester-based-engine-oils/#fs1-eurogen",
+   "name": "prince-fs1-eurogen-poster",
+   "pdf": "prince-fs1-eurogen-poster.pdf",
+   "jpg": "prince-fs1-eurogen-poster.jpg",
+   "preview": "prince-fs1-eurogen-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 405,
+   "jpgKb": 273
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "passenger-car-engine-oils",
+   "typeTitle": "Passenger Car Engine Oils",
+   "range": "fse",
+   "title": "FSe",
+   "generic": false,
+   "kind": "Fully Synthetic Engine Oil",
+   "line": "Designed for today’s and tomorrow’s hybrid gasoline engines, delivering low-friction energy efficiency, LSPI protection, and lasting shield during frequent starts and idling in urban driving cycles.",
+   "grades": [
+    "0W-16",
+    "0W-20",
+    "0W-30",
+    "5W-20",
+    "5W-30"
+   ],
+   "standards": [
+    "API SP-RC",
+    "ILSAC GF-6B",
+    "Ford WSS-M2C947-A",
+    "Ford WSS-M2C947-B1",
+    "Ford WSS-M2C953-A",
+    "Ford WSS-M2C953-B1"
+   ],
+   "sizes": [
+    "1L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/fse-0w-16-gf-6b",
+    "passenger-car/fse-0w-20-gf-6a",
+    "passenger-car/fse-0w-30-gf-6a",
+    "passenger-car/fse-5w-20-gf-6a",
+    "passenger-car/fse-5w-30-gf-6a"
+   ],
+   "page": "/products/passenger-car/passenger-car-engine-oils/#fse",
+   "name": "prince-fse-poster",
+   "pdf": "prince-fse-poster.pdf",
+   "jpg": "prince-fse-poster.jpg",
+   "preview": "prince-fse-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 392,
+   "jpgKb": 259
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "passenger-car-engine-oils",
+   "typeTitle": "Passenger Car Engine Oils",
+   "range": "fs-super",
+   "title": "FS SUPER",
+   "generic": false,
+   "kind": "Fully Synthetic Engine Oil",
+   "line": "Crafted to deliver solid all-around performance, outstanding protection, and fuel-efficient value, this fully synthetic formulation offers a trusted balance of engine cleanliness and reliability.",
+   "grades": [
+    "0W-20",
+    "0W-30",
+    "0W-30 A5/B5",
+    "5W-30 A5/B5",
+    "5W-30",
+    "5W-40"
+   ],
+   "standards": [
+    "API SP-RC",
+    "GM dexos™1 Gen3",
+    "ILSAC GF-6A",
+    "API SP",
+    "ACEA A5/B5",
+    "Asian Vehicles"
+   ],
+   "sizes": [
+    "1L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/fs-super-0w-20-sp-rc",
+    "passenger-car/fs-super-0w-30-sp-rc",
+    "passenger-car/fs-super-0w-30-a5-b5",
+    "passenger-car/fs-super-5w-30-a5-b5",
+    "passenger-car/fs-super-5w-30-sp",
+    "passenger-car/fs-super-5w-40-sp"
+   ],
+   "page": "/products/passenger-car/passenger-car-engine-oils/#fs-super",
+   "name": "prince-fs-super-poster",
+   "pdf": "prince-fs-super-poster.pdf",
+   "jpg": "prince-fs-super-poster.jpg",
+   "preview": "prince-fs-super-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 405,
+   "jpgKb": 278
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "passenger-car-engine-oils",
+   "typeTitle": "Passenger Car Engine Oils",
+   "range": "ss1",
+   "title": "SS1",
+   "generic": false,
+   "kind": "Synthetic Engine Oil",
+   "line": "Leading-edge synthetic technology designed to safeguard hardworking engine components, reduce friction, combat wear, and support cleaner, more efficient operation.",
+   "grades": [
+    "FUEL ECONOMY 5W-30",
+    "FUEL ECONOMY 10W-30",
+    "10W-40"
+   ],
+   "standards": [
+    "API SP-RC",
+    "Chrysler MS-6395",
+    "GM 6094M",
+    "ILSAC GF-6A",
+    "API SP",
+    "API CF"
+   ],
+   "sizes": [
+    "1L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/ss1-fuel-economy-5w-30",
+    "passenger-car/ss1-fuel-economy-10w-30",
+    "passenger-car/ss1-10w-40"
+   ],
+   "page": "/products/passenger-car/passenger-car-engine-oils/#ss1",
+   "name": "prince-ss1-poster",
+   "pdf": "prince-ss1-poster.pdf",
+   "jpg": "prince-ss1-poster.jpg",
+   "preview": "prince-ss1-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 423,
+   "jpgKb": 269
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "passenger-car-engine-oils",
+   "typeTitle": "Passenger Car Engine Oils",
+   "range": "m1",
+   "title": "M1",
+   "generic": false,
+   "kind": "Premium Mineral Engine Oil",
+   "line": "Reliable conventional oil solutions formulated to resist corrosion, reduce wear, control sludge, and maintain stable engine operation in standard operating conditions.",
+   "grades": [
+    "10W-30",
+    "15W-40"
+   ],
+   "standards": [
+    "API SN/CF",
+    "ACEA A3/B4"
+   ],
+   "sizes": [
+    "1L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/m1-10w-30",
+    "passenger-car/m1-15w-40"
+   ],
+   "page": "/products/passenger-car/passenger-car-engine-oils/#m1",
+   "name": "prince-m1-poster",
+   "pdf": "prince-m1-poster.pdf",
+   "jpg": "prince-m1-poster.jpg",
+   "preview": "prince-m1-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 427,
+   "jpgKb": 257
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "automatic-transmission-fluids",
+   "typeTitle": "Automatic Transmission Fluids (ATF)",
+   "range": "atf-eurospec",
+   "title": "ATF EUROSPEC",
+   "generic": false,
+   "kind": "ATF",
+   "line": "",
+   "grades": [
+    "9HP",
+    "8HP",
+    "8AT AW-2",
+    "9GT",
+    "7GT FE+",
+    "7GT"
+   ],
+   "standards": [
+    "Acura/Honda ATF Type 3.1 (08200-9017)",
+    "Audi/VW G 065 162 A2",
+    "Fiat 9.55550-AV5",
+    "Aston Martin FD33-19A509-AA",
+    "Audi/VW G 060 162 A1",
+    "Audi/VW G 060 162 A2"
+   ],
+   "sizes": [
+    "1L",
+    "20L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/atf-eurospec-9hp",
+    "passenger-car/atf-eurospec-8hp",
+    "passenger-car/atf-eurospec-8at-aw-2",
+    "passenger-car/atf-eurospec-9gt",
+    "passenger-car/atf-eurospec-7gt-fe-plus",
+    "passenger-car/atf-eurospec-7gt"
+   ],
+   "page": "/products/passenger-car/automatic-transmission-fluids/#atf-eurospec",
+   "name": "prince-atf-eurospec-poster",
+   "pdf": "prince-atf-eurospec-poster.pdf",
+   "jpg": "prince-atf-eurospec-poster.jpg",
+   "preview": "prince-atf-eurospec-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 383,
+   "jpgKb": 270
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "automatic-transmission-fluids",
+   "typeTitle": "Automatic Transmission Fluids (ATF)",
+   "range": "other-atf-dct-and-cvt",
+   "title": "OTHER ATF, DCT & CVT",
+   "generic": false,
+   "kind": "ATF",
+   "line": "",
+   "grades": [
+    "ATF 10 MERCON ULV",
+    "ATF 6 MERCON LV DEXRON VI",
+    "ATF LV MULTI-VEHICLE",
+    "ATF SV MULTI-VEHICLE",
+    "ATF 3H",
+    "DCT MAGNA LV",
+    "DCT PLUS",
+    "CVT FE"
+   ],
+   "standards": [
+    "Ford MERCON ULV",
+    "Ford XT-12-QULV",
+    "Ford WSS-M2C949-A",
+    "Ford MERCON LV",
+    "GM DEXRON VI",
+    "JASO M315 1A-LV"
+   ],
+   "sizes": [
+    "1L",
+    "20L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "passenger-car/atf-10-mercon-ulv",
+    "passenger-car/atf-6-mercon-lv-dexron-vi",
+    "passenger-car/atf-lv-multi-vehicle",
+    "passenger-car/atf-sv-multi-vehicle",
+    "passenger-car/atf-3h",
+    "passenger-car/dct-magna-lv",
+    "passenger-car/dct-plus",
+    "passenger-car/cvt-fe"
+   ],
+   "page": "/products/passenger-car/automatic-transmission-fluids/#other-atf-dct-and-cvt",
+   "name": "prince-other-atf-dct-and-cvt-poster",
+   "pdf": "prince-other-atf-dct-and-cvt-poster.pdf",
+   "jpg": "prince-other-atf-dct-and-cvt-poster.jpg",
+   "preview": "prince-other-atf-dct-and-cvt-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 377,
+   "jpgKb": 274
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "manual-transmission-oils",
+   "typeTitle": "Manual Transmission Oils",
+   "range": "mtf",
+   "title": "MTF",
+   "generic": false,
+   "kind": "MTF",
+   "line": "",
+   "grades": [
+    "PRO-SHIFT MTF 75W",
+    "PRO-SHIFT MTF 75W-80",
+    "PRO-SHIFT MTF 75W-85"
+   ],
+   "standards": [
+    "API GL-4",
+    "BMW MTF LT-3",
+    "BOT 270A (Graziano Transaxles)",
+    "BMW MTF LT-2",
+    "BMW MTF LT-4",
+    "Alfa Romeo MS.90030-M2"
+   ],
+   "sizes": [
+    "1L",
+    "20L"
+   ],
+   "products": [
+    "passenger-car/pro-shift-mtf-gl-4-75w",
+    "passenger-car/pro-shift-mtf-gl-4-75w-80",
+    "passenger-car/pro-shift-mtf-gl-4-75w-85"
+   ],
+   "page": "/products/passenger-car/manual-transmission-oils/#mtf",
+   "name": "prince-mtf-poster",
+   "pdf": "prince-mtf-poster.pdf",
+   "jpg": "prince-mtf-poster.jpg",
+   "preview": "prince-mtf-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 318,
+   "jpgKb": 215
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "differential-and-hypoid-gear-oils",
+   "typeTitle": "Differential & Hypoid Gear Oils",
+   "range": "products",
+   "title": "SUPER-SHIFT",
+   "generic": false,
+   "kind": "Gear Oil",
+   "line": "",
+   "grades": [
+    "GL-4/GL-4+ 75W-80",
+    "GL-4/GL-5 75W-90",
+    "75W-90",
+    "+LSD 75W-90",
+    "+LSD 75W-140",
+    "80W-90",
+    "+LSD 80W-90",
+    "+LSD 85W-90",
+    "85W-90"
+   ],
+   "standards": [
+    "BMW MTF LT-2",
+    "BMW MTF LT-3",
+    "BMW MTF LT-4",
+    "API GL-4",
+    "API GL-5",
+    "API MT-1"
+   ],
+   "sizes": [
+    "1L",
+    "20L",
+    "4L"
+   ],
+   "products": [
+    "passenger-car/super-shift-gl-4-gl-4-plus-75w-80",
+    "passenger-car/super-shift-gl-4-gl-5-75w-90",
+    "passenger-car/super-shift-gl-5-75w-90",
+    "passenger-car/super-shift-gl-5-plus-lsd-75w-90",
+    "passenger-car/super-shift-gl-5-plus-lsd-75w-140",
+    "passenger-car/super-shift-gl-5-80w-90",
+    "passenger-car/super-shift-gl-5-plus-lsd-80w-90",
+    "passenger-car/super-shift-gl-5-plus-lsd-85w-90",
+    "passenger-car/super-shift-gl-5-85w-90"
+   ],
+   "page": "/products/passenger-car/differential-and-hypoid-gear-oils/",
+   "name": "prince-super-shift-poster",
+   "pdf": "prince-super-shift-poster.pdf",
+   "jpg": "prince-super-shift-poster.jpg",
+   "preview": "prince-super-shift-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 357,
+   "jpgKb": 256
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "hydraulic-and-power-steering-fluids",
+   "typeTitle": "Hydraulic & Power Steering Fluids",
+   "range": "products",
+   "title": "HYDRAULIC & POWER STEERING FLUIDS",
+   "generic": true,
+   "kind": "Premium Mineral Hydraulic Fluid",
+   "line": "",
+   "grades": [
+    "CENTRAL HYDRAULIC FLUID CHF 11S",
+    "POWER STEERING FLUID",
+    "POWER STEERING FLUID WITH STOP LEAK"
+   ],
+   "standards": [
+    "Ford WSS-M2C204-A",
+    "MB 345.0",
+    "PSA S71 2710",
+    "Ford ESP-M2C138-CJ",
+    "Ford ESP-M2C166-H",
+    "Ford MERCON"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "passenger-car/central-hydraulic-fluid-chf-11s",
+    "passenger-car/power-steering-fluid",
+    "passenger-car/power-steering-fluid-with-stop-leak"
+   ],
+   "page": "/products/passenger-car/hydraulic-and-power-steering-fluids/",
+   "name": "prince-passenger-car-hydraulic-and-power-steering-fluids-poster",
+   "pdf": "prince-passenger-car-hydraulic-and-power-steering-fluids-poster.pdf",
+   "jpg": "prince-passenger-car-hydraulic-and-power-steering-fluids-poster.jpg",
+   "preview": "prince-passenger-car-hydraulic-and-power-steering-fluids-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 330,
+   "jpgKb": 251
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "brake-and-clutch-fluids",
+   "typeTitle": "Brake & Clutch Fluids",
+   "range": "products",
+   "title": "BRAKE & CLUTCH FLUID",
+   "generic": false,
+   "kind": "Non-Silicone Brake Fluid",
+   "line": "",
+   "grades": [
+    "DOT 5.1",
+    "DOT 4",
+    "DOT 3"
+   ],
+   "standards": [
+    "FMVSS 116 DOT 5.1",
+    "ISO 4925 Class 5.1",
+    "SAE J1703",
+    "FMVSS 116 DOT 4",
+    "ISO 4925 Class 4",
+    "FMVSS 116 DOT 3"
+   ],
+   "sizes": [
+    "0.5L",
+    "1L"
+   ],
+   "products": [
+    "passenger-car/brake-and-clutch-fluid-dot-5-1",
+    "passenger-car/brake-and-clutch-fluid-dot-4",
+    "passenger-car/brake-and-clutch-fluid-dot-3"
+   ],
+   "page": "/products/passenger-car/brake-and-clutch-fluids/",
+   "name": "prince-brake-and-clutch-fluid-poster",
+   "pdf": "prince-brake-and-clutch-fluid-poster.pdf",
+   "jpg": "prince-brake-and-clutch-fluid-poster.jpg",
+   "preview": "prince-brake-and-clutch-fluid-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 356,
+   "jpgKb": 244
+  },
+  {
+   "category": "passenger-car",
+   "categoryName": "Passenger Car",
+   "type": "antifreeze-and-coolants",
+   "typeTitle": "Antifreeze & Coolants",
+   "range": "products",
+   "title": "50/50 ANTIFREEZE/COOLANT",
+   "generic": false,
+   "kind": "Ethylene Glycol-Based Coolant",
+   "line": "",
+   "grades": [
+    "G11 −37°C",
+    "G12/G12+ −37°C",
+    "G12++/G13 −37°C",
+    "G12 EVO −37°C"
+   ],
+   "standards": [
+    "ASTM D3306",
+    "ASTM D4985",
+    "BMW GS 94000",
+    "ASTM D6210",
+    "Cummins CES 14603",
+    "AS 2108:2004"
+   ],
+   "sizes": [
+    "1L",
+    "4L",
+    "20L"
+   ],
+   "products": [
+    "passenger-car/50-50-antifreeze-coolant-g11",
+    "passenger-car/50-50-antifreeze-coolant-g12-g12-plus",
+    "passenger-car/50-50-antifreeze-coolant-g12-plus-plus-g13",
+    "passenger-car/50-50-antifreeze-coolant-g12-evo"
+   ],
+   "page": "/products/passenger-car/antifreeze-and-coolants/",
+   "name": "prince-50-50-antifreeze-coolant-poster",
+   "pdf": "prince-50-50-antifreeze-coolant-poster.pdf",
+   "jpg": "prince-50-50-antifreeze-coolant-poster.jpg",
+   "preview": "prince-50-50-antifreeze-coolant-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 392,
+   "jpgKb": 271
+  },
+  {
+   "category": "competition",
+   "categoryName": "Motorsports",
+   "type": "racing-engine-oils",
+   "typeTitle": "Racing Engine Oils",
+   "range": "products",
+   "title": "FSR",
+   "generic": false,
+   "kind": "VHVI Group IV PAO + Group V Ester-Based 100% Synthetic Motor Oil",
+   "line": "",
+   "grades": [
+    "5W-40",
+    "10W-40",
+    "GT ENDURANCE 10W-50",
+    "GT ENDURANCE 15W-50",
+    "GT EXTREME 10W-60"
+   ],
+   "standards": [],
+   "sizes": [
+    "1L",
+    "4L",
+    "5L"
+   ],
+   "products": [
+    "competition/fsr-5w-40",
+    "competition/fsr-10w-40",
+    "competition/fsr-gt-endurance-10w-50",
+    "competition/fsr-gt-endurance-15w-50",
+    "competition/fsr-gt-extreme-10w-60"
+   ],
+   "page": "/products/competition/racing-engine-oils/",
+   "name": "prince-fsr-poster",
+   "pdf": "prince-fsr-poster.pdf",
+   "jpg": "prince-fsr-poster.jpg",
+   "preview": "prince-fsr-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 441,
+   "jpgKb": 271
+  },
+  {
+   "category": "competition",
+   "categoryName": "Motorsports",
+   "type": "racing-gear-axle-and-differential-oils",
+   "typeTitle": "Racing Gear, Axle & Differential Oils",
+   "range": "products",
+   "title": "PRO-SHIFT GT RACING GL-5",
+   "generic": false,
+   "kind": "Gear Oil",
+   "line": "",
+   "grades": [
+    "75W-90",
+    "75W-140"
+   ],
+   "standards": [
+    "API GL-5",
+    "API GL-5 +LS",
+    "API MT-1"
+   ],
+   "sizes": [
+    "1L",
+    "20L"
+   ],
+   "products": [
+    "competition/pro-shift-gt-racing-gl-5-75w-90",
+    "competition/pro-shift-gt-racing-gl-5-75w-140"
+   ],
+   "page": "/products/competition/racing-gear-axle-and-differential-oils/",
+   "name": "prince-pro-shift-gt-racing-gl-5-poster",
+   "pdf": "prince-pro-shift-gt-racing-gl-5-poster.pdf",
+   "jpg": "prince-pro-shift-gt-racing-gl-5-poster.jpg",
+   "preview": "prince-pro-shift-gt-racing-gl-5-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 376,
+   "jpgKb": 240
+  },
+  {
+   "category": "competition",
+   "categoryName": "Motorsports",
+   "type": "racing-brake-fluids",
+   "typeTitle": "Racing Brake Fluids",
+   "range": "products",
+   "title": "BRAKE FLUID GT RACING",
+   "generic": false,
+   "kind": "Non-Silicone Brake Fluid",
+   "line": "PRINCE® BRAKE FLUID GT RACING is a high-performance glycol ether and borate ester-based brake fluid developed to withstand the extreme thermal demands of competitive motorsport.",
+   "grades": [],
+   "standards": [],
+   "sizes": [
+    "0.5L",
+    "1L",
+    "20L"
+   ],
+   "products": [
+    "competition/brake-fluid-gt-racing"
+   ],
+   "page": "/products/competition/racing-brake-fluids/",
+   "name": "prince-brake-fluid-gt-racing-poster",
+   "pdf": "prince-brake-fluid-gt-racing-poster.pdf",
+   "jpg": "prince-brake-fluid-gt-racing-poster.jpg",
+   "preview": "prince-brake-fluid-gt-racing-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 390,
+   "jpgKb": 258
+  },
+  {
+   "category": "competition",
+   "categoryName": "Motorsports",
+   "type": "racing-coolants",
+   "typeTitle": "Racing Coolants",
+   "range": "products",
+   "title": "GT COOLING",
+   "generic": false,
+   "kind": "Ultra-Pure Water-Based Coolant",
+   "line": "",
+   "grades": [
+    "LIGHT BLUE",
+    "PURPLE"
+   ],
+   "standards": [],
+   "sizes": [
+    "1L",
+    "4L"
+   ],
+   "products": [
+    "competition/gt-cooling-light-blue-racing-coolant",
+    "competition/gt-cooling-purple-racing-coolant"
+   ],
+   "page": "/products/competition/racing-coolants/",
+   "name": "prince-gt-cooling-poster",
+   "pdf": "prince-gt-cooling-poster.pdf",
+   "jpg": "prince-gt-cooling-poster.jpg",
+   "preview": "prince-gt-cooling-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 381,
+   "jpgKb": 241
+  },
+  {
+   "category": "commercial-vehicle",
+   "categoryName": "Commercial Vehicle",
+   "type": "signature-ester-based-engine-oils",
+   "typeTitle": "Signature Ester Based Engine Oils",
+   "range": "d1-gold-4x4",
+   "title": "D1 GOLD 4X4",
+   "generic": false,
+   "kind": "P-12 Ester-Based Fully Synthetic Engine Oil",
+   "line": "Adventure-ready formulation for today’s powerful turbodiesel pickups - delivering soot control strength, thermal stability, torque retention, conquer every terrain with unwavering engine longevity.",
+   "grades": [
+    "5W-40",
+    "10W-30",
+    "10W-40"
+   ],
+   "standards": [
+    "API CK-4/SN",
+    "ACEA E8/E11",
+    "Chrysler MS-10902"
+   ],
+   "sizes": [
+    "1L",
+    "5L",
+    "7L",
+    "7.5L"
+   ],
+   "products": [
+    "commercial-vehicle/d1-gold-4x4-5w-40-ck-4-sn",
+    "commercial-vehicle/d1-gold-4x4-10w-30-ck-4-sn",
+    "commercial-vehicle/d1-gold-4x4-10w-40-ck-4-sn"
+   ],
+   "page": "/products/commercial-vehicle/signature-ester-based-engine-oils/#d1-gold-4x4",
+   "name": "prince-d1-gold-4x4-poster",
+   "pdf": "prince-d1-gold-4x4-poster.pdf",
+   "jpg": "prince-d1-gold-4x4-poster.jpg",
+   "preview": "prince-d1-gold-4x4-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 457,
+   "jpgKb": 292
+  },
+  {
+   "category": "commercial-vehicle",
+   "categoryName": "Commercial Vehicle",
+   "type": "signature-ester-based-engine-oils",
+   "typeTitle": "Signature Ester Based Engine Oils",
+   "range": "d1-gold",
+   "title": "D1 GOLD",
+   "generic": false,
+   "kind": "P-12 Ester-Based Fully Synthetic Engine Oil",
+   "line": "Empowered by P-12 Ester, this leading-edge formulation enables EURO VI diesel engines to run longer and cleaner, enhancing fuel efficiency, and preserving torque and power throughout every journey.",
+   "grades": [
+    "5W-30",
+    "5W-40",
+    "10W-30",
+    "10W-40"
+   ],
+   "standards": [
+    "API CK-4/SN",
+    "ACEA E8/E11",
+    "Caterpillar ECF-3"
+   ],
+   "sizes": [
+    "1L",
+    "5L",
+    "7L",
+    "7.5L"
+   ],
+   "products": [
+    "commercial-vehicle/d1-gold-5w-30-ck-4-sn",
+    "commercial-vehicle/d1-gold-5w-40-ck-4-sn",
+    "commercial-vehicle/d1-gold-10w-30-ck-4-sn",
+    "commercial-vehicle/d1-gold-10w-40-ck-4-sn"
+   ],
+   "page": "/products/commercial-vehicle/signature-ester-based-engine-oils/#d1-gold",
+   "name": "prince-d1-gold-poster",
+   "pdf": "prince-d1-gold-poster.pdf",
+   "jpg": "prince-d1-gold-poster.jpg",
+   "preview": "prince-d1-gold-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 434,
+   "jpgKb": 279
+  },
+  {
+   "category": "commercial-vehicle",
+   "categoryName": "Commercial Vehicle",
+   "type": "heavy-duty-engine-oils",
+   "typeTitle": "Heavy-Duty Engine Oils (HDEO)",
+   "range": "d1",
+   "title": "D1",
+   "generic": false,
+   "kind": "Synthetic Technology Engine Oil",
+   "line": "",
+   "grades": [
+    "SPORT 10W-30",
+    "SPORT 10W-40",
+    "PLUS 10W-30",
+    "PLUS 10W-40",
+    "LONGLIFE 10W-30 CI-4",
+    "LONGLIFE 10W-40 CI-4",
+    "LONGLIFE 15W-40 CI-4"
+   ],
+   "standards": [
+    "API CK-4/SN",
+    "ACEA E8/E11",
+    "Caterpillar ECF-3",
+    "API CI-4/SL",
+    "ACEA E7",
+    "Caterpillar ECF-2"
+   ],
+   "sizes": [
+    "1L",
+    "5L",
+    "8L",
+    "7L",
+    "7.5L"
+   ],
+   "products": [
+    "commercial-vehicle/d1-sport-10w-30-ck-4-sn",
+    "commercial-vehicle/d1-sport-10w-40-ck-4-sn",
+    "commercial-vehicle/d1-plus-10w-30-ck-4-sn",
+    "commercial-vehicle/d1-plus-10w-40-ck-4-sn",
+    "commercial-vehicle/d1-longlife-10w-30-ci-4",
+    "commercial-vehicle/d1-longlife-10w-40-ci-4",
+    "commercial-vehicle/d1-longlife-15w-40-ci-4"
+   ],
+   "page": "/products/commercial-vehicle/heavy-duty-engine-oils/#d1",
+   "name": "prince-d1-poster",
+   "pdf": "prince-d1-poster.pdf",
+   "jpg": "prince-d1-poster.jpg",
+   "preview": "prince-d1-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 425,
+   "jpgKb": 281
+  },
+  {
+   "category": "commercial-vehicle",
+   "categoryName": "Commercial Vehicle",
+   "type": "heavy-duty-engine-oils",
+   "typeTitle": "Heavy-Duty Engine Oils (HDEO)",
+   "range": "devo",
+   "title": "DEVO",
+   "generic": false,
+   "kind": "Premium Mineral Engine Oil",
+   "line": "Combines extended drain capability, high-temperature protection, deposits and soot control, and wear resistance to meet the enormous demands of modern and legacy diesel engines alike.",
+   "grades": [
+    "SHPD 10W-30 CI-4",
+    "SHPD 10W-40 CI-4",
+    "SHPD 15W-40 CI-4",
+    "SHPD 20W-50 CI-4",
+    "ALL FLEET 15W-40 CG-4",
+    "ALL FLEET 20W-50 CG-4"
+   ],
+   "standards": [
+    "API CI-4/SL",
+    "ACEA E7",
+    "Caterpillar ECF-2",
+    "API CF/CF-4/CG-4/SJ",
+    "ACEA E2",
+    "Allison C-4"
+   ],
+   "sizes": [
+    "1L",
+    "5L",
+    "7L"
+   ],
+   "products": [
+    "commercial-vehicle/devo-shpd-10w-30-ci-4",
+    "commercial-vehicle/devo-shpd-10w-40-ci-4",
+    "commercial-vehicle/devo-shpd-15w-40-ci-4",
+    "commercial-vehicle/devo-shpd-20w-50-ci-4",
+    "commercial-vehicle/devo-all-fleet-15w-40-cg-4",
+    "commercial-vehicle/devo-all-fleet-20w-50-cg-4"
+   ],
+   "page": "/products/commercial-vehicle/heavy-duty-engine-oils/#devo",
+   "name": "prince-devo-poster",
+   "pdf": "prince-devo-poster.pdf",
+   "jpg": "prince-devo-poster.jpg",
+   "preview": "prince-devo-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 418,
+   "jpgKb": 288
+  },
+  {
+   "category": "commercial-vehicle",
+   "categoryName": "Commercial Vehicle",
+   "type": "antifreeze-and-coolants",
+   "typeTitle": "Antifreeze & Coolants",
+   "range": "products",
+   "title": "50/50 ANTIFREEZE/COOLANT HD",
+   "generic": false,
+   "kind": "Ethylene Glycol-Based Coolant",
+   "line": "",
+   "grades": [
+    "ELC −37°C",
+    "ELC NOAT −37°C",
+    "HD −37°C"
+   ],
+   "standards": [
+    "ASTM D3306",
+    "ASTM D4985",
+    "ASTM D6210"
+   ],
+   "sizes": [
+    "4L",
+    "20L"
+   ],
+   "products": [
+    "commercial-vehicle/50-50-antifreeze-coolant-hd-elc",
+    "commercial-vehicle/50-50-antifreeze-coolant-hd-elc-noat",
+    "commercial-vehicle/50-50-antifreeze-coolant-hd"
+   ],
+   "page": "/products/commercial-vehicle/antifreeze-and-coolants/",
+   "name": "prince-50-50-antifreeze-coolant-hd-poster",
+   "pdf": "prince-50-50-antifreeze-coolant-hd-poster.pdf",
+   "jpg": "prince-50-50-antifreeze-coolant-hd-poster.jpg",
+   "preview": "prince-50-50-antifreeze-coolant-hd-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 407,
+   "jpgKb": 274
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "motorcycle-engine-oils",
+   "typeTitle": "Motorcycle Engine Oils",
+   "range": "maxx-gold-4t",
+   "title": "MAXX GOLD 4T",
+   "generic": false,
+   "kind": "P-10 Ester-Based Fully Synthetic Engine Oil",
+   "line": "The gold standard in motorcycle lubricant - engineered to ignite instant throttle response, allow dynamic power delivery, suppress heat stress, and keep your ride effortlessly smooth at any RPM.",
+   "grades": [
+    "5W-40",
+    "10W-40",
+    "10W-50",
+    "15W-50",
+    "10W-60"
+   ],
+   "standards": [
+    "API SP",
+    "JASO MA2"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/maxx-gold-4t-5w-40",
+    "powersports/maxx-gold-4t-10w-40",
+    "powersports/maxx-gold-4t-10w-50",
+    "powersports/maxx-gold-4t-15w-50",
+    "powersports/maxx-gold-4t-10w-60"
+   ],
+   "page": "/products/powersports/motorcycle-engine-oils/#maxx-gold-4t",
+   "name": "prince-maxx-gold-4t-poster",
+   "pdf": "prince-maxx-gold-4t-poster.pdf",
+   "jpg": "prince-maxx-gold-4t-poster.jpg",
+   "preview": "prince-maxx-gold-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 420,
+   "jpgKb": 285
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "motorcycle-engine-oils",
+   "typeTitle": "Motorcycle Engine Oils",
+   "range": "maxx-ultra-4t",
+   "title": "MAXX ULTRA 4T",
+   "generic": false,
+   "kind": "Synthetic Engine Oil",
+   "line": "Formulated to combat wear and outperform in stop-and-go traffic and open roads alike, with stable viscosity and precise lubrication for cooler, smoother and longer-lasting engine life.",
+   "grades": [
+    "10W-30",
+    "10W-40",
+    "15W-50"
+   ],
+   "standards": [
+    "API SP",
+    "JASO MA2"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/maxx-ultra-4t-10w-30",
+    "powersports/maxx-ultra-4t-10w-40",
+    "powersports/maxx-ultra-4t-15w-50"
+   ],
+   "page": "/products/powersports/motorcycle-engine-oils/#maxx-ultra-4t",
+   "name": "prince-maxx-ultra-4t-poster",
+   "pdf": "prince-maxx-ultra-4t-poster.pdf",
+   "jpg": "prince-maxx-ultra-4t-poster.jpg",
+   "preview": "prince-maxx-ultra-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 391,
+   "jpgKb": 262
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "motorcycle-engine-oils",
+   "typeTitle": "Motorcycle Engine Oils",
+   "range": "maxx-launch-4t",
+   "title": "MAXX LAUNCH 4T",
+   "generic": false,
+   "kind": "Premium Mineral Engine Oil",
+   "line": "A solid performer for daily use with advanced formulation to meet every day riding demands with reliable protection, heat resistance, easy cold starts, and consistent gear transitions.",
+   "grades": [
+    "15W-40",
+    "20W-40",
+    "20W-50"
+   ],
+   "standards": [
+    "API SN",
+    "JASO MA2",
+    "API SL"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/maxx-launch-4t-15w-40",
+    "powersports/maxx-launch-4t-20w-40",
+    "powersports/maxx-launch-4t-20w-50"
+   ],
+   "page": "/products/powersports/motorcycle-engine-oils/#maxx-launch-4t",
+   "name": "prince-maxx-launch-4t-poster",
+   "pdf": "prince-maxx-launch-4t-poster.pdf",
+   "jpg": "prince-maxx-launch-4t-poster.jpg",
+   "preview": "prince-maxx-launch-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 413,
+   "jpgKb": 272
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "scooter-engine-oils",
+   "typeTitle": "Scooter Engine Oils",
+   "range": "maxx-gold-scooter-4t",
+   "title": "MAXX GOLD SCOOTER 4T",
+   "generic": false,
+   "kind": "Fully Synthetic Engine Oil",
+   "line": "",
+   "grades": [
+    "5W-30",
+    "5W-40"
+   ],
+   "standards": [
+    "API SP",
+    "JASO MB"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/maxx-gold-scooter-4t-5w-30-mb",
+    "powersports/maxx-gold-scooter-4t-5w-40-mb"
+   ],
+   "page": "/products/powersports/scooter-engine-oils/#maxx-gold-scooter-4t",
+   "name": "prince-maxx-gold-scooter-4t-poster",
+   "pdf": "prince-maxx-gold-scooter-4t-poster.pdf",
+   "jpg": "prince-maxx-gold-scooter-4t-poster.jpg",
+   "preview": "prince-maxx-gold-scooter-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 375,
+   "jpgKb": 242
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "scooter-engine-oils",
+   "typeTitle": "Scooter Engine Oils",
+   "range": "maxx-ultra-scooter-4t",
+   "title": "MAXX ULTRA SCOOTER 4T",
+   "generic": false,
+   "kind": "Synthetic Engine Oil",
+   "line": "",
+   "grades": [
+    "10W-30",
+    "10W-40"
+   ],
+   "standards": [
+    "API SN",
+    "JASO MB"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/maxx-ultra-scooter-4t-10w-30-mb",
+    "powersports/maxx-ultra-scooter-4t-10w-40-mb"
+   ],
+   "page": "/products/powersports/scooter-engine-oils/#maxx-ultra-scooter-4t",
+   "name": "prince-maxx-ultra-scooter-4t-poster",
+   "pdf": "prince-maxx-ultra-scooter-4t-poster.pdf",
+   "jpg": "prince-maxx-ultra-scooter-4t-poster.jpg",
+   "preview": "prince-maxx-ultra-scooter-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 387,
+   "jpgKb": 247
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "two-stroke-lubricants",
+   "typeTitle": "Two-Stroke Lubricants",
+   "range": "products",
+   "title": "TWO-STROKE LUBRICANTS",
+   "generic": true,
+   "kind": "P-10 Ester-Based Fully Synthetic Engine Oil",
+   "line": "",
+   "grades": [
+    "MAXX GOLD 2T",
+    "MAXX ULTRA 2T"
+   ],
+   "standards": [
+    "API TC",
+    "JASO FD",
+    "ISO-L-EGD"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/maxx-gold-2t",
+    "powersports/maxx-ultra-2t"
+   ],
+   "page": "/products/powersports/two-stroke-lubricants/",
+   "name": "prince-powersports-two-stroke-lubricants-poster",
+   "pdf": "prince-powersports-two-stroke-lubricants-poster.pdf",
+   "jpg": "prince-powersports-two-stroke-lubricants-poster.jpg",
+   "preview": "prince-powersports-two-stroke-lubricants-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 366,
+   "jpgKb": 243
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "gear-and-drivetrain-lubricants",
+   "typeTitle": "Gear & Drivetrain Lubricants",
+   "range": "products",
+   "title": "GEAR & DRIVETRAIN LUBRICANTS",
+   "generic": true,
+   "kind": "Gear Oil",
+   "line": "",
+   "grades": [
+    "MAXX-SHIFT 75W-90 4T",
+    "MAXX-SHIFT 80W-90 4T",
+    "MAXX-SHIFT 10W-30",
+    "MAXX SCOOTER GEAR OIL 80W-90"
+   ],
+   "standards": [
+    "API GL-5",
+    "API GL-4"
+   ],
+   "sizes": [
+    "1L",
+    "0.12L",
+    "0.15L"
+   ],
+   "products": [
+    "powersports/maxx-shift-gl-5-75w-90-4t",
+    "powersports/maxx-shift-gl-5-80w-90-4t",
+    "powersports/maxx-shift-gl-4-10w-30",
+    "powersports/maxx-scooter-gear-oil-80w-90"
+   ],
+   "page": "/products/powersports/gear-and-drivetrain-lubricants/",
+   "name": "prince-powersports-gear-and-drivetrain-lubricants-poster",
+   "pdf": "prince-powersports-gear-and-drivetrain-lubricants-poster.pdf",
+   "jpg": "prince-powersports-gear-and-drivetrain-lubricants-poster.jpg",
+   "preview": "prince-powersports-gear-and-drivetrain-lubricants-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 381,
+   "jpgKb": 260
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "fork-and-suspension-oils",
+   "typeTitle": "Fork & Suspension Oils",
+   "range": "products",
+   "title": "FORK OIL",
+   "generic": false,
+   "kind": "Fork Oil",
+   "line": "PRINCE® FORK OIL 5W LIGHT is a high-performance synthetic suspension fluid engineered to deliver responsive hydraulic damping and precise front suspension movement.",
+   "grades": [
+    "5W LIGHT",
+    "10W MODERATE"
+   ],
+   "standards": [],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/fork-oil-5w-light",
+    "powersports/fork-oil-10w-moderate"
+   ],
+   "page": "/products/powersports/fork-and-suspension-oils/",
+   "name": "prince-fork-oil-poster",
+   "pdf": "prince-fork-oil-poster.pdf",
+   "jpg": "prince-fork-oil-poster.jpg",
+   "preview": "prince-fork-oil-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 309,
+   "jpgKb": 217
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "brake-and-clutch-fluids",
+   "typeTitle": "Brake & Clutch Fluids",
+   "range": "products",
+   "title": "BRAKE & CLUTCH FLUID DOT 4",
+   "generic": false,
+   "kind": "Non-Silicone Brake Fluid",
+   "line": "",
+   "grades": [],
+   "standards": [
+    "FMVSS 116 DOT 4",
+    "ISO 4925 Class 4",
+    "SAE J1703"
+   ],
+   "sizes": [
+    "0.5L",
+    "1L"
+   ],
+   "products": [
+    "powersports/brake-and-clutch-fluid-dot-4"
+   ],
+   "page": "/products/powersports/brake-and-clutch-fluids/",
+   "name": "prince-brake-and-clutch-fluid-dot-4-poster",
+   "pdf": "prince-brake-and-clutch-fluid-dot-4-poster.pdf",
+   "jpg": "prince-brake-and-clutch-fluid-dot-4-poster.jpg",
+   "preview": "prince-brake-and-clutch-fluid-dot-4-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 297,
+   "jpgKb": 203
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "cooling-system-fluids",
+   "typeTitle": "Cooling System Fluids",
+   "range": "products",
+   "title": "MAXX COOL",
+   "generic": false,
+   "kind": "Ethylene Glycol-Based Coolant",
+   "line": "",
+   "grades": [
+    "SPORT −37°C YELLOW",
+    "FACTORY −37°C BLUE"
+   ],
+   "standards": [],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "powersports/maxx-cool-sport-yellow",
+    "powersports/maxx-cool-factory-blue"
+   ],
+   "page": "/products/powersports/cooling-system-fluids/",
+   "name": "prince-maxx-cool-poster",
+   "pdf": "prince-maxx-cool-poster.pdf",
+   "jpg": "prince-maxx-cool-poster.jpg",
+   "preview": "prince-maxx-cool-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 381,
+   "jpgKb": 248
+  },
+  {
+   "category": "powersports",
+   "categoryName": "Powersports",
+   "type": "chain-lubricants",
+   "typeTitle": "Chain Lubricants",
+   "range": "products",
+   "title": "MAXX CHAIN LUBE",
+   "generic": false,
+   "kind": "Synthetic Chain Lubricant",
+   "line": "PRINCE® MAXX CHAIN LUBE is a high-performance synthetic motorcycle chain lubricant engineered with advanced penetration and high-adhesion technology to withstand demanding drivetrain operating conditions.",
+   "grades": [],
+   "standards": [],
+   "sizes": [
+    "0.4L"
+   ],
+   "products": [
+    "powersports/maxx-chain-lube"
+   ],
+   "page": "/products/powersports/chain-lubricants/",
+   "name": "prince-maxx-chain-lube-poster",
+   "pdf": "prince-maxx-chain-lube-poster.pdf",
+   "jpg": "prince-maxx-chain-lube-poster.jpg",
+   "preview": "prince-maxx-chain-lube-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 330,
+   "jpgKb": 228
+  },
+  {
+   "category": "marine",
+   "categoryName": "Marine",
+   "type": null,
+   "typeTitle": null,
+   "range": "marino-gold-4t",
+   "title": "MARINO GOLD 4T",
+   "generic": false,
+   "kind": "The top-of-the-line outboard motor oils.",
+   "line": "Designed for application in state-of-the-art high-performance four-stroke gasoline outboard engines to ease fuel economy.",
+   "grades": [
+    "5W-30",
+    "10W-30",
+    "10W-40"
+   ],
+   "standards": [
+    "API SN",
+    "JASO MA",
+    "NMMA FC-W Catalyst Compatible"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "marine/marino-gold-4t-5w-30",
+    "marine/marino-gold-4t-10w-30",
+    "marine/marino-gold-4t-10w-40"
+   ],
+   "page": "/products/marine/#marino-gold-4t",
+   "name": "prince-marino-gold-4t-poster",
+   "pdf": "prince-marino-gold-4t-poster.pdf",
+   "jpg": "prince-marino-gold-4t-poster.jpg",
+   "preview": "prince-marino-gold-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 381,
+   "jpgKb": 260
+  },
+  {
+   "category": "marine",
+   "categoryName": "Marine",
+   "type": null,
+   "typeTitle": null,
+   "range": "marino-silver-4t",
+   "title": "MARINO SILVER 4T",
+   "generic": false,
+   "kind": "The all-around marine motor oils.",
+   "line": "Designed for application in specific four-stroke gasoline outboard engine that manufacturer called for or required using the viscosity of this lubricant.",
+   "grades": [
+    "20W-40",
+    "25W-40"
+   ],
+   "standards": [
+    "API SM",
+    "NMMA FC-W",
+    "NMMA FC-W Catalyst Compatible"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "marine/marino-silver-4t-20w-40",
+    "marine/marino-silver-4t-25w-40"
+   ],
+   "page": "/products/marine/#marino-silver-4t",
+   "name": "prince-marino-silver-4t-poster",
+   "pdf": "prince-marino-silver-4t-poster.pdf",
+   "jpg": "prince-marino-silver-4t-poster.jpg",
+   "preview": "prince-marino-silver-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 354,
+   "jpgKb": 249
+  },
+  {
+   "category": "marine",
+   "categoryName": "Marine",
+   "type": null,
+   "typeTitle": null,
+   "range": "marino-racing-4t",
+   "title": "MARINO RACING 4T",
+   "generic": false,
+   "kind": "The finest boat sporting formulation.",
+   "line": "Designed especially for sporting applications.",
+   "grades": [],
+   "standards": [
+    "API SM",
+    "NMMA FC-W Catalyst Compatible"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "marine/marino-racing-4t-25w-50"
+   ],
+   "page": "/products/marine/#marino-racing-4t",
+   "name": "prince-marino-racing-4t-poster",
+   "pdf": "prince-marino-racing-4t-poster.pdf",
+   "jpg": "prince-marino-racing-4t-poster.jpg",
+   "preview": "prince-marino-racing-4t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 328,
+   "jpgKb": 225
+  },
+  {
+   "category": "marine",
+   "categoryName": "Marine",
+   "type": null,
+   "typeTitle": null,
+   "range": "marino-blue-2t",
+   "title": "MARINO BLUE 2T",
+   "generic": false,
+   "kind": "The ashless outboard oil.",
+   "line": "Designed for use in all newer and older generation water-cooled two-stroke outboard engines with oil injection and premix system.",
+   "grades": [],
+   "standards": [
+    "API TC",
+    "JASO TB",
+    "NMMA TC-W3"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "marine/marino-blue-2t-nmma-tc-w3"
+   ],
+   "page": "/products/marine/#marino-blue-2t",
+   "name": "prince-marino-blue-2t-poster",
+   "pdf": "prince-marino-blue-2t-poster.pdf",
+   "jpg": "prince-marino-blue-2t-poster.jpg",
+   "preview": "prince-marino-blue-2t-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 316,
+   "jpgKb": 221
+  },
+  {
+   "category": "marine",
+   "categoryName": "Marine",
+   "type": null,
+   "typeTitle": null,
+   "range": "marine-transmission-specialties",
+   "title": "MARINE TRANSMISSION SPECIALTIES",
+   "generic": false,
+   "kind": "",
+   "line": "Specially formulated fully synthetic automatic transmission fluid for wide range of marine drive unit applications.",
+   "grades": [
+    "MARINO ATF",
+    "MARINO GEAR OIL 80W-90",
+    "MARINO ULTRA-PERFORMANCE 90"
+   ],
+   "standards": [
+    "Allison C-4",
+    "GM DEXRON II-E/ DEXRON III-G/ DEXRON III-H/ Type A Suffix A",
+    "API GL-5"
+   ],
+   "sizes": [
+    "1L"
+   ],
+   "products": [
+    "marine/marino-atf",
+    "marine/marino-gear-oil-gl-5-80w-90",
+    "marine/marino-ultra-performance-sae-90"
+   ],
+   "page": "/products/marine/#marine-transmission-specialties",
+   "name": "prince-marine-transmission-specialties-poster",
+   "pdf": "prince-marine-transmission-specialties-poster.pdf",
+   "jpg": "prince-marine-transmission-specialties-poster.jpg",
+   "preview": "prince-marine-transmission-specialties-poster-sm.webp",
+   "size": [
+    1240,
+    1754
+   ],
+   "previewSize": [
+    480,
+    679
+   ],
+   "pdfKb": 364,
+   "jpgKb": 268
+  }
+ ]
+}

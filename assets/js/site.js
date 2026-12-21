@@ -2,7 +2,7 @@
  * PRINCE LUBRICANTS: site runtime.
  *
  * The behaviour of the client-approved index.html (loader, gold progress bar, ring
- * side dots, back-to-top, typewriter title, particles, reveals, counters,
+ * side dots, back-to-top, typewriter title, particles, reveals,
  * parallax, card tilt), carried to every page and taken further with GSAP where it is
  * present. Every module is a no-op on a page without its elements. Nothing here writes
  * content: every word is already in the HTML, which is what crawlers read.
@@ -336,39 +336,10 @@
     fontsReady.then(run);
   }
 
-  // A counter's final value is its HTML text, so a crawler and a visitor without
-  // JavaScript both read the real figure. The count runs up to it and lands on it.
-  function counters() {
-    const els = $$('[data-count]');
-    if (!els.length || reduced) return;
-    const run = (el) => {
-      const final = el.textContent;
-      const m = final.match(/^(\D*?)(\d[\d,]*)(.*)$/s);
-      if (!m) return;
-      const [, pre, digits, post] = m;
-      const target = parseInt(digits.replace(/,/g, ''), 10);
-      const commas = digits.includes(',');
-      const fmt = (v) => (commas ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
-      el.style.minWidth = `${el.getBoundingClientRect().width}px`;
-      el.style.display = 'inline-block';
-      const t0 = performance.now();
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / 1900);
-        el.textContent = pre + fmt(target * (1 - Math.pow(1 - p, 3))) + post;
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = final;
-      };
-      requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        run(e.target);
-        io.unobserve(e.target);
-      }
-    }, { threshold: 0.5 });
-    els.forEach((el) => io.observe(el));
-  }
+  // The company's figures ([data-figure]: 80,000 MT, >35,000 MT and the rest) are never
+  // animated. They used to count up from nought, and Google, which runs the script, read the
+  // Company page mid-count: ">2,770MT ANNUAL BASE OIL SUPPLY VOLUME" in its results (December
+  // 2026). Each figure is its own words in the HTML, for every reader alike.
 
   /* Backgrounds that drift slower than the page. Only those in view move, only while the page
      scrolls, one frame per scroll at most; nothing runs between scrolls. Left still on a
@@ -1018,7 +989,7 @@
   }
 
   function init() {
-    [fileLinks, noOrphans, loaderOnce, navbar, progress, sideDots, backToTop, reveals, splitTitles, counters, parallax, pauseOffscreen, frameWatch, tilt, forms, enquiryFromProduct, packSizes, galleries, faq, scenes]
+    [fileLinks, noOrphans, loaderOnce, navbar, progress, sideDots, backToTop, reveals, splitTitles, parallax, pauseOffscreen, frameWatch, tilt, forms, enquiryFromProduct, packSizes, galleries, faq, scenes]
       .forEach(safely);
     html.classList.add('motion-ready');
     safely(landOnSection);

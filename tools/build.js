@@ -120,9 +120,41 @@ function checkLinks(rel, html, io) {
   return errors;
 }
 
-function sitemap(urls) {
-  const rows = urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}\n</urlset>\n`;
+// The pictures of a page that image search should find: its packs, posters and photographs (its
+// <img> and their srcset, and its og:image), never the logo or the icons.
+const PICTURES = /\/assets\/(?:img\/(?:products|photo|racing)|posters)\//;
+function pageImages(rel, html) {
+  const pageUrl = ORIGIN + urlFor(rel);
+  const refs = [];
+  for (const [, tag] of html.matchAll(/<img\b([^>]*)>/g)) {
+    const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1];
+    if (src) refs.push(src);
+    const set = (tag.match(/\ssrcset="([^"]+)"/) || [])[1];
+    if (set) refs.push(...set.split(',').map((c) => c.trim().split(/\s+/)[0]).filter(Boolean));
+  }
+  const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
+  if (og) refs.push(og);
+  const out = [];
+  for (const ref of refs) {
+    if (/^data:/.test(ref)) continue;
+    const url = new URL(ref, pageUrl);
+    if (url.origin !== ORIGIN || !PICTURES.test(url.pathname)) continue;
+    if (!out.includes(url.href)) out.push(url.href);
+  }
+  return out.slice(0, 1000);
+}
+
+const xmlText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+// Each page, absolute, and the pictures on it (Google's image extension), without lastmod: the
+// files' dates say when they were built, not when they changed.
+function sitemap(pages) {
+  const rows = pages.map((p) => {
+    const { url, images = [] } = typeof p === 'string' ? { url: p } : p;
+    const pics = images.map((src) => `\n    <image:image><image:loc>${xmlText(src)}</image:loc></image:image>`).join('');
+    return `  <url><loc>${ORIGIN}${xmlText(url)}</loc>${pics}${pics ? '\n  ' : ''}</url>`;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${rows}\n</urlset>\n`;
 }
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', times: '×', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rarr: '→', middot: '·' };
@@ -190,7 +222,7 @@ function main(argv) {
 
   if (!checkOnly) {
     const indexable = pages.filter((rel) => !NOINDEX.test(read(rel)));
-    fs.writeFileSync(abs('sitemap.xml'), sitemap(indexable.map(urlFor)));
+    fs.writeFileSync(abs('sitemap.xml'), sitemap(indexable.map((rel) => ({ url: urlFor(rel), images: pageImages(rel, read(rel)) }))));
     let intro = '# PRINCE LUBRICANTS';
     if (exists('tools/llms-intro.md')) intro = read('tools/llms-intro.md');
     else warnings.push('tools/llms-intro.md is missing, so llms.txt carries the page list only');
@@ -203,6 +235,6 @@ function main(argv) {
   process.exitCode = errors.length ? 1 : 0;
 }
 
-module.exports = { ORIGIN, urlFor, rootPrefix, homeHref, fill, markCurrent, stamp, checkPage, checkLinks, sitemap, llms, pageMeta };
+module.exports = { ORIGIN, urlFor, rootPrefix, homeHref, fill, markCurrent, stamp, checkPage, checkLinks, sitemap, pageImages, llms, pageMeta };
 
 if (require.main === module) main(process.argv.slice(2));

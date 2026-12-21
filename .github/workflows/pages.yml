@@ -28,7 +28,7 @@ jobs:
 
       - name: Test the build tools and check every page
         run: |
-          node --test tools/build.test.js tools/pages.test.js tools/build-catalogue.test.js tools/product-docs.test.js tools/datasheets.test.js tools/htaccess.test.js tools/enquiry.test.js tools/production.test.js
+          node --test tools/build.test.js tools/pages.test.js tools/build-catalogue.test.js tools/product-docs.test.js tools/datasheets.test.js tools/htaccess.test.js tools/enquiry.test.js tools/production.test.js tools/facts.test.js tools/posters.test.js
           node tools/build.js --check
 
       - id: pages

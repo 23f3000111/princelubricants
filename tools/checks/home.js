@@ -1,5 +1,5 @@
 // Home page checks: the client's copy is in the served HTML verbatim, the two 2x3 grids
-// follow the doc's row/column order, the counters land on their exact figures, every
+// follow the doc's row/column order, the figures read exactly, every
 // next-page CTA goes where the doc says, and nothing is hidden without JavaScript.
 // Amendment 1: the Singapore sentence is the title; "ESTER" is as big as "P-9" and each
 // ester card carries its photograph; the product cards lose their numbers, their line
@@ -72,7 +72,7 @@ async (page) => {
 
   await page.evaluate(() => document.querySelector('.stats')?.scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(2600);
-  r.counters = await page.evaluate(() => [...document.querySelectorAll('.stats [data-count]')].map((e) => e.textContent.trim()));
+  r.counters = await page.evaluate(() => [...document.querySelectorAll('.stats [data-figure]')].map((e) => e.textContent.trim()));
   r.caret = await page.evaluate(() => document.querySelectorAll('.type-cursor').length);
   r.typed = await page.evaluate(() => { const c = [...document.querySelectorAll('h1 .tw-char')]; return c.length > 0 && c.every((x) => x.classList.contains('on')); });
 

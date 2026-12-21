@@ -15,7 +15,7 @@ https://www.princelubricants.com/ in December 2026, on the client's own hosting 
 
 | URL | File | What it holds |
 |---|---|---|
-| `/` | `index.html` | Home: hero, scale and counters, ester technology, products, motorsport, CTA |
+| `/` | `index.html` | Home: hero, scale figures, ester technology, products, motorsport, CTA |
 | `/company/` | `company/index.html` | Our Company: journey, quality and standards, global presence map, stories |
 | `/company/airasia/` | `company/airasia/index.html` | Featured story: the AirAsia A320 livery |
 | `/company/china-lubricant-expo-2017/` | `company/china-lubricant-expo-2017/index.html` | Featured story: China Lubricant Expo 2017 |
@@ -30,6 +30,7 @@ https://www.princelubricants.com/ in December 2026, on the client's own hosting 
 | `/contact/` | `contact/index.html` | Contact details, map and enquiry form |
 | `/become-a-distributor/` | `become-a-distributor/index.html` | Partnership, benefits, markets and application form |
 | `/faq/` | `faq/index.html` | 110 questions in seven categories, with search; built from the client's spreadsheet |
+| `/downloads/` | `downloads/index.html` | Posters & Data Sheets: a poster for every series with pack shots (A4 PDF to print, JPG to share), and every data sheet, by category (generated) |
 | any missing URL | `404.html` | Not found (noindex) |
 
 Categories: `passenger-car`, `competition`, `commercial-vehicle`, `powersports`,
@@ -131,6 +132,15 @@ node --test tools/             # unit tests, and every word of the product docum
 python -m unittest discover -s tools   # unit tests for the product document reader
 ```
 
+`tools/facts.test.js` holds the company's figures in one place (80,000 MT blending capacity,
+more than 15,000 MT base oil storage, more than 35,000 MT base oil supply, 30+ countries,
+40+ factories, 70+ API-licensed products, 200+ racing partnerships, established 1998) and fails
+if any page, `llms.txt` or the FAQ's data says another ("ensure the information is same all
+through the site", the client, 2026-12-21). It also fails a count-up script and a count of
+products. The figures used to count up from nought on Home, Company, Become a Distributor and
+Motorsport; Google read the Company page mid-count (">2,770MT ANNUAL BASE OIL SUPPLY VOLUME"
+in its results), so they are now plain text, marked `data-figure` for the checks.
+
 The check fails a page that has missing partial markers, more or fewer than one `h1`,
 a missing title, description or canonical, broken JSON-LD, an unfilled `{{token}}`, or
 an internal link or `#fragment` that goes nowhere. It warns about titles over 65
@@ -167,6 +177,21 @@ Two scripts make assets and only need to run again if their sources change:
   data (URLs at the top of the script) saved into `tools/data/`. It writes
   `assets/img/world-dots.svg`, `assets/img/world-overlay.svg` and the map inside
   `company/index.html`.
+
+- `python -P tools/build-posters.py` makes the posters to download, one for each series with
+  pack shots of its own (`docs/content/posters.json` lists them): an A4 PDF with vector type
+  and a QR code to the series' page, a JPG to share (1240 x 1754) and a small preview, in
+  `assets/posters/`. The series' name, its document's product type, its line, its grades,
+  its standards and its pack sizes come from `products.json`; the packs are the full-size
+  pack shots in `tools/data/`, in front of the category's own photograph. Run
+  `node tools/build-catalogue.js` afterwards: each product page then offers its series'
+  poster beside its data sheet, each series' section its poster, and `/downloads/` lists every
+  poster and every data sheet. A name such as `d1-gold` builds only those posters. It needs
+  reportlab, fontTools and PyMuPDF besides Pillow, numpy and scipy.
+
+For image search, each product's pack shots carry the product's name and pack size as their
+alt text and are listed in its Product data; every page's packs, posters and photographs are
+in `sitemap.xml` under the page (Google's image extension).
 
 `tools/data/` is not committed.
 
@@ -299,6 +324,7 @@ deployment made from this folder never publishes them.
 | 61 | Data sheets and three pictures (December 15) | "The technical sheets need to be put in all products to download in pdf." 116 sheets came in a Drive folder; 115 are on the site, on 116 product pages (the Powersports DOT 4 page offers Passenger Car's sheet), and the P-9 and P-10 ESTER pages list those of their series where their "Content to come" block waited for them. Each is published as sent, only its document title set (all were titled "PowerPoint Presentation"). **Left out:** SUPER-SHIFT GL-4/GL-4+ SAE 75W-80, whose sheet holds the PRO-SHIFT MTF GL-4 75W-85 text, approvals and figures under its own heading. Two slips to tell the client of, published as they are: the FSe 0W-16 sheet lists ILSAC GF-6A where its heading and text say GF-6B, and the FS1 EUROGEN 5W-30 C3 sheet says "requiring SAE 0W-30" in its Scope of Application. The products still without a sheet are under Placeholders. Pictures, from `Website Images/`: the yellow BMW M5 (Passenger Car), the plain black speedboat (Marine), each on its card, the Products page and its banner, and the yellow Aston Martin (Home's P-9 card). The photo banners no longer zoom 10% past their sides, which cut the boat's bow |
 | 62 | The real AirAsia A320 (December 16) | "Use [this] image in place of the image used in the thumbnail of PRINCE LUBRICANTS × AirAsia": Our Company's AirAsia card shows the A320 9M-AHL itself in PRINCE livery (`Website Images/`), where the model from the launch stood in, whole from nose to tail on every screen (story photographs keep their 3:2 shape on a phone or tablet). It is a Planespotters.net photograph, "Photo Copyright © Azimi Iahra": its credit strip is cut off and the card credits him on the picture. The photograph is his, so the client needs his permission to use it on the live site. The story page itself still opens on the model, as the start of its launch gallery |
 | 63 | Launch (December 17) | "Make the site production ready… the contact and become a distributor form should be working… hello@princelubricants.com". The forms email hello@princelubricants.com from the hosting (Forms above), and every address on the site is hello@ (Contact, footer, search data, `llms.txt`, which also gained a Contact section). Live-site work: the `.htaccess` (Deploy), every one of the old site's 278 pages redirected (`OLD_PAGES` in `build-products.py` adds the 97 front, information, series and article pages to the ranges' 172, and 9 its hosting still served unlinked), the review copy marked noindex, the placeholders taken off the pages (Placeholders), the car finder's inline handler moved into site.js for the Content-Security-Policy, old-site products' search descriptions led by their name. Live on December 18 (Deploy: what the launch set on the hosting): the old site backed up and kept, its data sheet links redirected too, PHP 8.2, ChatGPT's and Claude's crawlers let through the host's firewall; every page, link, file and old address checked on the live site, and a test enquiry sent from each form. Still open: the contact page's address is UOB Plaza 1, 80 Raffles Place, while the client's 2027 data sheets give 9 Raffles Place, #22-01 Republic Plaza: which is current? And the sitemap is to be submitted in Google Search Console, where the domain is already verified (its DNS has Google's TXT record) |
+| 64 | One set of figures, and posters (December 21) | "Can you ensure the information is same all through the site, there are different figures on FAQs and heading and different pages": an answer engine set the FAQ's "nearly 20,000 MT" of base oil storage against ">15,000 MT" everywhere else, and Google showed the Company page's figures read mid-way through their count-up (">2,770MT ANNUAL BASE OIL SUPPLY VOLUME"). The figures no longer count up, the FAQ says more than 15,000 metric tonnes (`CUTS` in `build-faq.py`), the Products page no longer counts its products ("remove all the numbers", row 49) nor `llms.txt` its categories', and `tools/facts.test.js` fails any page that gives another figure. "On the website do a download for poster... our customers are mainly focus on offline... if you search on Google D1 GOLD, very few images": a poster for each of 38 series (Build: `build-posters.py`), offered on its products' pages, its series' section and the new Posters & Data Sheets page (`/downloads/`, in the Products menu and the footer), which also lists every data sheet; every pack shot's alt text names its product and pack, and `sitemap.xml` lists every page's pictures. Live on December 21. Still open: is the storage more than 15,000 MT, or nearly 20,000, as the client's spreadsheet said? |
 
 ## Placeholders
 

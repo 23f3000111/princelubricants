@@ -119,6 +119,36 @@ const sheetButton = (p, sheet, root) => (sheet
 const sheetLd = (p, sheet) => (sheet
   ? { '@type': 'DigitalDocument', name: `${p.name} technical data sheet`, encodingFormat: 'application/pdf', url: `${ORIGIN}/assets/tds/${sheet.file}` }
   : undefined);
+
+// The posters to download (tools/build-posters.py): one for each series with pack shots, an A4
+// PDF to print and a JPG to share. "On the website do a download for poster... our customers are
+// mainly focus on offline" (the client, 2026-12-21).
+const POSTERS = (() => {
+  const file = path.join(ROOT, 'docs/content/posters.json');
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).posters : [];
+})();
+const posterOf = (cat, p) => POSTERS.find((x) => x.products.includes(p.page || `${cat.id}/${p.id}`));
+const posterOfRange = (cat, type, range) => POSTERS.find((x) => x.category === cat.id && x.type === (type ? type.id : null) && x.range === range.id);
+const posterButton = (poster, root) => (poster
+  ? `<a class="btn-dark" href="${root}assets/posters/${poster.pdf}" download>${DOWN}Download Poster<span class="sr-only">: the ${esc(poster.title)} poster, PDF, A4, ${poster.pdfKb} KB</span></a>`
+  : '');
+const posterLink = (poster, root) => (poster
+  ? `<a class="poster-link rv" href="${root}assets/posters/${poster.pdf}" download>${DOWN}<span>Download the ${esc(poster.title)} poster</span><small>PDF, A4, ${poster.pdfKb} KB</small></a>`
+  : '');
+// A product's pictures for search engines: each of its pack shots, clean on their ground.
+const imagesLd = (p) => (p.images.length ? p.images.map((im) => `${ORIGIN}/assets/img/products/${im}.webp`) : undefined);
+// What is about the product: its data sheet, and its series' poster.
+const aboutLd = (cat, p) => {
+  const poster = posterOf(cat, p);
+  const list = [sheetLd(p, sheetOf(cat, p)), poster && {
+    '@type': 'ImageObject', name: `PRINCE LUBRICANTS ${poster.title} poster`, contentUrl: `${ORIGIN}/assets/posters/${poster.jpg}`,
+    encodingFormat: 'image/jpeg', width: poster.size[0], height: poster.size[1],
+    associatedMedia: { '@type': 'MediaObject', contentUrl: `${ORIGIN}/assets/posters/${poster.pdf}`, encodingFormat: 'application/pdf' },
+  }].filter(Boolean);
+  return list.length > 1 ? list : list[0];
+};
+// A pack shot's words, for a visitor who cannot see it and for image search: the product, its size.
+const packAlt = (p, im) => [/^PRINCE/.test(p.name) ? p.name : `PRINCE ${p.name}`, packSize(im), 'pack'].filter(Boolean).join(' ');
 // What tells a product apart within its series: "PRINCE® FS1 SAE 0W-30" in FS1 is "SAE 0W-30".
 const inSeries = (name, series) => name.replace(/^PRINCE®\s+/, '').replace(new RegExp(`^${series}\\s+`), '');
 
@@ -234,7 +264,7 @@ function packSlot(p) {
   return `<span class="pack-slot">${outline(outlineOf(p))}</span>`;
 }
 
-const pack = (p, root, cls, lazy) => (p.images.length ? img(p.images[0], root, `${p.name} pack`, cls, lazy) : packSlot(p));
+const pack = (p, root, cls, lazy) => (p.images.length ? img(p.images[0], root, packAlt(p, p.images[0]), cls, lazy) : packSlot(p));
 
 function head({ title, description, canonical, type = 'website', image, ld, keywords }) {
   return `<!doctype html>
@@ -333,6 +363,7 @@ function categoryPage(cat) {
         <h2 class="sec-title sec-title--md" data-split>${esc(r.title)}</h2>
         <div class="gold-bar rv"></div>
         ${r.desc ? `<p class="sec-text rv">${esc(r.desc)}</p>` : ''}
+        ${posterLink(posterOfRange(cat, null, r), '../../')}
       </div>
       <ul class="pc-grid">
 ${shown(r).map(([p, href], k) => card(p, r, '../../', href, k)).join('\n')}
@@ -399,9 +430,9 @@ function productPage(cat, range, p) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Product', '@id': `${url}#product`, name: p.name, description: p.intro.join(' ') || description, image,
+      { '@type': 'Product', '@id': `${url}#product`, name: p.name, description: p.intro.join(' ') || description, image: imagesLd(p),
         brand: { '@type': 'Brand', name: 'PRINCE LUBRICANTS' }, manufacturer: { '@id': `${ORIGIN}/#organization` }, countryOfOrigin: ORIGIN_COUNTRY,
-        category: `${cat.name} > ${range.title}`, url, subjectOf: sheetLd(p, sheetOf(cat, p)) },
+        category: `${cat.name} > ${range.title}`, url, subjectOf: aboutLd(cat, p) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
         { '@type': 'ListItem', position: 2, name: 'Products', item: `${ORIGIN}/products/` },
@@ -412,7 +443,7 @@ function productPage(cat, range, p) {
   };
   const root = '../../../';
   const thumbs = p.images.length > 1
-    ? `<div class="pd-thumbs" role="group" aria-label="Pack sizes">${p.images.map((im, i) => `<button type="button" class="pd-thumb${i === 0 ? ' is-active' : ''}" data-src="${root}assets/img/products/${im}.webp" aria-label="Show the ${esc(packSize(im) || `pack ${i + 1}`)} pack"${i === 0 ? ' aria-pressed="true"' : ' aria-pressed="false"'}>${img(im, root, '', '')}<span>${esc(packSize(im))}</span></button>`).join('')}</div>`
+    ? `<div class="pd-thumbs" role="group" aria-label="Pack sizes">${p.images.map((im, i) => `<button type="button" class="pd-thumb${i === 0 ? ' is-active' : ''}" data-src="${root}assets/img/products/${im}.webp" aria-label="Show the ${esc(packSize(im) || `pack ${i + 1}`)} pack"${i === 0 ? ' aria-pressed="true"' : ' aria-pressed="false"'}>${img(im, root, packAlt(p, im), '')}<span>${esc(packSize(im))}</span></button>`).join('')}</div>`
     : '';
   const sizes = p.sizes.length ? `<div class="pd-fact"><span class="pd-fact-label">Available sizes</span><ul class="pd-sizes">${p.sizes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>` : '';
   const grades = p.grades ? `<p class="pd-grades">${esc(p.grades)}</p>` : '';
@@ -450,7 +481,7 @@ ${others.map((o, k) => card(o, range, root, `../${o.id}/`, k)).join('\n')}
         <div class="pd-visual rv-l">
           <div class="tech-img-wrap">
             <div class="g-ring" aria-hidden="true"></div><div class="g-ring" aria-hidden="true"></div><div class="g-ring" aria-hidden="true"></div><div class="g-orbit" aria-hidden="true"></div>
-            <div class="tech-bottle pd-pack">${img(p.images[0], root, `${p.name} pack`, 'pd-main', false)}</div>
+            <div class="tech-bottle pd-pack">${img(p.images[0], root, packAlt(p, p.images[0]), 'pd-main', false)}</div>
           </div>
           ${thumbs}
         </div>
@@ -461,7 +492,7 @@ ${others.map((o, k) => card(o, range, root, `../${o.id}/`, k)).join('\n')}
           ${grades}
           ${p.intro.map((t) => `<p class="sec-text rv">${esc(t)}</p>`).join('\n          ')}
           <div class="pd-facts rv">${sizes}${p.spec ? `<div class="pd-fact"><span class="pd-fact-label">Specification</span><span class="pd-fact-value">${esc(p.spec)}</span></div>` : ''}</div>
-          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a>${sheetButton(p, sheetOf(cat, p), root)}<a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
+          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a>${sheetButton(p, sheetOf(cat, p), root)}${posterButton(posterOf(cat, p), root)}<a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
         </div>
       </div>
     </div>
@@ -744,7 +775,8 @@ ${r.title ? `      <div class="range-head">
         <h2 class="sec-title sec-title--md${keepCase(r.title)}" data-split>${esc(r.title)}</h2>
         <div class="gold-bar rv"></div>
         ${r.desc ? `<p class="sec-text rv">${esc(r.desc)}</p>` : ''}
-      </div>` : `      <h2 class="sr-only">${esc(type.title)}</h2>`}
+        ${posterLink(posterOfRange(cat, type, r), root)}
+      </div>` : `      <h2 class="sr-only">${esc(type.title)}</h2>${posterOfRange(cat, type, r) ? `\n      <div class="range-head range-head--poster">${posterLink(posterOfRange(cat, type, r), root)}</div>` : ''}`}
       <ul class="pc-grid pc-grid--doc pc-grid--c${columns(r.products.length)}" style="--rows:${Math.max(...r.products.map((p) => p.facts.length)) + 3}">
 ${r.products.map((p, k) => docCard(p, root, hrefOf(p), k)).join('\n')}
       </ul>
@@ -817,16 +849,16 @@ function docProductPage(cat, type, range, p) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Product', '@id': `${url}#product`, name: p.name, description: p.intro.join(' '), image,
+      { '@type': 'Product', '@id': `${url}#product`, name: p.name, description: p.intro.join(' '), image: imagesLd(p),
         brand: { '@type': 'Brand', name: 'PRINCE LUBRICANTS' }, manufacturer: { '@id': `${ORIGIN}/#organization` }, countryOfOrigin: ORIGIN_COUNTRY,
-        category: `${cat.name} > ${type.title}${series}`, url, subjectOf: sheetLd(p, sheetOf(cat, p)),
+        category: `${cat.name} > ${type.title}${series}`, url, subjectOf: aboutLd(cat, p),
         additionalProperty: [...p.facts, ['Available Packaging', `${p.sizes.join(' / ')}${p.sizeNote ? ` (${p.sizeNote})` : ''}`]]
           .map(([name, value]) => ({ '@type': 'PropertyValue', name, value })) },
       breadcrumb(cat, [type.title, typeUrl], [p.name, url]),
     ],
   };
   const thumbs = p.images.length > 1
-    ? `<div class="pd-thumbs" role="group" aria-label="Pack sizes">${p.images.map((im, i) => `<button type="button" class="pd-thumb${i === 0 ? ' is-active' : ''}" data-src="${root}assets/img/products/${im}.webp" aria-label="Show the ${esc(packSize(im) || `pack ${i + 1}`)} pack" aria-pressed="${i === 0}">${img(im, root, '', '')}<span>${esc(packSize(im))}</span></button>`).join('')}</div>`
+    ? `<div class="pd-thumbs" role="group" aria-label="Pack sizes">${p.images.map((im, i) => `<button type="button" class="pd-thumb${i === 0 ? ' is-active' : ''}" data-src="${root}assets/img/products/${im}.webp" aria-label="Show the ${esc(packSize(im) || `pack ${i + 1}`)} pack" aria-pressed="${i === 0}">${img(im, root, packAlt(p, im), '')}<span>${esc(packSize(im))}</span></button>`).join('')}</div>`
     : '';
   // The document's sections: a text beside the list of details, a list of standards below them,
   // unless there is no text to fill that place.
@@ -879,7 +911,7 @@ function docProductPage(cat, type, range, p) {
           <div class="gold-bar rv"></div>
           ${p.intro.map((t) => `<p class="sec-text rv">${prose(t)}</p>`).join('\n          ')}${notices}${also}
           <div class="pd-facts rv"><div class="pd-fact"><span class="pd-fact-label">Available Packaging</span><ul class="pd-sizes">${p.sizes.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>${p.sizeNote ? `<span class="pd-fact-note">(${esc(p.sizeNote)})</span>` : ''}</div></div>
-          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a>${sheetButton(p, sheetOf(cat, p), root)}<a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
+          <div class="btn-row rv"><a class="btn-gold" href="${root}contact/?product=${encodeURIComponent(p.name)}">Product Enquiry ›</a>${sheetButton(p, sheetOf(cat, p), root)}${posterButton(posterOf(cat, p), root)}<a class="btn-out" href="${root}become-a-distributor/">Become a Distributor</a></div>
         </div>
       </div>
     </div>
@@ -934,6 +966,141 @@ ${ranges}
           <div class="btn-row rv"><a class="${enquiry}" href="../contact/">Product Enquiry ›</a><a class="btn-gold" href="${cat.id}/">Browse Products ›</a></div>`;
 }
 
+/* ---------- Downloads: the posters and every data sheet, in one place ---------- */
+
+// "PRINCE LUBRICANTS D1 GOLD poster: P-12 Ester-Based Fully Synthetic Engine Oil, 5W-30, 5W-40,
+// 10W-30 and 10W-40": the words image search reads for a poster.
+function posterAlt(p) {
+  const grades = p.grades.length > 1 ? `${p.grades.slice(0, -1).join(', ')} and ${p.grades[p.grades.length - 1]}` : p.grades.join('');
+  return [`PRINCE LUBRICANTS ${p.title} poster`, [p.kind, grades].filter(Boolean).join(', ')].filter(Boolean).join(': ');
+}
+
+function posterCard(p, root, k) {
+  const file = (name) => `${root}assets/posters/${name}`;
+  return `          <li class="poster-card rv" style="--d:${k % 4}">
+            <a class="poster-thumb" href="${file(p.jpg)}"><img src="${file(p.preview)}" srcset="${file(p.preview)} ${p.previewSize[0]}w, ${file(p.jpg)} ${p.size[0]}w" sizes="(max-width: 640px) 86vw, 300px" alt="${esc(posterAlt(p))}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy" decoding="async"></a>
+            <div class="poster-body">
+              <h3 class="poster-name${keepCase(p.title)}">${esc(p.title)}</h3>
+              ${p.kind ? `<p class="poster-kind">${esc(p.kind)}</p>` : ''}
+              <div class="poster-dl"><a class="btn-dark" href="${file(p.pdf)}" download>${DOWN}PDF<small>${p.pdfKb} KB</small><span class="sr-only">: the ${esc(p.title)} poster to print</span></a><a class="btn-out" href="${file(p.jpg)}" download>${DOWN}JPG<small>${p.jpgKb} KB</small><span class="sr-only">: the ${esc(p.title)} poster to share</span></a></div>
+              <a class="link-more" href="${root}${p.page.replace(/^\//, '')}">See the products</a>
+            </div>
+          </li>`;
+}
+
+function downloadsPage() {
+  const url = `${ORIGIN}/downloads/`;
+  const root = '../';
+  const title = 'Downloads: Product Posters & Data Sheets | PRINCE LUBRICANTS';
+  const description = 'PRINCE LUBRICANTS product posters to print or share (A4 PDF and JPG) and every technical data sheet: D1 GOLD, FS1 EUROGEN, MAXX GOLD 4T and more.';
+  const cats = DATA.categories.filter((c) => POSTERS.some((p) => p.category === c.id));
+  const chips = [...cats.map((c) => `        <li><a href="#${c.id}">${esc(c.name)}</a></li>`), '        <li><a href="#data-sheets">Data Sheets</a></li>'].join('\n');
+  const sections = cats.map((c, i) => {
+    const posters = POSTERS.filter((p) => p.category === c.id);
+    return `  <section class="section dl-sec ${i % 2 ? 'bg-off' : 'bg-light'}" id="${c.id}" data-light data-dot="${esc(c.name)}">
+    <div class="container">
+      <div class="range-head">
+        <span class="sec-label rv">Posters</span>
+        <h2 class="sec-title sec-title--md" data-split>${esc(c.name)}</h2>
+        <div class="gold-bar rv"></div>
+      </div>
+      <ul class="poster-grid">
+${posters.map((p, k) => posterCard(p, root, k)).join('\n')}
+      </ul>
+    </div>
+  </section>`;
+  }).join('\n\n');
+  // Every data sheet, by category and type (or range), in the catalogue's order.
+  const sheetGroups = DATA.categories.map((c) => {
+    const groups = (c.types || c.ranges.map((r) => ({ title: r.title, ranges: [r] }))).map((g) => {
+      const items = g.ranges.flatMap((r) => r.products).filter((p) => !p.page && sheetOf(c, p)).map((p) => {
+        const sheet = sheetOf(c, p);
+        return `              <li><a class="range-link" href="${root}assets/tds/${sheet.file}" download><span class="rl-name">${esc(p.name.replace(/^PRINCE®\s+/, ''))}<span class="sr-only"> technical data sheet, PDF, ${sheet.kb} KB</span></span>${DOWN}</a></li>`;
+      });
+      return items.length ? `          <div class="rv">
+            <h4>${esc(g.title)}</h4>
+            <ul>
+${items.join('\n')}
+            </ul>
+          </div>` : '';
+    }).filter(Boolean);
+    return groups.length ? `      <h3 class="dl-cat rv">${esc(c.name)}</h3>
+      <div class="sheets">
+${groups.join('\n')}
+      </div>` : '';
+  }).filter(Boolean).join('\n');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${ORIGIN}/#website` } },
+      { '@type': 'BreadcrumbList', itemListElement: [listItem(1, 'Home', `${ORIGIN}/`), listItem(2, 'Downloads', url)] },
+      { '@type': 'ItemList', name: 'PRINCE LUBRICANTS product posters', itemListElement: POSTERS.map((p, i) => ({
+        '@type': 'ListItem', position: i + 1, item: {
+          '@type': 'ImageObject', name: `PRINCE LUBRICANTS ${p.title} poster`, description: posterAlt(p),
+          contentUrl: `${ORIGIN}/assets/posters/${p.jpg}`, thumbnailUrl: `${ORIGIN}/assets/posters/${p.preview}`,
+          encodingFormat: 'image/jpeg', width: p.size[0], height: p.size[1],
+          creditText: 'PRINCE LUBRICANTS', copyrightNotice: 'PRINCE GLOBAL PTE. LTD.', creator: { '@id': `${ORIGIN}/#organization` },
+          associatedMedia: { '@type': 'MediaObject', contentUrl: `${ORIGIN}/assets/posters/${p.pdf}`, encodingFormat: 'application/pdf' },
+        } })) },
+    ],
+  };
+  return `${head({ title, description, canonical: url, ld, image: `${ORIGIN}/assets/posters/${POSTERS[0].jpg}`,
+    keywords: 'PRINCE LUBRICANTS posters, engine oil poster, lubricant posters for workshops, D1 GOLD, FS1 EUROGEN, MAXX GOLD 4T, technical data sheets, TDS download' })}
+<body data-section="downloads">
+<!-- @header -->
+<!-- /@header -->
+<main id="main" tabindex="-1">
+
+  <section class="page-hero page-hero--short" data-intro data-dot="Downloads">
+    <div class="hero-bg" data-parallax="0.2" style="background-image: url('../assets/img/photo/cat-commercial-vehicle.webp'); --hero-pos: 50% 56%"></div>
+    <div class="hero-ov"></div>
+    <div class="h-grid" aria-hidden="true"></div>
+    <canvas class="particles" data-scene="particles" aria-hidden="true"></canvas>
+    <div class="h-content">
+      <nav class="breadcrumb rv" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><span aria-current="page">Downloads</span></li></ol></nav>
+      <p class="h-eyebrow rv">PRINCE LUBRICANTS DOWNLOADS</p>
+      <h1 class="page-title" data-split>POSTERS &amp; <span>DATA SHEETS</span></h1>
+      <div class="gold-bar rv" style="margin: -6px auto 26px"></div>
+      <p class="page-lede rv" style="--d:2">A poster for every PRINCE LUBRICANTS series, free to print for a shop, a workshop or a stand, and to share on WhatsApp and social media, with the technical data sheet of each product.</p>
+    </div>
+  </section>
+
+  <nav class="cat-nav cat-nav--ranges" aria-label="Downloads" data-scene="catNav">
+    <div class="container">
+      <ul>
+${chips}
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section bg-light dl-how" data-light data-dot="How to use them">
+    <div class="container">
+      <ul class="dl-steps">
+        <li class="rv"><b>Print</b>The PDF is A4 and prints sharp at A4 or A3, in colour, on any printer or at a print shop.</li>
+        <li class="rv" style="--d:1"><b>Share</b>The JPG is the same poster for WhatsApp, Facebook and Instagram, or for a shop's own page.</li>
+        <li class="rv" style="--d:2"><b>Scan</b>The code on every poster opens its products on this site, with their specifications and data sheets.</li>
+      </ul>
+      <p class="sec-text dl-note rv">For a poster in another size or language, or the logo in high resolution, write to <a href="mailto:hello@princelubricants.com">hello@princelubricants.com</a>.</p>
+    </div>
+  </section>
+
+${sections}
+
+  <section class="section ${cats.length % 2 ? 'bg-off' : 'bg-light'} dl-sheets" id="data-sheets" data-light data-dot="Data Sheets">
+    <div class="container">
+      <div class="range-head">
+        <span class="sec-label rv">Technical Data Sheets</span>
+        <h2 class="sec-title sec-title--md" data-split>DATA <span>SHEETS</span></h2>
+        <div class="gold-bar rv"></div>
+        <p class="sec-text rv">The technical data sheet of each product, as a PDF: its specifications, scope of application and typical properties. Each product page offers its own too.</p>
+      </div>
+${sheetGroups}
+    </div>
+  </section>
+
+${FOOT}`;
+}
+
 function write(rel, html) {
   const file = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -973,14 +1140,11 @@ function main() {
     if (!re.test(overview)) throw new Error(`products/index.html has no <!-- @cat:${cat.id} --> markers`);
     overview = overview.replace(re, () => `<!-- @cat:${cat.id} -->\n${overviewBlock(cat)}\n          <!-- /@cat:${cat.id} -->`);
   }
-  // A product listed in a second category is counted once, where its page is. A category with
-  // a document counts its types as its ranges.
-  const total = DATA.categories.flatMap(rangesOf).flatMap((r) => r.products).filter((p) => !p.page).length;
-  const ranges = DATA.categories.reduce((n, c) => n + (c.types || c.ranges).length, 0);
-  overview = overview.replace(/<!-- @cat-total -->[\s\S]*?<!-- \/@cat-total -->/, () => `<!-- @cat-total -->
-      <ul class="cat-total rv"><li><b>${total}</b> products</li><li><b>${ranges}</b> ranges</li><li><b>${DATA.categories.length}</b> categories</li></ul>
-      <!-- /@cat-total -->`);
   fs.writeFileSync(path.join(ROOT, 'products/index.html'), overview);
+  if (POSTERS.length) {
+    write('downloads/index.html', downloadsPage());
+    pages += 1;
+  }
   for (const [slug, lists] of Object.entries(SHEET_LISTS)) {
     const file = path.join(ROOT, 'technology', slug, 'index.html');
     const html = fs.readFileSync(file, 'utf8');

@@ -44,10 +44,14 @@ FIXES = {
     "Why are esters used in high-performance engine oils": "Why are esters used in high-performance engine oils?",
 }
 # Words changed in an answer, December 2026: Gymkhana has no photographs in the client's Drive,
-# so the site no longer names it; and the blending capacity is 80,000 MT, not more than 100,000
-# (the client, confirmed with its director).
+# so the site no longer names it; the blending capacity is 80,000 MT, not more than 100,000
+# (the client, confirmed with its director); and the base oil storage is the Company page's
+# figure, more than 15,000 MT, where the spreadsheet said nearly 20,000 ("ensure the information
+# is same all through the site", the client, 2026-12-21).
 CUTS = [("rally, drifting and gymkhana have", "rally and drifting have"),
-        ("blending capacity exceeding 100,000 metric tonnes", "blending capacity of 80,000 metric tonnes")]
+        ("blending capacity exceeding 100,000 metric tonnes", "blending capacity of 80,000 metric tonnes"),
+        ("operates nearly 20,000 metric tonnes of base oil storage capacity",
+         "operates more than 15,000 metric tonnes of base oil storage capacity")]
 
 
 def tidy(text):

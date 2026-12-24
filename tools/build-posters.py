@@ -536,7 +536,7 @@ def raster(pdf, jpg, preview):
 
 
 def main(argv):
-    only = argv[0] if argv else ""
+    only = argv or [""]        # parts of the names of the posters to draw; none draws them all
     catalogue = json.loads(CATALOGUE.read_text(encoding="utf-8"))
     posters = plan(catalogue)
     sources = pack_images()
@@ -549,7 +549,7 @@ def main(argv):
         fonts(tmp)
         for p in posters:
             pdf, jpg, preview = (OUT / f"{p['name']}{ext}" for ext in (".pdf", ".jpg", "-sm.webp"))
-            if only in p["name"]:
+            if any(part in p["name"] for part in only):
                 art_jpeg = Path(tmp) / f"{p['name']}.jpg"
                 L = measure(p)
                 art(p, sources, L["floor"], L["top"]).save(art_jpeg, "JPEG", quality=80)

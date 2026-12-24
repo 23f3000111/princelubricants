@@ -31,7 +31,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +42,40 @@ OUT_JSON = ROOT / "docs" / "content" / "products.json"
 VERCEL = ROOT / "vercel.json"
 OUT_IMG = ROOT / "assets" / "img" / "products"
 PACK_HEIGHT = 600          # px; cards show packs about 240px tall, the product page 460px
+
+# The client's renders that need more than the pure white ground told apart. Some stand on an
+# off-white, noisy panel, which left white shreds round the pack; four have a shadow or a
+# reflection painted on the floor, which the other packs have not; the D1 SPORT pails show the
+# ground behind their wire handle. Everything is in the pixels of the render, whose size is
+# checked: a new render needs a new trace.
+#   ground  the darkest level that is still ground (the packs' own edges are far darker)
+#   holes   a point in each gap that shows the ground; no other hole is made
+#   foot    the pack's outline from its left side round its base to its right; outside it, from
+#           the first point's row down, is floor
+TRACED = {
+    "maxx-cool-factory-1l": {"size": (1920, 1920), "ground": 248, "foot": [
+        (313, 1700), (320, 1720), (326, 1740), (335, 1760), (347, 1780), (361, 1800), (371, 1811),
+        (381, 1820), (395, 1829), (408, 1836), (421, 1840), (440, 1843), (462, 1845), (1155, 1844),
+        (1180, 1843), (1204, 1840), (1225, 1835), (1243, 1829), (1258, 1819), (1271, 1801),
+        (1280, 1781), (1287, 1760), (1291, 1740), (1294, 1720), (1294, 1700)]},
+    "maxx-cool-sport-1l": {"size": (1920, 1920), "ground": 248, "foot": [
+        (650, 1700), (656, 1720), (662, 1740), (671, 1760), (682, 1780), (696, 1800), (707, 1811),
+        (719, 1820), (731, 1828), (744, 1834), (757, 1839), (775, 1843), (798, 1845), (1480, 1844),
+        (1502, 1843), (1522, 1839), (1542, 1833), (1557, 1827), (1573, 1816), (1588, 1799),
+        (1599, 1780), (1606, 1760), (1610, 1740), (1612, 1720), (1612, 1700)]},
+    "maxx-chain-lube-400ml": {"size": (1920, 1920), "ground": 248, "foot": [
+        (723, 1560), (723, 1600), (726, 1608), (731, 1614), (726, 1618), (725, 1624), (725, 1636),
+        (731, 1642), (745, 1645), (765, 1648), (800, 1650), (840, 1651), (960, 1652), (1080, 1651),
+        (1120, 1650), (1155, 1648), (1175, 1645), (1190, 1642), (1196, 1636), (1196, 1624),
+        (1195, 1618), (1190, 1614), (1195, 1608), (1198, 1600), (1198, 1560)]},
+    "maxx-scooter-gear-oil-80w-90": {"size": (1920, 1920), "ground": 250, "foot": [
+        (721, 1660), (715, 1674), (712, 1700), (711, 1716), (1201, 1716), (1200, 1700),
+        (1198, 1674), (1195, 1660)]},
+    "brake-fluid-gt-racing-rbf-1l": {"size": (3360, 3360), "ground": 235},
+    "maxx-gold-2t-1l": {"size": (3120, 3120), "ground": 235},
+    "d1-sport-8l-10w-30": {"size": (2400, 2400), "ground": 250, "holes": [(406, 856), (1961, 856)]},
+    "d1-sport-8l-10w-40": {"size": (2400, 2400), "ground": 250, "holes": [(406, 856), (1989, 859)]},
+}
 
 M, T, A, F = "pcars.html", "tfluid.html", "atfluid.html", "mfluid.html"
 R, C, P, S = "racing_product.html", "ctrucks.html", "psport.html", "mspec.html"
@@ -447,19 +481,29 @@ def key_white(path, strict=False):
     strict is for the client's studio renders (tools/data/packs/, December 2026): white plastic
     a level or four under a pure white ground. Only pure white is ground there, and a hole is
     an enclosed region that is nearly all pure white, the ground seen through a jug's handle;
-    the white plastic and label around it are mixed, and the looser rule cut them away."""
+    the white plastic and label around it are mixed, and the looser rule cut them away.
+    A render in TRACED is cut as traced there."""
     im = Image.open(path).convert("RGBA")
+    trace = TRACED.get(image_name(Path(path).name), {}) if strict else {}
+    if trace and tuple(trace["size"]) != im.size:
+        raise SystemExit(f"{Path(path).name} is {im.size}, not the {trace['size']} its cut-out was traced on: "
+                         "trace it again in TRACED")
     rgb = np.asarray(im.convert("RGB")).astype(np.int16)
     lowest = rgb.min(axis=2)
     # Near-pure white only: the white plastic packs (coolants, GT COOLING) are shaded a few
     # levels below the studio ground, and a looser threshold eats into them.
-    white = lowest >= 254 if strict else lowest > 250
+    white = lowest >= trace.get("ground", 254) if strict else lowest > 250
     labels, count = ndimage.label(white)
     edge = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
     ground = set(edge[edge > 0].tolist())
     index = np.arange(1, count + 1)
     areas = ndimage.sum(white, labels, index=index)
-    if strict:
+    if trace:
+        for x, y in trace.get("holes", ()):
+            if not labels[y, x]:
+                raise SystemExit(f"{Path(path).name}: ({x}, {y}) in TRACED is not in a gap")
+            ground.add(int(labels[y, x]))
+    elif strict:
         rows, cols = np.nonzero(~np.isin(labels, list(ground)))
         box = (rows.max() - rows.min() + 1) * (cols.max() - cols.min() + 1) if rows.size else white.size
         pure = ndimage.sum(lowest == 255, labels, index=index)
@@ -469,6 +513,11 @@ def key_white(path, strict=False):
         # frame). The white lettering on the labels is under 1%, so it stays.
         ground |= {i for i, area in enumerate(areas, start=1) if area >= 0.02 * white.size}
     pack = ~np.isin(labels, list(ground))
+    if trace.get("foot"):
+        inside = Image.new("L", im.size, 0)
+        ImageDraw.Draw(inside).polygon([tuple(p) for p in trace["foot"]], fill=255)
+        top = trace["foot"][0][1]
+        pack[top:] &= np.asarray(inside)[top:] > 0
     if strict:
         # Near-white specks of the render's ground are not pure, so not ground: they are not
         # the pack either. The pack is its largest piece.

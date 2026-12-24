@@ -197,10 +197,6 @@ class Redirects(unittest.TestCase):
         self.assertEqual(lead["/assets/pdf/:path*"], "/products/")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class PackCutOut(unittest.TestCase):
     """A pack shot comes off its white ground: the studio renders of December 2026 are white
     plastic (251-254) on pure white (255), with a jug's handle hole showing the pure white."""
@@ -232,3 +228,52 @@ class PackCutOut(unittest.TestCase):
             self.assertEqual(at(0.5, 0.66), 255)   # label
             self.assertEqual(at(0.28, 0.55), 255)  # white print on the label
             self.assertEqual(at(0.75, 0.19), 0)    # handle hole
+
+    @staticmethod
+    def traced_render(tmp):
+        """A bottle on an off-white, noisy panel, standing on its painted shadow, with a gap
+        between its handle and its side: what the traced renders (build.TRACED) look like."""
+        import numpy as np
+        from PIL import Image
+        img = np.full((400, 300, 3), 255, np.uint8)
+        noise = np.random.default_rng(1).integers(251, 256, (380, 260, 1))
+        img[10:390, 20:280] = noise               # the panel round the pack
+        img[330:370, 30:270] = 150                # its shadow on the floor
+        img[60:350, 80:220] = 90                  # the bottle
+        img[100:160, 190:210] = 253               # the gap behind the handle: small, not pure
+        img[200:260, 100:150] = 255               # a pure white highlight on the bottle
+        path = Path(tmp) / "traced.png"
+        Image.fromarray(img).save(path)
+        return path
+
+    TRACE = {"size": (300, 400), "ground": 250, "holes": [(200, 130)],
+             "foot": [(80, 320), (80, 350), (220, 350), (220, 320)]}
+
+    def cut_traced(self, trace):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(build.TRACED, {"traced": trace}):
+            return build.key_white(self.traced_render(tmp), strict=True)
+
+    def test_a_traced_render_loses_its_noisy_panel_its_floor_shadow_and_its_handle_gap(self):
+        import numpy as np
+        im = self.cut_traced(self.TRACE)
+        a = np.asarray(im.getchannel("A"))
+        self.assertLessEqual(abs(im.width - 136), 4)    # the bottle alone, 140 less the 2px cut
+        self.assertLessEqual(abs(im.height - 286), 4)   # each side: no panel, no shadow
+        self.assertGreater((a > 250).mean(), 0.9)       # solid, its edges straight
+        self.assertEqual(int(a[70, 118]), 0)            # the gap behind the handle
+        self.assertEqual(int(a[270, 60]), 255)          # its foot
+        self.assertEqual(int(a[168, 43]), 255)          # its highlight is no gap
+
+    def test_a_trace_is_refused_when_the_render_it_was_drawn_on_has_changed(self):
+        with self.assertRaises(SystemExit):
+            self.cut_traced({**self.TRACE, "size": (600, 800)})
+
+    def test_every_trace_is_of_a_pack_the_site_shows(self):
+        for name in build.TRACED:
+            self.assertTrue((build.OUT_IMG / f"{name}.webp").exists(), name)
+
+
+if __name__ == "__main__":
+    unittest.main()
